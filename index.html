@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Power Washing in Jupiter, FL | Jupiter Power Wash</title>
-    <meta name="description" content="Family-owned power washing in Jupiter, Tequesta, Palm Beach Gardens &amp; Juno Beach. $495 half day or $995 full day. Call or text 561.532.7120.">
+    <title>Pressure &amp; Power Washing in Jupiter, FL | Jupiter Power Wash</title>
+    <meta name="description" content="Family-owned pressure &amp; power washing in Jupiter, Tequesta, Palm Beach Gardens &amp; Juno Beach. $495 half day or $995 full day. Text a photo to 561.532.7120.">
 
     <!-- SEO Meta Tags -->
     <meta name="keywords" content="power washing Jupiter FL, pressure washing Jupiter, driveway cleaning Jupiter, patio cleaning Palm Beach, pool area cleaning, sidewalk cleaning Jupiter Florida, local family owned power washing, residential pressure washing">
@@ -190,6 +190,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Two prices: $495 for a half day or $995 for a full day of full-service power washing. Text us a photo of what you want cleaned and we'll tell you up front which one it is. No surprise add-ons."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is pressure washing the same as power washing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most people use the two names for the same job: cleaning outdoor surfaces with high-pressure water. We do both under the same two prices, $495 for a half day or $995 for a full day. We use quiet electric pressure washers with Simple Green cleaners, and if stubborn black mildew needs a gentler, diluted soft-wash treatment, we tell you first."
       }
     },
     {
@@ -449,7 +457,7 @@
         .hero-photo { position: absolute; inset: 0; overflow: hidden; }
         .hero-photo picture, .hero-photo img { display: block; width: 100%; height: 100%; }
         .hero-photo img {
-            object-fit: cover; object-position: 0% 55%;
+            object-fit: cover; object-position: 55% 50%;
             -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .55) 22%, #000 48%);
             mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .55) 22%, #000 48%);
         }
@@ -675,6 +683,16 @@
         .about-feature-icon { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--deep); color: var(--bright); }
         .about-feature-icon svg { width: 20px; height: 20px; }
 
+        /* ===== Proudly Jupiter ===== */
+        .town { padding: var(--section) 0; background: linear-gradient(180deg, #fff 0%, var(--mint) 100%); }
+        .town-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+        .town-tile { margin: 0; border-radius: var(--radius); overflow: hidden; background: #fff; box-shadow: var(--shadow); }
+        .town-tile img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+        .town-tile figcaption {
+            padding: 12px 16px; font-family: var(--display); font-weight: 700; font-size: .95rem; color: var(--deep);
+            border-top: 3px solid var(--palmetto);
+        }
+
         /* ===== Booking ===== */
         .booking {
             padding: var(--section) 0; color: #fff;
@@ -855,10 +873,10 @@
             .hero { display: block; min-height: 0; padding-top: 0; }
             .hero-container { display: flex; flex-direction: column; }
             .hero-visual { position: relative; order: -1; align-self: stretch; width: auto; height: clamp(280px, 62vw, 420px); margin: 0 calc(-1 * var(--gutter)) 28px; }
-            .hero-photo img { object-position: 38% 55%; -webkit-mask-image: none; mask-image: none; }
+            .hero-photo img { object-position: 50% 30%; -webkit-mask-image: none; mask-image: none; }
             .hero-photo::after { background: linear-gradient(0deg, var(--deep) 0%, rgba(11, 93, 59, .35) 28%, rgba(11, 93, 59, 0) 55%); -webkit-mask-image: none; mask-image: none; }
             .hero-roundel { right: var(--gutter); top: auto; bottom: -20px; width: 112px; }
-            .services-grid, .why-grid, .testimonial-grid, .why-solar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .services-grid, .why-grid, .testimonial-grid, .why-solar-grid, .town-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .solar-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .footer-brand { grid-column: span 2; }
@@ -961,8 +979,10 @@
             <div class="hero-visual">
                 <div class="hero-photo">
                     <picture>
-                        <source type="image/webp" srcset="images/hero/jupiter-inlet-lighthouse-dusk-960w.webp 960w, images/hero/jupiter-inlet-lighthouse-dusk-1752w.webp 1752w" sizes="(max-width: 920px) 100vw, 60vw">
-                        <img src="images/hero/jupiter-inlet-lighthouse-dusk-1752w.jpg" srcset="images/hero/jupiter-inlet-lighthouse-dusk-960w.jpg 960w, images/hero/jupiter-inlet-lighthouse-dusk-1752w.jpg 1752w" sizes="(max-width: 920px) 100vw, 60vw" width="1752" height="1144" alt="The red Jupiter Inlet Lighthouse at dusk, reflected in the water at Jupiter Inlet, Florida" fetchpriority="high">
+                        <source media="(max-width: 920px)" type="image/webp" srcset="images/hero/jupiter-lighthouse-sunset-square-720w.webp 720w, images/hero/jupiter-lighthouse-sunset-square-1440w.webp 1440w" sizes="100vw">
+                        <source media="(max-width: 920px)" type="image/jpeg" srcset="images/hero/jupiter-lighthouse-sunset-square-720w.jpg 720w, images/hero/jupiter-lighthouse-sunset-square-1440w.jpg 1440w" sizes="100vw">
+                        <source type="image/webp" srcset="images/hero/jupiter-lighthouse-sunset-960w.webp 960w, images/hero/jupiter-lighthouse-sunset-1600w.webp 1600w, images/hero/jupiter-lighthouse-sunset-2560w.webp 2560w" sizes="(max-width: 920px) 100vw, 60vw">
+                        <img src="images/hero/jupiter-lighthouse-sunset-1600w.jpg" srcset="images/hero/jupiter-lighthouse-sunset-960w.jpg 960w, images/hero/jupiter-lighthouse-sunset-1600w.jpg 1600w, images/hero/jupiter-lighthouse-sunset-2560w.jpg 2560w" sizes="(max-width: 920px) 100vw, 60vw" width="1600" height="900" alt="Illustration of the red Jupiter Inlet Lighthouse at sunset above the mangroves, with a dock and boat on the water" fetchpriority="high">
                     </picture>
                     <span class="hero-image-tag">Jupiter Inlet Lighthouse &middot; Jupiter, FL</span>
                 </div>
@@ -1305,6 +1325,35 @@
         </div>
     </section>
 
+    <!-- Proudly Jupiter -->
+    <section id="jupiter" class="town" aria-labelledby="townHeading">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Proudly Jupiter</span>
+                <h2 id="townHeading" class="section-title">We live here too.</h2>
+                <p class="section-subtitle">From the inlet to the Loxahatchee, Jupiter is home. We treat every driveway, patio and pool deck like it's on our own street.</p>
+            </div>
+            <div class="town-grid">
+                <figure class="town-tile">
+                    <picture><source type="image/webp" srcset="images/jupiter/jetty-480w.webp"><img src="images/jupiter/jetty-480w.jpg" width="480" height="270" alt="Illustration of a sportfishing boat heading out past the Jupiter Inlet jetty, with the lighthouse behind" loading="lazy" decoding="async"></picture>
+                    <figcaption>The Inlet</figcaption>
+                </figure>
+                <figure class="town-tile">
+                    <picture><source type="image/webp" srcset="images/jupiter/beach-480w.webp"><img src="images/jupiter/beach-480w.jpg" width="480" height="270" alt="Illustration of a wooden dune walkover leading to a sunny Jupiter beach" loading="lazy" decoding="async"></picture>
+                    <figcaption>Our beaches</figcaption>
+                </figure>
+                <figure class="town-tile">
+                    <picture><source type="image/webp" srcset="images/jupiter/harbor-480w.webp"><img src="images/jupiter/harbor-480w.jpg" width="480" height="270" alt="Illustration of boats on the Intracoastal past waterfront homes, with a pelican on a piling" loading="lazy" decoding="async"></picture>
+                    <figcaption>On the water</figcaption>
+                </figure>
+                <figure class="town-tile">
+                    <picture><source type="image/webp" srcset="images/jupiter/mangroves-480w.webp"><img src="images/jupiter/mangroves-480w.jpg" width="480" height="270" alt="Illustration of a heron in the mangroves and a manatee in clear river water" loading="lazy" decoding="async"></picture>
+                    <figcaption>The Loxahatchee</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
     <!-- Free Estimate Call-to-Action -->
     <section id="booking" class="booking">
         <div class="booking-container">
@@ -1468,6 +1517,10 @@
                     <p>Two prices: $495 for a half day or $995 for a full day of full-service power washing. Text us a photo of what you want cleaned and we'll tell you up front which one it is. No surprise add-ons.</p>
                 </details>
                 <details class="faq-item">
+                    <summary><h3>Is pressure washing the same as power washing?</h3></summary>
+                    <p>Most people use the two names for the same job: cleaning outdoor surfaces with high-pressure water. We do both under the same two prices, $495 for a half day or $995 for a full day. We use quiet electric pressure washers with Simple Green cleaners, and if stubborn black mildew needs a gentler, diluted soft-wash treatment, we tell you first.</p>
+                </details>
+                <details class="faq-item">
                     <summary><h3>How do I get a free estimate?</h3></summary>
                     <p>Text a photo of what needs cleaning, plus your street address, to 561.532.7120 &mdash; or use the contact form on this page. We'll reply with half day or full day. Estimates are free.</p>
                 </details>
@@ -1573,7 +1626,6 @@
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2026 Jupiter Power Wash, operated by Caballerz Network LLC. All rights reserved.</p>
-                <p class="photo-credit">Hero photo: <a href="https://commons.wikimedia.org/wiki/File:MY_Public_Lands_Roadtrip-_Jupiter_Inlet_Lighthouse_Outstanding_Natural_Area_in_Florida_(18473841561).jpg" rel="noopener">Jupiter Inlet Lighthouse at dusk</a>, U.S. Bureau of Land Management (public domain).</p>
                 <div class="footer-legal">
                     <a href="/privacy">Privacy Policy</a>
                     <a href="/terms">SMS Terms</a>

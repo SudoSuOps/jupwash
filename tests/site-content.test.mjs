@@ -24,7 +24,6 @@ test('power-wash prices, contacts and hero credit are current', () => {
   assert.match(pricing, /\$995/);
   assert.match(section('solar'), /\$995/);
   assert.match(section('solar'), /\$1,795/);
-  assert.match(html, /commons\.wikimedia\.org/);
   for (const [name, text] of [...pages, ['worker', worker], ['llms', llms]]) {
     assert.doesNotMatch(text, /\$300|\$550|561-600-9274|561-600-WASH|5616009274|wash@jupiterpowerwash\.com/, name);
   }
@@ -55,14 +54,17 @@ test('the site uses the green JPW roundel brand, not the lighthouse kit', () => 
   assert.doesNotMatch(html, /homage|quartered/i);
 });
 
-test('hero is the public-domain Jupiter Inlet Lighthouse photo, credited, with Palmetto Yellow accents', () => {
+test('hero is the Jupiter lighthouse sunset illustration, with Palmetto Yellow accents and the Proudly Jupiter strip', () => {
   const hero = html.match(/<section class="hero">[\s\S]*?<\/section>/)[0];
-  assert.match(hero, /images\/hero\/jupiter-inlet-lighthouse-dusk-1752w\.jpg/);
-  assert.match(hero, /alt="The red Jupiter Inlet Lighthouse at dusk/);
-  assert.doesNotMatch(html, /hero-pavers|Cvcuk/);
+  assert.match(hero, /images\/hero\/jupiter-lighthouse-sunset-1600w\.jpg/);
+  assert.match(hero, /alt="Illustration of the red Jupiter Inlet Lighthouse at sunset/);
+  assert.doesNotMatch(html, /hero-pavers|Cvcuk|jupiter-inlet-lighthouse-dusk/);
   assert.equal(existsSync(join(root, 'images/hero-pavers.jpg')), false);
-  assert.match(html, /Bureau of Land Management \(public domain\)/);
   assert.match(html, /--palmetto: #F2C94C/);
+  const town = section('jupiter');
+  const alts = [...town.matchAll(/alt="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(alts.length, 4);
+  for (const alt of alts) assert.match(alt, /^Illustration of /);
 });
 
 test('service illustrations are labelled as illustrations, not job photos', () => {
@@ -72,6 +74,23 @@ test('service illustrations are labelled as illustrations, not job photos', () =
   for (const alt of alts) assert.match(alt, /^Illustration of /);
   assert.doesNotMatch(section('work'), /images\/services\//);
   assert.match(html, /url\('images\/services\/pool-deck-1920w\.jpg'\)/);
+});
+
+test('SEO: real 404 page, pages.dev noindex, fresh sitemap, pressure-washing title and FAQ', () => {
+  const notFound = readFileSync(join(root, '404.html'), 'utf8');
+  assert.match(notFound, /<meta name="robots" content="noindex, follow">/);
+  assert.doesNotMatch(notFound, /rel="canonical"/);
+  assert.match(notFound, /href="\/"/);
+  const headers = readFileSync(join(root, '_headers'), 'utf8');
+  assert.match(headers, /https:\/\/:project\.pages\.dev\/\*\n\s+X-Robots-Tag: noindex/);
+  const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+  for (const loc of ['/', '/privacy', '/terms', '/coaster']) assert.match(sitemap, new RegExp(`<loc>https://jupiterpowerwash\\.com${loc}</loc>`));
+  assert.match(html, /<title>Pressure &amp; Power Washing in Jupiter, FL/);
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const faq = ld.find((b) => b['@type'] === 'FAQPage');
+  assert.equal(faq.mainEntity.length, (html.match(/class="faq-item"/g) || []).length);
+  assert.ok(faq.mainEntity.some((q) => /pressure washing the same as power washing/i.test(q.name)));
+  assert.match(llms, /Jupiter Inlet Lighthouse/);
 });
 
 test('page script hooks still exist', () => {
