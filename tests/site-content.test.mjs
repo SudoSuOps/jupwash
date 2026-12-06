@@ -71,7 +71,7 @@ test('hero is the owner + branded truck illustration, with Palmetto Yellow accen
 
 test('service illustrations are labelled as illustrations, not job photos', () => {
   const services = section('services');
-  const alts = [...services.matchAll(/<img [^>]*src="images\/services\/[^"]+"[^>]*alt="([^"]+)"/g)].map((m) => m[1]);
+  const alts = [...services.matchAll(/<img [^>]*src="images\/(?:services|jobs)\/[^"]+"[^>]*alt="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(alts.length, 5);
   for (const alt of alts) assert.match(alt, /^Illustration of /);
   assert.doesNotMatch(section('work'), /images\/services\//);
@@ -160,7 +160,8 @@ test('mobile car wash is quote-only; soap dishes, $25 and $99 stay gone', () => 
 test('work section: owner illustration (labelled) + the real paver photo, never a before-and-after', () => {
   const work = section('work');
   assert.match(work, /owner-waving-illustration-3x4-540w\.jpg/);
-  assert.match(work, /owner-pool-cage-illustration-480w\.jpg/);
+  assert.match(work, /owner-driveway-hd-illustration-960w\.jpg/);
+  assert.match(section('services'), /owner-pool-cage-illustration-480w\.jpg/);
   assert.match(work, /alt="Illustration of the Jupiter Power Wash owner/);
   assert.match(work, /<figcaption>Illustration of our owner/);
   assert.doesNotMatch(work, /thumbs-up|sunset-driveway/);
@@ -210,7 +211,7 @@ test('worker and llms: car wash quote-only, commercial custom quote, no soap dis
   assert.doesNotMatch(worker, /\$99\/month for unlimited exterior washes/);
   assert.doesNotMatch(worker, /JUP WASH SOAP DISHES/);
   assert.match(worker, /There is no video on the website/);
-  assert.match(worker, /one waving in front of a Florida home, and one pressure washing a screened pool cage/);
+  assert.match(worker, /one waving in front of a Florida home, and one running a surface cleaner on a driveway/);
   assert.doesNotMatch(worker + llms, /technician giving a thumbs-up/);
   assert.doesNotMatch(llms, /soap dish/i);
   assert.doesNotMatch(llms, /\$25/);
