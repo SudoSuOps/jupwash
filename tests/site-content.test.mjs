@@ -121,9 +121,12 @@ test('solar and commercial pages: canonical, H1, contacts, structured data, nav,
   assert.match(solar, /single-story homes only/i);
   assert.match(solar, /\$995/);
   assert.match(solar, /\$1,795/);
-  const alts = [...solar.matchAll(/images\/solar\/[^"]+"[^>]*alt="([^"]+)"/g)].map((m) => m[1]);
+  const alts = [...solar.matchAll(/images\/solar\/solar-(?:before|after)[^"]+"[^>]*alt="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(alts.length, 2);
   for (const alt of alts) assert.match(alt, /^Illustration: /);
+  for (const m of solar.matchAll(/<img [^>]*alt="([^"]+)"/g)) {
+    if (!/JPW roundel|Jupiter Power Wash$/.test(m[1])) assert.match(m[1], /^Illustration/, m[1]);
+  }
   assert.match(solar, /<figcaption>Illustration: /);
 });
 
@@ -155,7 +158,8 @@ test('mobile car wash is quote-only; soap dishes, $25 and $99 stay gone', () => 
 
 test('work section: owner illustration (labelled) + the real paver photo, never a before-and-after', () => {
   const work = section('work');
-  assert.match(work, /owner-with-wand-illustration-864w\.jpg/);
+  assert.match(work, /owner-portrait-illustration-864w\.jpg/);
+  assert.match(work, /owner-driveway-illustration-480w\.jpg/);
   assert.match(work, /alt="Illustration of the Jupiter Power Wash owner/);
   assert.match(work, /<figcaption>Illustration of our owner/);
   assert.doesNotMatch(work, /thumbs-up|sunset-driveway/);
@@ -205,7 +209,7 @@ test('worker and llms: car wash quote-only, commercial custom quote, no soap dis
   assert.doesNotMatch(worker, /\$99\/month for unlimited exterior washes/);
   assert.doesNotMatch(worker, /JUP WASH SOAP DISHES/);
   assert.match(worker, /There is no video on the website/);
-  assert.match(worker, /illustration of the owner in a green crew tee holding a pressure washer wand/);
+  assert.match(worker, /standing portrait holding a pressure washer wand, and one running a surface cleaner on a driveway/);
   assert.doesNotMatch(worker + llms, /thumbs-up/);
   assert.doesNotMatch(llms, /soap dish/i);
   assert.doesNotMatch(llms, /\$25/);

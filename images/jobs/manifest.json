@@ -1,11 +1,12 @@
 [
  {
-  "file": "owner-with-wand-illustration-864w.jpg",
-  "width": 864,
-  "height": 1152,
-  "crop": "portrait-3x4",
-  "alt": "Illustration of the Jupiter Power Wash owner in a green crew tee, holding a pressure washer wand",
-  "note": "Owner-supplied render (illustration, not a photograph). Published at 432 and 864 wide, webp + jpg. Replaced the thumbs-up photo on 2026-12-06."
+  "file": "owner-driveway-illustration-480w.jpg",
+  "width": 480,
+  "height": 270,
+  "crop": "landscape-16x9",
+  "alt": "Illustration of the Jupiter Power Wash owner running a surface cleaner on a home's driveway",
+  "also": "owner-portrait-illustration-432w/864w (standing portrait, from dadrender1.jpg)",
+  "note": "Owner-supplied render cropped from jpwdrway.png (illustration, not a photograph). Also: owner-truck-trailer tile (commercial page). The solar-roof scene is the full-res render in images/solar/"
  },
  {
   "original": "originals/paver_detail.jpg",
