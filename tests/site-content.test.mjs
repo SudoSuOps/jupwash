@@ -9,6 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const html = readFileSync(join(root, 'index.html'), 'utf8');
 const worker = readFileSync(join(root, 'worker/index.js'), 'utf8');
 const llms = readFileSync(join(root, 'llms.txt'), 'utf8');
+const css = readFileSync(join(root, 'css/site.css'), 'utf8');
 
 function section(id) {
   const match = html.match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`));
@@ -60,7 +61,7 @@ test('hero is the Jupiter lighthouse sunset illustration, with Palmetto Yellow a
   assert.match(hero, /alt="Illustration of the red Jupiter Inlet Lighthouse at sunset/);
   assert.doesNotMatch(html, /hero-pavers|Cvcuk|jupiter-inlet-lighthouse-dusk/);
   assert.equal(existsSync(join(root, 'images/hero-pavers.jpg')), false);
-  assert.match(html, /--palmetto: #F2C94C/);
+  assert.match(css, /--palmetto: #F2C94C/);
   const town = section('jupiter');
   const alts = [...town.matchAll(/alt="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(alts.length, 4);
@@ -73,7 +74,7 @@ test('service illustrations are labelled as illustrations, not job photos', () =
   assert.equal(alts.length, 5);
   for (const alt of alts) assert.match(alt, /^Illustration of /);
   assert.doesNotMatch(section('work'), /images\/services\//);
-  assert.match(html, /url\('images\/services\/pool-deck-1920w\.jpg'\)/);
+  assert.match(css, /url\('\.\.\/images\/services\/pool-deck-1920w\.jpg'\)/);
 });
 
 test('SEO: real 404 page, pages.dev noindex, fresh sitemap, pressure-washing title and FAQ', () => {
@@ -93,6 +94,42 @@ test('SEO: real 404 page, pages.dev noindex, fresh sitemap, pressure-washing tit
   assert.match(llms, /Jupiter Inlet Lighthouse/);
 });
 
+test('solar and commercial pages: canonical, H1, contacts, structured data, nav, sitemap', () => {
+  const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+  for (const [file, path] of [['solar-panel-cleaning.html', '/solar-panel-cleaning'], ['commercial.html', '/commercial']]) {
+    const page = readFileSync(join(root, file), 'utf8');
+    assert.match(page, new RegExp(`<link rel="canonical" href="https://jupiterpowerwash\\.com${path}">`), file);
+    assert.equal((page.match(/<h1>/g) || []).length, 1, file);
+    assert.match(page, /tel:\+15615327120/);
+    assert.match(page, /cleanit@jupiterpowerwash\.com/);
+    assert.match(page, /href="\/css\/site\.css"/);
+    assert.doesNotMatch(page, /\$300|\$550|561-600-9274|wash@jupiterpowerwash/);
+    const ld = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    const faq = ld.find((b) => b['@type'] === 'FAQPage');
+    assert.equal(faq.mainEntity.length, (page.match(/class="faq-item"/g) || []).length, file);
+    assert.ok(ld.some((b) => b['@type'] === 'BreadcrumbList'), file);
+    assert.match(sitemap, new RegExp(`<loc>https://jupiterpowerwash\\.com${path}</loc>`));
+    assert.match(html, new RegExp(`href="${path}"`));
+    for (const m of page.matchAll(/(?:src|srcset)="([^"]+)"/g)) {
+      for (const part of m[1].split(',')) {
+        const url = part.trim().split(/\s+/)[0];
+        if (/^\//.test(url)) assert.equal(existsSync(join(root, url)), true, `${file}: ${url}`);
+      }
+    }
+  }
+  const solar = readFileSync(join(root, 'solar-panel-cleaning.html'), 'utf8');
+  assert.match(solar, /single-story homes only/i);
+  assert.match(solar, /\$995/);
+  assert.match(solar, /\$1,795/);
+  const alts = [...solar.matchAll(/images\/solar\/solar-(?:before|after)[^"]+"[^>]*alt="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(alts.length, 2);
+  for (const alt of alts) assert.match(alt, /^Illustration: /);
+  for (const m of solar.matchAll(/<img [^>]*alt="([^"]+)"/g)) {
+    if (!/JPW roundel|Jupiter Power Wash$/.test(m[1])) assert.match(m[1], /^Illustration/, m[1]);
+  }
+  assert.match(solar, /<figcaption>Illustration: /);
+});
+
 test('page script hooks still exist', () => {
   for (const id of ['contactForm', 'formStatus', 'contactTurnstile', 'contact-photos', 'photoNote', 'chatbotToggle',
     'chatbotWindow', 'chatbotClose', 'chatMessages', 'chatInput', 'chatSend', 'navLinks']) {
@@ -104,20 +141,28 @@ test('page script hooks still exist', () => {
   assert.match(html, /\/api\/chat/);
 });
 
-test('car wash and soap dish offers are gone from the site', () => {
-  assert.doesNotMatch(html, /id="cars"|id="soap"|href="#cars"|href="#soap"|images\/soap/i);
-  assert.doesNotMatch(html, /soap dish|soap dishes|exterior car wash|car cleaning/i);
+test('mobile car wash is quote-only; soap dishes, $25 and $99 stay gone', () => {
+  const comm = readFileSync(join(root, 'commercial.html'), 'utf8');
+  assert.match(comm, /id="car-wash"/);
+  assert.match(comm, /power wash on site and hand dry/i);
+  for (const text of [html, comm]) {
+    assert.doesNotMatch(text, /id="soap"|href="#soap"|images\/soap|soap dish/i);
+    assert.doesNotMatch(text, /\$25/);
+    assert.doesNotMatch(text, /\$99(?!\d)/);
+  }
+  assert.match(html, /href="\/commercial#car-wash"/);
   assert.doesNotMatch(html, /\$25/);
   assert.doesNotMatch(html, /\$99(?!\d)/);
   assert.equal(existsSync(join(root, 'images/soap')), false);
 });
 
-test('job photographs are the two real crops and are not a before-and-after', () => {
+test('work section: owner illustration (labelled) + the real paver photo, never a before-and-after', () => {
   const work = section('work');
-  assert.match(work, /jupwash-thumbs-up-portrait-4x5-800w\.jpg/);
-  assert.match(work, /jupwash-thumbs-up-portrait-4x5-1200w\.webp/);
-  assert.match(work, /jupwash-thumbs-up-portrait-4x5-400w\.webp/);
-  assert.doesNotMatch(work, /thumbs-up-landscape|sunset-driveway/);
+  assert.match(work, /owner-portrait-illustration-864w\.jpg/);
+  assert.match(work, /owner-driveway-illustration-480w\.jpg/);
+  assert.match(work, /alt="Illustration of the Jupiter Power Wash owner/);
+  assert.match(work, /<figcaption>Illustration of our owner/);
+  assert.doesNotMatch(work, /thumbs-up|sunset-driveway/);
   assert.match(work, /object-fit: contain|work-shot-lead/);
   assert.match(work, /octagon-paver-detail-landscape-16x9-1600w\.jpg/);
   assert.match(work, /octagon-paver-detail-portrait-4x5-2400w\.webp/);
@@ -152,16 +197,21 @@ test('every local image referenced by the homepage exists', () => {
   }
 });
 
-test('worker and llms drop car wash and soap dish offers, and still have no published video', () => {
-  assert.match(worker, /does not offer exterior car washing and does not sell soap dishes/i);
-  assert.match(worker, /focuses on power washing/);
+test('worker and llms: car wash quote-only, commercial custom quote, no soap dishes, no video', () => {
+  assert.match(worker, /MOBILE CAR WASH:/);
+  assert.match(worker, /Never quote a car wash price/);
+  assert.match(worker, /COMMERCIAL:/);
+  assert.match(worker, /does not sell soap dishes/i);
   assert.match(worker, /Do not quote \$25 or \$99/);
+  assert.match(llms, /Mobile car wash for homes and businesses/);
+  assert.match(llms, /solar-panel-cleaning/);
   assert.doesNotMatch(worker, /\$25 for one exterior wash/);
   assert.doesNotMatch(worker, /\$99\/month for unlimited exterior washes/);
   assert.doesNotMatch(worker, /JUP WASH SOAP DISHES/);
   assert.match(worker, /There is no video on the website/);
-  assert.match(worker, /thumbs-up while holding a pressure washer wand/);
-  assert.doesNotMatch(llms, /exterior car wash|soap dish/i);
+  assert.match(worker, /standing portrait holding a pressure washer wand, and one running a surface cleaner on a driveway/);
+  assert.doesNotMatch(worker + llms, /thumbs-up/);
+  assert.doesNotMatch(llms, /soap dish/i);
   assert.doesNotMatch(llms, /\$25/);
   assert.doesNotMatch(llms, /\$99(?!\d)/);
   assert.doesNotMatch(llms, /montage|homepage film/i);
