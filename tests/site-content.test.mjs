@@ -46,13 +46,32 @@ test('the site uses the green JPW roundel brand, not the lighthouse kit', () => 
   assert.equal(manifest.theme_color, '#0B5D3B');
   for (const icon of manifest.icons) assert.equal(existsSync(join(root, icon.src)), true, icon.src);
   for (const [name, text] of pages) {
-    assert.doesNotMatch(text, /#3F5F56|#C9A876|#FAF5EA|Space Grotesk|jupwash-logo|lighthouse/i, name);
+    assert.doesNotMatch(text, /#3F5F56|#C9A876|#FAF5EA|Space Grotesk|jupwash-logo|logo-solar|lighthouse-logo/i, name);
   }
   assert.doesNotMatch(worker, /#3F5F56|#C9A876|#FAF5EA/);
   const brand = readdirSync(join(root, 'images/brand'));
   assert.equal(brand.some((f) => f.startsWith('jupwash-')), false);
   // R1 "Homage" (quartered roundel) is never used.
   assert.doesNotMatch(html, /homage|quartered/i);
+});
+
+test('hero is the public-domain Jupiter Inlet Lighthouse photo, credited, with Palmetto Yellow accents', () => {
+  const hero = html.match(/<section class="hero">[\s\S]*?<\/section>/)[0];
+  assert.match(hero, /images\/hero\/jupiter-inlet-lighthouse-dusk-1752w\.jpg/);
+  assert.match(hero, /alt="The red Jupiter Inlet Lighthouse at dusk/);
+  assert.doesNotMatch(html, /hero-pavers|Cvcuk/);
+  assert.equal(existsSync(join(root, 'images/hero-pavers.jpg')), false);
+  assert.match(html, /Bureau of Land Management \(public domain\)/);
+  assert.match(html, /--palmetto: #F2C94C/);
+});
+
+test('service illustrations are labelled as illustrations, not job photos', () => {
+  const services = section('services');
+  const alts = [...services.matchAll(/<img [^>]*src="images\/services\/[^"]+"[^>]*alt="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(alts.length, 5);
+  for (const alt of alts) assert.match(alt, /^Illustration of /);
+  assert.doesNotMatch(section('work'), /images\/services\//);
+  assert.match(html, /url\('images\/services\/pool-deck-1920w\.jpg'\)/);
 });
 
 test('page script hooks still exist', () => {

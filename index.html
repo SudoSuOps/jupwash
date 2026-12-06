@@ -287,6 +287,8 @@
             --deep-3: #05301F;
             --bright: #2BB673;
             --bright-2: #22995F;
+            --palmetto: #F2C94C;   /* Palmetto Yellow: accents on green only, never text on white */
+            --palmetto-2: #E3B53A;
             --mint: #E6F5EC;
             --mint-2: #CDEBD9;
             --grey: #F3F4F6;
@@ -347,7 +349,7 @@
             font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
             color: var(--bright-2); margin-bottom: 1rem;
         }
-        .section-label::before { content: ''; width: 18px; height: 3px; border-radius: 3px; background: var(--bright); }
+        .section-label::before { content: ''; width: 18px; height: 3px; border-radius: 3px; background: var(--palmetto); }
         .section-title { margin-bottom: .6rem; }
         .section-subtitle { font-size: 1.12rem; color: var(--ink-2); margin: 0 auto; max-width: 640px; }
 
@@ -414,23 +416,19 @@
             color: #fff;
             padding: clamp(56px, 8vw, 104px) 0 clamp(64px, 9vw, 120px);
         }
-        .hero::after {
-            content: ''; position: absolute; right: -180px; bottom: -220px; width: 620px; height: 620px; border-radius: 50%;
-            border: 2px solid rgba(43, 182, 115, .25); box-shadow: 0 0 0 60px rgba(43, 182, 115, .05), 0 0 0 120px rgba(43, 182, 115, .03);
-            pointer-events: none;
-        }
         .hero-container {
-            position: relative; z-index: 1; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter);
-            display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 72px); align-items: center;
+            max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter);
+            display: grid; grid-template-columns: minmax(0, 600px); align-items: center;
         }
+        .hero-content { position: relative; z-index: 2; }
         .hero-badge {
             display: inline-flex; align-items: center; gap: .6rem; padding: .45rem 1rem; border-radius: 999px;
             background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18);
             font-size: .9rem; font-weight: 500; color: #DDF3E7; margin-bottom: 1.5rem;
         }
-        .hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bright); box-shadow: 0 0 0 4px rgba(43, 182, 115, .25); }
+        .hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--palmetto); box-shadow: 0 0 0 4px rgba(242, 201, 76, .25); }
         .hero h1 { color: #fff; margin-bottom: 1.2rem; }
-        .hero h1 .highlight { color: var(--bright); }
+        .hero h1 .highlight { color: var(--palmetto); }
         .hero-subtitle { font-size: clamp(1.05rem, 1.6vw, 1.22rem); color: #D3E6DB; max-width: 560px; margin-bottom: 1.8rem; }
         .hero-subtitle strong { color: #fff; }
         .hero-prices { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 2rem; }
@@ -438,31 +436,44 @@
             display: flex; flex-direction: column; min-width: 150px; padding: 14px 20px; border-radius: var(--radius-sm);
             background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16);
         }
-        .hero-price span { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #A9D8BD; }
+        .hero-price span { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--palmetto); }
         .hero-price strong { font-family: var(--display); font-stretch: 112%; font-size: 2rem; font-weight: 800; line-height: 1.1; color: #fff; }
         .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
         .hero .btn-secondary { background: transparent; border-color: rgba(255, 255, 255, .5); }
         .hero .btn-secondary:hover { background: #fff; color: var(--deep); }
         .hero-tagline { margin: 1.6rem 0 0; font-size: .95rem; color: #A9D8BD; }
-        .hero-visual { position: relative; }
-        .hero-photo {
-            position: relative; border-radius: 26px; overflow: hidden; aspect-ratio: 4 / 4.4;
-            box-shadow: var(--shadow-lg); border: 6px solid rgba(255, 255, 255, .1);
+        /* Lighthouse scene: full-height on the right, fading into the green behind the copy. */
+        .hero { min-height: clamp(640px, 86vh, 860px); display: flex; align-items: center; }
+        .hero > .hero-container { width: 100%; }
+        .hero-visual { position: absolute; top: 0; right: 0; bottom: 0; width: 60%; z-index: 1; }
+        .hero-photo { position: absolute; inset: 0; overflow: hidden; }
+        .hero-photo picture, .hero-photo img { display: block; width: 100%; height: 100%; }
+        .hero-photo img {
+            object-fit: cover; object-position: 0% 55%;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .55) 22%, #000 48%);
+            mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .55) 22%, #000 48%);
         }
-        .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-photo::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none;
+            background: linear-gradient(0deg, rgba(5, 48, 31, .55) 0%, rgba(5, 48, 31, 0) 30%);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 48%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 48%);
+        }
         .hero-image-tag {
-            position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px;
-            background: rgba(5, 48, 31, .78); color: #fff; font-size: .85rem; font-weight: 600; backdrop-filter: blur(6px);
+            position: absolute; right: 112px; bottom: 32px; z-index: 2; padding: 8px 14px; border-radius: 999px;
+            background: rgba(5, 48, 31, .7); color: #fff; font-size: .85rem; font-weight: 600;
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
         }
         .hero-roundel {
-            position: absolute; top: -28px; right: -20px; width: clamp(120px, 14vw, 170px); height: auto;
-            filter: drop-shadow(0 14px 28px rgba(0, 0, 0, .35));
+            position: absolute; right: clamp(24px, 4vw, 56px); top: clamp(28px, 4vw, 56px); z-index: 2;
+            width: clamp(120px, 12vw, 168px); height: auto;
+            filter: drop-shadow(0 14px 28px rgba(0, 0, 0, .4));
             animation: roundelIn .9s cubic-bezier(.2, .8, .2, 1) both;
         }
         @keyframes roundelIn { from { transform: rotate(-25deg) scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
 
         /* ===== Call banner + stats ===== */
-        .call-banner { background: var(--bright); color: var(--deep-3); }
+        .call-banner { background: var(--palmetto); color: var(--deep-3); }
         .call-banner-inner {
             max-width: var(--wrap); margin: 0 auto; padding: 14px var(--gutter);
             display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1rem; text-align: center;
@@ -500,6 +511,14 @@
         .service-card.wide.home h3 { color: #fff; }
         .service-card.wide.home p { color: #CFE5D8; }
         .service-card.wide.home .service-icon { background: rgba(43, 182, 115, .18); color: var(--bright); }
+        .service-card { overflow: hidden; }
+        .service-art { display: block; margin: -28px -28px 10px; background: var(--grey); }
+        .service-art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s ease; }
+        .service-card:hover .service-art img { transform: scale(1.04); }
+        .service-card.wide.home { padding: 0; gap: 0; align-items: stretch; }
+        .service-card.wide.home > div { padding: 32px 36px; align-self: center; }
+        .service-art-wide { flex: 0 0 46%; margin: 0; }
+        .service-art-wide img { height: 100%; aspect-ratio: 16 / 10; }
         .service-icon {
             flex: none; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
             background: var(--mint); color: var(--deep);
@@ -536,12 +555,12 @@
         .price-amount small { font-size: .35em; font-weight: 700; color: var(--ink-3); letter-spacing: 0; margin-left: 4px; }
         .price-sub { color: var(--ink-2); margin: 0; }
         .price-card.featured { background: var(--deep); border-color: var(--deep); box-shadow: var(--shadow-lg); }
-        .price-card.featured h3 { color: #A9D8BD; }
+        .price-card.featured h3 { color: var(--palmetto); }
         .price-card.featured .price-amount { color: #fff; }
         .price-card.featured .price-sub, .price-card.featured .price-list li { color: #D3E6DB; }
         .price-tag {
             position: absolute; top: -14px; right: 24px; padding: 6px 14px; border-radius: 999px; box-shadow: var(--shadow);
-            background: var(--bright); color: var(--deep-3); font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+            background: var(--palmetto); color: var(--deep-3); font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
         }
         .price-list { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: .7rem; }
         .price-list li { display: flex; gap: .6rem; align-items: flex-start; color: var(--ink-2); font-size: .96rem; }
@@ -624,7 +643,7 @@
         .prevention-banner p { color: #D3E6DB; max-width: 760px; }
         .prevention-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 1.6rem; }
         .prevention-stats .stat { padding: 18px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, .07); }
-        .prevention-stats .stat-number { color: var(--bright); display: block; }
+        .prevention-stats .stat-number { color: var(--palmetto); display: block; }
         .prevention-stats .stat-label { color: #D3E6DB; }
         .cleaner-for { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--bright-2); margin-bottom: .6rem; }
         .cleaner-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; text-align: left; }
@@ -657,7 +676,14 @@
         .about-feature-icon svg { width: 20px; height: 20px; }
 
         /* ===== Booking ===== */
-        .booking { padding: var(--section) 0 clamp(40px, 5vw, 64px); background: var(--grey); }
+        .booking {
+            padding: var(--section) 0; color: #fff;
+            background: linear-gradient(180deg, rgba(5, 48, 31, .78), rgba(5, 48, 31, .62)), url('images/services/pool-deck-1920w.jpg') center 60% / cover no-repeat;
+        }
+        .booking .section-title { color: #fff; }
+        .booking .section-subtitle { color: #E2F1E8; }
+        .booking .section-label { color: var(--palmetto); }
+        .booking .booking-card { background: rgba(11, 93, 59, .92); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
         .booking-card {
             max-width: 760px; margin: 0 auto; padding: clamp(32px, 5vw, 48px); border-radius: 28px; text-align: center;
             background: var(--deep); color: #fff; box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
@@ -670,12 +696,12 @@
             display: inline-flex; align-items: center; gap: .8rem; font-family: var(--display); font-stretch: 112%;
             font-weight: 800; font-size: clamp(2.2rem, 6vw, 3.6rem); color: #fff; text-decoration: none; line-height: 1.1;
         }
-        .call-cta-number svg { color: var(--bright); }
-        .call-cta-number:hover { color: var(--bright); }
+        .call-cta-number svg { color: var(--palmetto); }
+        .call-cta-number:hover { color: var(--palmetto); }
         .call-cta-sub { color: #D3E6DB; margin: 1rem auto 0; max-width: 520px; }
 
         /* ===== Contact ===== */
-        .contact { background: var(--grey); padding-top: clamp(40px, 5vw, 64px); }
+        .contact { background: var(--grey); }
         .contact-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
         .contact-info > p { color: var(--ink-2); }
         .contact-methods { display: grid; gap: 14px; margin-top: 1.6rem; }
@@ -728,7 +754,7 @@
         .testimonials { padding: var(--section) 0; background: #fff; text-align: center; }
         .testimonial-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 3rem; text-align: left; }
         .testimonial-card { display: flex; flex-direction: column; padding: 28px; border-radius: var(--radius); background: var(--grey); border: 1px solid var(--grey-2); }
-        .testimonial-stars { color: var(--bright); letter-spacing: 3px; font-size: 1.05rem; margin-bottom: .8rem; }
+        .testimonial-stars { color: var(--palmetto-2); letter-spacing: 3px; font-size: 1.05rem; margin-bottom: .8rem; }
         .testimonial-text { color: var(--ink-2); flex: 1; }
         .testimonial-author { display: flex; flex-direction: column; }
         .author-name { font-family: var(--display); font-weight: 700; }
@@ -761,15 +787,15 @@
         .gear-copy .btn-primary { margin-top: .6rem; }
 
         /* ===== Footer ===== */
-        footer { background: var(--deep-3); color: #C2DCCD; padding: clamp(56px, 7vw, 88px) 0 32px; }
+        footer { background: var(--deep-3); color: #C2DCCD; padding: clamp(56px, 7vw, 88px) 0 32px; border-top: 4px solid var(--palmetto); }
         .footer-container { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
-        .footer-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+        .footer-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1.3fr); gap: 32px; }
         .footer-brand .logo-icon-footer { width: 220px; height: auto; margin-bottom: 1.2rem; }
         .footer-brand p { font-size: .95rem; }
         footer a { color: #E2F1E8; text-decoration: none; }
-        footer a:hover { color: var(--bright); }
+        footer a:hover { color: var(--palmetto); }
         .footer-links h4 { color: #fff; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1rem; }
-        .footer-links ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; font-size: .95rem; overflow-wrap: anywhere; }
+        .footer-links ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; font-size: .95rem; overflow-wrap: break-word; }
         .footer-bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .85rem; }
         .footer-bottom p { margin: 0 0 .5rem; }
         .photo-credit a { text-decoration: underline; }
@@ -826,7 +852,12 @@
             .nav-links.open { display: flex; }
             .nav-links a { display: block; padding: 14px 0; border-bottom: 1px solid var(--grey-2); font-size: 1.05rem; }
             .hero-container, .about-grid, .contact-grid, .gear-inner { grid-template-columns: minmax(0, 1fr); }
-            .hero-visual { max-width: 520px; width: 100%; margin: 0 auto; }
+            .hero { display: block; min-height: 0; padding-top: 0; }
+            .hero-container { display: flex; flex-direction: column; }
+            .hero-visual { position: relative; order: -1; align-self: stretch; width: auto; height: clamp(280px, 62vw, 420px); margin: 0 calc(-1 * var(--gutter)) 28px; }
+            .hero-photo img { object-position: 38% 55%; -webkit-mask-image: none; mask-image: none; }
+            .hero-photo::after { background: linear-gradient(0deg, var(--deep) 0%, rgba(11, 93, 59, .35) 28%, rgba(11, 93, 59, 0) 55%); -webkit-mask-image: none; mask-image: none; }
+            .hero-roundel { right: var(--gutter); top: auto; bottom: -20px; width: 112px; }
             .services-grid, .why-grid, .testimonial-grid, .why-solar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .solar-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -840,11 +871,15 @@
             .services-grid, .why-grid, .testimonial-grid, .why-solar-grid, .pricing-grid, .steps,
             .prevention-stats, .cleaner-split, .about-features, .solar-steps { grid-template-columns: minmax(0, 1fr); }
             .service-card.wide { flex-direction: column; align-items: flex-start; }
+            .service-card.wide.home { align-items: stretch; }
+            .service-card.wide.home > div { padding: 24px; }
+            .service-art-wide { flex-basis: auto; }
             .stats-container { gap: 8px; }
             .stat-label { font-size: .78rem; }
             .hero-price { min-width: 0; flex: 1 1 130px; }
             .hero-ctas > a { flex: 1 1 100%; }
-            .hero-roundel { right: -6px; top: -22px; width: 104px; }
+            .hero-roundel { width: 96px; }
+            .hero-image-tag { bottom: 16px; left: var(--gutter); right: auto; }
             .referral-content { grid-template-columns: minmax(0, 1fr); text-align: center; }
             .referral-code { justify-self: center; }
             .about-badge { right: 8px; }
@@ -925,8 +960,11 @@
             </div>
             <div class="hero-visual">
                 <div class="hero-photo">
-                    <img src="images/hero-pavers.jpg" width="1000" height="667" alt="Brick paver driveway being pressure washed, with the clean stripe showing next to the dirty pavers" fetchpriority="high">
-                    <span class="hero-image-tag">Brick paver cleaning</span>
+                    <picture>
+                        <source type="image/webp" srcset="images/hero/jupiter-inlet-lighthouse-dusk-960w.webp 960w, images/hero/jupiter-inlet-lighthouse-dusk-1752w.webp 1752w" sizes="(max-width: 920px) 100vw, 60vw">
+                        <img src="images/hero/jupiter-inlet-lighthouse-dusk-1752w.jpg" srcset="images/hero/jupiter-inlet-lighthouse-dusk-960w.jpg 960w, images/hero/jupiter-inlet-lighthouse-dusk-1752w.jpg 1752w" sizes="(max-width: 920px) 100vw, 60vw" width="1752" height="1144" alt="The red Jupiter Inlet Lighthouse at dusk, reflected in the water at Jupiter Inlet, Florida" fetchpriority="high">
+                    </picture>
+                    <span class="hero-image-tag">Jupiter Inlet Lighthouse &middot; Jupiter, FL</span>
                 </div>
                 <img class="hero-roundel" src="images/brand/jpw-roundel.svg" width="512" height="512" alt="">
             </div>
@@ -963,9 +1001,7 @@
             </div>
             <div class="services-grid">
                 <div class="service-card wide home">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><rect x="6.5" y="12" width="4" height="4"/><path d="M8.5 12v4M6.5 14h4"/><path d="M14 21v-6h3.5v6"/></svg>
-                    </div>
+                    <picture class="service-art service-art-wide"><source type="image/webp" srcset="images/services/home-exterior-960w.webp 960w, images/services/home-exterior-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 920px) 92vw, 520px"><img src="images/services/home-exterior-960w.jpg" srcset="images/services/home-exterior-960w.jpg 960w, images/services/home-exterior-1600w.jpg 1600w" sizes="(max-width: 640px) 92vw, (max-width: 920px) 92vw, 520px" width="960" height="540" alt="Illustration of a single-story Florida home with a clean stucco exterior, tile roof and driveway" loading="lazy" decoding="async"></picture>
                     <div>
                         <span class="specialty">Single-story homes</span>
                         <h3>Home Exteriors</h3>
@@ -973,22 +1009,22 @@
                     </div>
                 </div>
                 <div class="service-card">
-                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+                    <picture class="service-art"><source type="image/webp" srcset="images/services/driveway-640w.webp 640w, images/services/driveway-1080w.webp 1080w" sizes="(max-width: 640px) 92vw, (max-width: 920px) 46vw, 280px"><img src="images/services/driveway-640w.jpg" srcset="images/services/driveway-640w.jpg 640w, images/services/driveway-1080w.jpg 1080w" sizes="(max-width: 640px) 92vw, (max-width: 920px) 46vw, 280px" width="640" height="640" alt="Illustration of a clean concrete driveway leading to a single-story Florida home" loading="lazy" decoding="async"></picture>
                     <h3>Driveways</h3>
                     <p>Concrete or brick pavers: oil stains, tire marks, and years of Florida grime - gone. We'll make your driveway look like the day it was poured.</p>
                 </div>
                 <div class="service-card">
-                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+                    <picture class="service-art"><source type="image/webp" srcset="images/services/patio-640w.webp 640w, images/services/patio-1080w.webp 1080w" sizes="(max-width: 640px) 92vw, (max-width: 920px) 46vw, 280px"><img src="images/services/patio-640w.jpg" srcset="images/services/patio-640w.jpg 640w, images/services/patio-1080w.jpg 1080w" sizes="(max-width: 640px) 92vw, (max-width: 920px) 46vw, 280px" width="640" height="640" alt="Illustration of a clean paver patio with a table and umbrella outside a Florida home" loading="lazy" decoding="async"></picture>
                     <h3>Patios</h3>
                     <p>Get your outdoor living space back. We lift away mold, mildew, and algae so you can enjoy your patio again.</p>
                 </div>
                 <div class="service-card">
-                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h20M2 17h20M4 12c0-1 1-2 2-2s2 1 3 1 2-1 3-1 2 1 3 1 2-1 3-1 2 1 2 2M4 17c0-1 1-2 2-2s2 1 3 1 2-1 3-1 2 1 3 1 2-1 3-1 2 1 2 2"/><circle cx="12" cy="6" r="3"/></svg></div>
+                    <picture class="service-art"><source type="image/webp" srcset="images/services/pool-cage-640w.webp 640w, images/services/pool-cage-1080w.webp 1080w" sizes="(max-width: 640px) 92vw, (max-width: 920px) 46vw, 280px"><img src="images/services/pool-cage-640w.jpg" srcset="images/services/pool-cage-640w.jpg 640w, images/services/pool-cage-1080w.jpg 1080w" sizes="(max-width: 640px) 92vw, (max-width: 920px) 46vw, 280px" width="640" height="640" alt="Illustration of a screened pool cage over a clean stone pool deck" loading="lazy" decoding="async"></picture>
                     <h3>Pool Areas</h3>
                     <p>Pool decks and cages take a beating from the sun and standing water. We clear the algae and slip hazards safely.</p>
                 </div>
                 <div class="service-card">
-                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 20h20M4 20V10l4-4h8l4 4v10"/><path d="M8 20v-6h8v6"/></svg></div>
+                    <picture class="service-art"><source type="image/webp" srcset="images/services/walkway-640w.webp 640w, images/services/walkway-1080w.webp 1080w" sizes="(max-width: 640px) 92vw, (max-width: 920px) 46vw, 280px"><img src="images/services/walkway-640w.jpg" srcset="images/services/walkway-640w.jpg 640w, images/services/walkway-1080w.jpg 1080w" sizes="(max-width: 640px) 92vw, (max-width: 920px) 46vw, 280px" width="640" height="640" alt="Illustration of a clean stone walkway through a lawn to a Florida home entrance" loading="lazy" decoding="async"></picture>
                     <h3>Sidewalks</h3>
                     <p>Safer footing and a cleaner curb appeal. We wash walkways front to back so the whole property looks cared for.</p>
                 </div>
@@ -1537,7 +1573,7 @@
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2026 Jupiter Power Wash, operated by Caballerz Network LLC. All rights reserved.</p>
-                <p class="photo-credit">Hero photo: <a href="https://commons.wikimedia.org/wiki/File:Driveway-Cleaning-1-1.jpg" rel="noopener">&ldquo;Pressure washing block paving&rdquo;</a> by Cvcuk, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a></p>
+                <p class="photo-credit">Hero photo: <a href="https://commons.wikimedia.org/wiki/File:MY_Public_Lands_Roadtrip-_Jupiter_Inlet_Lighthouse_Outstanding_Natural_Area_in_Florida_(18473841561).jpg" rel="noopener">Jupiter Inlet Lighthouse at dusk</a>, U.S. Bureau of Land Management (public domain).</p>
                 <div class="footer-legal">
                     <a href="/privacy">Privacy Policy</a>
                     <a href="/terms">SMS Terms</a>
