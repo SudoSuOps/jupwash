@@ -1,11 +1,11 @@
 [
  {
-  "file": "jupwash-thumbs-up-portrait-4x5-800w.jpg",
-  "width": 800,
-  "height": 1000,
-  "crop": "portrait-4x5",
-  "alt": "Technician giving a thumbs-up while holding a pressure washer wand on an octagon paver driveway outside a Florida home",
-  "note": "Published sizes are portrait 4:5 at 400, 800, and 1200. The 16:9 crop is not published."
+  "file": "owner-with-wand-illustration-864w.jpg",
+  "width": 864,
+  "height": 1152,
+  "crop": "portrait-3x4",
+  "alt": "Illustration of the Jupiter Power Wash owner in a green crew tee, holding a pressure washer wand",
+  "note": "Owner-supplied render (illustration, not a photograph). Published at 432 and 864 wide, webp + jpg. Replaced the thumbs-up photo on 2026-12-06."
  },
  {
   "original": "originals/paver_detail.jpg",
