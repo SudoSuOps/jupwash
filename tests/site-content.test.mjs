@@ -131,6 +131,18 @@ test('solar and commercial pages: canonical, H1, contacts, structured data, nav,
   assert.match(solar, /<figcaption>Illustration: /);
 });
 
+test('every page footer carries the operator and D-U-N-S; schema lists the parent org', () => {
+  for (const f of ['index.html', 'solar-panel-cleaning.html', 'commercial.html', 'privacy.html', 'terms.html', 'coaster.html', '404.html']) {
+    const page = readFileSync(join(root, f), 'utf8');
+    const footer = page.match(/<footer[\s\S]*?<\/footer>/)[0];
+    assert.match(footer, /Caballerz Network LLC \(d\/b\/a Swarm and Bee\) &middot; D-U-N-S 138652395/, f);
+  }
+  const lb = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(lb.parentOrganization.duns, '138652395');
+  assert.equal(lb.parentOrganization.name, 'Caballerz Network LLC');
+  assert.match(llms, /D-U-N-S 138652395/);
+});
+
 test('page script hooks still exist', () => {
   for (const id of ['contactForm', 'formStatus', 'contactTurnstile', 'contact-photos', 'photoNote', 'chatbotToggle',
     'chatbotWindow', 'chatbotClose', 'chatMessages', 'chatInput', 'chatSend', 'navLinks']) {
