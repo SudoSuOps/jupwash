@@ -74,9 +74,7 @@ test('service illustrations are labelled as illustrations, not job photos', () =
   const alts = [...services.matchAll(/<img [^>]*src="images\/(?:services|jobs)\/[^"]+"[^>]*alt="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(alts.length, 5);
   for (const alt of alts) assert.match(alt, /^Illustration of /);
-  for (const m of section('work').matchAll(/<img [^>]*alt="([^"]+)"/g)) {
-    if (!/octagon concrete pavers/.test(m[1])) assert.match(m[1], /^Illustration/, m[1]);
-  }
+  for (const m of section('work').matchAll(/<img [^>]*alt="([^"]+)"/g)) assert.match(m[1], /^Illustration/, m[1]);
   assert.match(css, /url\('\.\.\/images\/services\/pool-deck-1920w\.jpg'\)/);
 });
 
@@ -159,21 +157,18 @@ test('mobile car wash is quote-only; soap dishes, $25 and $99 stay gone', () => 
   assert.equal(existsSync(join(root, 'images/soap')), false);
 });
 
-test('work section: owner illustration (labelled) + the real paver photo, never a before-and-after', () => {
+test('work section: owner + patio illustrations, all labelled; the paver photo is gone', () => {
   const work = section('work');
   assert.match(work, /owner-waving-illustration-3x4-540w\.jpg/);
   assert.match(work, /images\/services\/pool-deck-960w\.jpg/);
+  assert.match(work, /patio-entertaining-illustration-640w\.jpg/);
   assert.match(work, /<figcaption>Illustration: a clean Jupiter pool patio/);
+  assert.match(work, /<figcaption>Illustration: a clean paver patio/);
   assert.match(section('services'), /owner-pool-cage-illustration-480w\.jpg/);
   assert.match(section('services'), /owner-driveway-hd-illustration-960w\.jpg/);
-  assert.match(work, /alt="Illustration of the Jupiter Power Wash owner/);
-  assert.match(work, /<figcaption>Illustration of our owner/);
-  assert.doesNotMatch(work, /thumbs-up|sunset-driveway/);
-  assert.match(work, /object-fit: contain|work-shot-lead/);
-  assert.match(work, /octagon-paver-detail-landscape-16x9-1600w\.jpg/);
-  assert.match(work, /octagon-paver-detail-portrait-4x5-2400w\.webp/);
-  assert.match(work, /Close-up of octagon concrete pavers with a brick border beside a lawn/);
-  assert.doesNotMatch(work, /before|after|unsplash|pexels|shutterstock|hero-pavers|wikimedia/i);
+  for (const m of work.matchAll(/<img [^>]*alt="([^"]+)"/g)) assert.match(m[1], /^Illustration/, m[1]);
+  assert.doesNotMatch(html, /octagon-paver|octagon concrete pavers/i);
+  assert.doesNotMatch(work, /thumbs-up|sunset-driveway|unsplash|pexels|shutterstock|hero-pavers|wikimedia/i);
 });
 
 test('withdrawn video and bull artwork are not on the page', () => {
