@@ -16,14 +16,54 @@ function section(id) {
   return match[0];
 }
 
-test('power-wash prices and hero credit stay', () => {
-  assert.match(html, /\$300/);
-  assert.match(html, /\$550/);
-  assert.match(html, /\$995/);
-  assert.match(html, /\$1,795/);
+const pages = ['index.html', 'coaster.html', 'privacy.html', 'terms.html'].map((f) => [f, readFileSync(join(root, f), 'utf8')]);
+
+test('power-wash prices, contacts and hero credit are current', () => {
+  const pricing = section('pricing');
+  assert.match(pricing, /\$495/);
+  assert.match(pricing, /\$995/);
+  assert.match(section('solar'), /\$995/);
+  assert.match(section('solar'), /\$1,795/);
   assert.match(html, /commons\.wikimedia\.org/);
-  assert.match(html, /561-600-9274/);
-  assert.match(html, /wash@jupiterpowerwash\.com/);
+  for (const [name, text] of [...pages, ['worker', worker], ['llms', llms]]) {
+    assert.doesNotMatch(text, /\$300|\$550|561-600-9274|561-600-WASH|5616009274|wash@jupiterpowerwash\.com/, name);
+  }
+  for (const text of [html, worker, llms]) {
+    assert.match(text, /561\.532\.7120/);
+    assert.match(text, /cleanit@jupiterpowerwash\.com/);
+  }
+  assert.match(html, /tel:\+15615327120/);
+  assert.match(html, /sms:\+15615327120/);
+  assert.match(worker, /Half day, full service: \$495/);
+  assert.match(worker, /Full day, full service: \$995/);
+});
+
+test('the site uses the green JPW roundel brand, not the lighthouse kit', () => {
+  assert.match(html, /images\/brand\/jpw-lockup-horizontal\.svg/);
+  assert.match(html, /images\/brand\/jpw-roundel\.svg/);
+  assert.match(html, /<meta name="theme-color" content="#0B5D3B">/);
+  const manifest = JSON.parse(readFileSync(join(root, 'site.webmanifest'), 'utf8'));
+  assert.equal(manifest.theme_color, '#0B5D3B');
+  for (const icon of manifest.icons) assert.equal(existsSync(join(root, icon.src)), true, icon.src);
+  for (const [name, text] of pages) {
+    assert.doesNotMatch(text, /#3F5F56|#C9A876|#FAF5EA|Space Grotesk|jupwash-logo|lighthouse/i, name);
+  }
+  assert.doesNotMatch(worker, /#3F5F56|#C9A876|#FAF5EA/);
+  const brand = readdirSync(join(root, 'images/brand'));
+  assert.equal(brand.some((f) => f.startsWith('jupwash-')), false);
+  // R1 "Homage" (quartered roundel) is never used.
+  assert.doesNotMatch(html, /homage|quartered/i);
+});
+
+test('page script hooks still exist', () => {
+  for (const id of ['contactForm', 'formStatus', 'contactTurnstile', 'contact-photos', 'photoNote', 'chatbotToggle',
+    'chatbotWindow', 'chatbotClose', 'chatMessages', 'chatInput', 'chatSend', 'navLinks']) {
+    assert.match(html, new RegExp(`id="${id}"`), id);
+  }
+  for (const cls of ['mobile-menu-btn', 'quick-reply', 'referral-code']) assert.match(html, new RegExp(`class="${cls}`), cls);
+  for (const id of ['services', 'pricing', 'work', 'solar', 'about', 'booking', 'contact', 'faq', 'testimonials']) section(id);
+  assert.match(html, /\/api\/contact/);
+  assert.match(html, /\/api\/chat/);
 });
 
 test('car wash and soap dish offers are gone from the site', () => {
@@ -70,7 +110,7 @@ test('every local image referenced by the homepage exists', () => {
   for (const url of urls) {
     const file = join(root, url);
     assert.equal(existsSync(file), true, url);
-    assert.ok(statSync(file).size > 500, url);
+    assert.ok(statSync(file).size > (url.endsWith('.svg') ? 200 : 500), url);
   }
 });
 

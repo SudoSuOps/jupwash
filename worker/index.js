@@ -10,9 +10,9 @@
  * the email. A failed send returns an error so the page tells them to call.
  */
 
-const PHONE_DISPLAY = '561-600-9274 (561-600-WASH)';
-const PHONE_TEL = '+15616009274';
-const PUBLIC_EMAIL = 'wash@jupiterpowerwash.com';
+const PHONE_DISPLAY = '561.532.7120';
+const PHONE_TEL = '+15615327120';
+const PUBLIC_EMAIL = 'cleanit@jupiterpowerwash.com';
 
 const SERVICE_AREA = 'Jupiter, Tequesta, Palm Beach Gardens and Juno Beach';
 
@@ -43,8 +43,8 @@ MASCOT:
 - Jup Wash CEO is the name of our bull mascot. The bull validates the clean. It is a playful mascot, not a real person, and not an outside certification or inspection. The mascot artwork is not on the website. Do not describe a picture of it.
 
 PRICING (this is the whole price list - never quote any other numbers):
-- Half day, full service: $300
-- Full day, full service: $550
+- Half day, full service: $495
+- Full day, full service: $995
 - How it works: the customer sends a photo of what they want cleaned (text it to ${PHONE_DISPLAY}, or attach it to the "Send a Message" form on this page). We look at it and tell them up front whether it's a half day or a full day. Estimates are free.
 - Our promise: full service made easy. No per-square-foot pricing, no surprise add-ons.
 - You can't tell from a description alone whether a job is a half or full day - ask them to send a photo.
@@ -330,47 +330,47 @@ async function sendCustomerConfirmation(env, { name, email, street, town, photos
 
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>We got your request - Jup Wash</title></head>
-<body style="margin:0;padding:0;background:#FAF5EA;">
+<body style="margin:0;padding:0;background:#F3F4F6;">
 <div style="display:none;max-height:0;overflow:hidden;">Thanks ${escapeHtml(first)}! Here's what happens next with your free estimate.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FAF5EA;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F3F4F6;">
 <tr><td align="center" style="padding:24px 12px;">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFDF8;border:1px solid #D8C3A0;font-family:Georgia,'Times New Roman',Times,serif;color:#3A332A;">
-  <tr><td align="center" style="padding:28px 24px 16px;border-top:6px solid #3F5F56;">
-    <a href="${SITE}"><img src="${SITE}/email/jupwash_logo_600.png" width="180" alt="Jup Wash - Jupiter Power Wash" style="display:block;border:0;width:180px;height:auto;"></a>
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #DDE1E5;font-family:Arial,Helvetica,sans-serif;color:#14201B;">
+  <tr><td align="center" style="padding:28px 24px 16px;border-top:6px solid #0B5D3B;">
+    <a href="${SITE}"><img src="${SITE}/email/jupwash_logo_600.png" width="300" alt="Jup Wash - Jupiter Power Wash" style="display:block;border:0;width:300px;max-width:100%;height:auto;"></a>
   </td></tr>
-  <tr><td style="padding:0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="2" style="height:2px;line-height:2px;font-size:0;background:#A8824F;">&nbsp;</td></tr></table></td></tr>
+  <tr><td style="padding:0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="2" style="height:2px;line-height:2px;font-size:0;background:#2BB673;">&nbsp;</td></tr></table></td></tr>
   <tr><td style="padding:24px 32px 0;">
-    <h1 style="margin:0 0 8px;font-family:Georgia,serif;font-size:24px;line-height:1.3;color:#3F5F56;font-weight:normal;">Thanks, ${escapeHtml(first)} &mdash; we got your request!</h1>
-    <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#5E5348;">Request for <strong style="color:#3A332A;">${escapeHtml(where)}</strong> &middot; Ref ${escapeHtml(refId)}</p>
-    ${areaNote ? `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#5E5348;">${escapeHtml(areaNote)}</p>` : ''}
+    <h1 style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.3;color:#0B5D3B;font-weight:normal;">Thanks, ${escapeHtml(first)} &mdash; we got your request!</h1>
+    <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#46524D;">Request for <strong style="color:#14201B;">${escapeHtml(where)}</strong> &middot; Ref ${escapeHtml(refId)}</p>
+    ${areaNote ? `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#46524D;">${escapeHtml(areaNote)}</p>` : ''}
     <p style="margin:0 0 20px;font-size:15px;line-height:1.6;">${photoLine}</p>
   </td></tr>
   <tr><td style="padding:0 32px;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FAF5EA;border-left:4px solid #5E8679;">
-      <tr><td style="padding:18px 20px;font-family:Georgia,serif;">
-        <p style="margin:0 0 10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#A8824F;font-weight:bold;">What happens next</p>
-        <p style="margin:0 0 8px;font-size:15px;line-height:1.5;"><strong style="color:#3F5F56;">1.</strong> We look at your photos and your address.</p>
-        <p style="margin:0 0 8px;font-size:15px;line-height:1.5;"><strong style="color:#3F5F56;">2.</strong> We get back to you &mdash; usually within 24 hours &mdash; with your free estimate: <strong>half day $300</strong> or <strong>full day $550</strong>.</p>
-        <p style="margin:0;font-size:15px;line-height:1.5;"><strong style="color:#3F5F56;">3.</strong> We clean. You pay on the day &mdash; cash, check or card. No surprise add-ons.</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F3F4F6;border-left:4px solid #2BB673;">
+      <tr><td style="padding:18px 20px;font-family:Arial,Helvetica,sans-serif;">
+        <p style="margin:0 0 10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#2BB673;font-weight:bold;">What happens next</p>
+        <p style="margin:0 0 8px;font-size:15px;line-height:1.5;"><strong style="color:#0B5D3B;">1.</strong> We look at your photos and your address.</p>
+        <p style="margin:0 0 8px;font-size:15px;line-height:1.5;"><strong style="color:#0B5D3B;">2.</strong> We get back to you &mdash; usually within 24 hours &mdash; with your free estimate: <strong>half day $495</strong> or <strong>full day $995</strong>.</p>
+        <p style="margin:0;font-size:15px;line-height:1.5;"><strong style="color:#0B5D3B;">3.</strong> We clean. You pay on the day &mdash; cash, check or card. No surprise add-ons.</p>
       </td></tr>
     </table>
   </td></tr>
-  <tr><td align="center" style="padding:24px 32px 8px;font-family:Georgia,serif;">
-    <p style="margin:0 0 12px;font-size:15px;color:#5E5348;">Need it sooner? Call or text us:</p>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#3F5F56" style="background:#3F5F56;">
-      <a href="tel:${PHONE_TEL}" style="display:inline-block;padding:14px 28px;font-family:Georgia,serif;font-size:18px;font-weight:bold;color:#FFFDF8;text-decoration:none;">${PHONE_DISPLAY}</a>
+  <tr><td align="center" style="padding:24px 32px 8px;font-family:Arial,Helvetica,sans-serif;">
+    <p style="margin:0 0 12px;font-size:15px;color:#46524D;">Need it sooner? Call or text us:</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#0B5D3B" style="background:#0B5D3B;">
+      <a href="tel:${PHONE_TEL}" style="display:inline-block;padding:14px 28px;font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:bold;color:#FFFFFF;text-decoration:none;">${PHONE_DISPLAY}</a>
     </td></tr></table>
-    <p style="margin:12px 0 0;font-size:13px;color:#8A7E70;">Mon&ndash;Sat 8am&ndash;6pm &middot; Closed Sunday</p>
+    <p style="margin:12px 0 0;font-size:13px;color:#6B7671;">Mon&ndash;Sat 8am&ndash;6pm &middot; Closed Sunday</p>
   </td></tr>
   <tr><td style="padding:16px 32px 8px;">
-    <p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:#5E5348;">Tell a neighbor: share code <strong style="color:#3F5F56;letter-spacing:1px;">JUPFRIEND50</strong> &mdash; you both save $50.</p>
-    <p style="margin:0;font-size:14px;line-height:1.6;color:#5E5348;">Have solar panels? We also do hand-washed solar panel cleaning for single-story homes on Saturdays &mdash; $995, or $1,795/year for two cleanings.</p>
+    <p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:#46524D;">Tell a neighbor: share code <strong style="color:#0B5D3B;letter-spacing:1px;">JUPFRIEND50</strong> &mdash; you both save $50.</p>
+    <p style="margin:0;font-size:14px;line-height:1.6;color:#46524D;">Have solar panels? We also do hand-washed solar panel cleaning for single-story homes on Saturdays &mdash; $995, or $1,795/year for two cleanings.</p>
   </td></tr>
-  <tr><td align="center" bgcolor="#3F5F56" style="background:#3F5F56;padding:22px 32px;font-family:Georgia,serif;">
-    <p style="margin:0 0 6px;font-size:15px;color:#FAF5EA;letter-spacing:2px;text-transform:uppercase;">Jup Wash</p>
-    <p style="margin:0 0 6px;font-size:13px;line-height:1.6;color:#FAF5EA;">Jupiter, FL &middot; <a href="tel:${PHONE_TEL}" style="color:#FAF5EA;text-decoration:none;">${PHONE_DISPLAY}</a> &middot; <a href="${SITE}" style="color:#C9A876;">jupiterpowerwash.com</a></p>
-    <p style="margin:0 0 8px;font-size:12px;"><a href="${SITE}/privacy" style="color:#C9A876;">Privacy</a> &nbsp;&middot;&nbsp; <a href="${SITE}/terms" style="color:#C9A876;">Terms</a></p>
-    <p style="margin:0;font-size:11px;line-height:1.5;color:#D8C3A0;">You're getting this because you requested an estimate on our website. Just reply if you have questions.</p>
+  <tr><td align="center" bgcolor="#0B5D3B" style="background:#0B5D3B;padding:22px 32px;font-family:Arial,Helvetica,sans-serif;">
+    <p style="margin:0 0 6px;font-size:15px;color:#F3F4F6;letter-spacing:2px;text-transform:uppercase;">Jup Wash</p>
+    <p style="margin:0 0 6px;font-size:13px;line-height:1.6;color:#F3F4F6;">Jupiter, FL &middot; <a href="tel:${PHONE_TEL}" style="color:#F3F4F6;text-decoration:none;">${PHONE_DISPLAY}</a> &middot; <a href="${SITE}" style="color:#CDEBD9;">jupiterpowerwash.com</a></p>
+    <p style="margin:0 0 8px;font-size:12px;"><a href="${SITE}/privacy" style="color:#CDEBD9;">Privacy</a> &nbsp;&middot;&nbsp; <a href="${SITE}/terms" style="color:#CDEBD9;">Terms</a></p>
+    <p style="margin:0;font-size:11px;line-height:1.5;color:#DDE1E5;">You're getting this because you requested an estimate on our website. Just reply if you have questions.</p>
   </td></tr>
 </table>
 </td></tr></table>
@@ -385,7 +385,7 @@ async function sendCustomerConfirmation(env, { name, email, street, town, photos
     '',
     'WHAT HAPPENS NEXT',
     '1. We look at your photos and your address.',
-    '2. We get back to you - usually within 24 hours - with your free estimate: half day $300 or full day $550.',
+    '2. We get back to you - usually within 24 hours - with your free estimate: half day $495 or full day $995.',
     '3. We clean. You pay on the day - cash, check or card. No surprise add-ons.',
     '',
     `Need it sooner? Call or text ${PHONE_DISPLAY} (Mon-Sat 8am-6pm, closed Sunday).`,
