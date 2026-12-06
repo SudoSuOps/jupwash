@@ -55,11 +55,12 @@ test('the site uses the green JPW roundel brand, not the lighthouse kit', () => 
   assert.doesNotMatch(html, /homage|quartered/i);
 });
 
-test('hero is the Jupiter lighthouse sunset illustration, with Palmetto Yellow accents and the Proudly Jupiter strip', () => {
+test('hero is the owner + branded truck illustration, with Palmetto Yellow accents and the Proudly Jupiter strip', () => {
   const hero = html.match(/<section class="hero">[\s\S]*?<\/section>/)[0];
-  assert.match(hero, /images\/hero\/jupiter-lighthouse-sunset-1600w\.jpg/);
-  assert.match(hero, /alt="Illustration of the red Jupiter Inlet Lighthouse at sunset/);
-  assert.doesNotMatch(html, /hero-pavers|Cvcuk|jupiter-inlet-lighthouse-dusk/);
+  assert.match(hero, /images\/hero\/owner-truck-hero-1600w\.jpg/);
+  assert.match(hero, /images\/hero\/owner-truck-hero-mobile-720w\.webp/);
+  assert.match(hero, /alt="Illustration of the Jupiter Power Wash owner giving a thumbs-up beside the branded white work truck/);
+  assert.doesNotMatch(html, /hero-pavers|Cvcuk|jupiter-inlet-lighthouse-dusk|jupiter-lighthouse-sunset/);
   assert.equal(existsSync(join(root, 'images/hero-pavers.jpg')), false);
   assert.match(css, /--palmetto: #F2C94C/);
   const town = section('jupiter');
@@ -91,7 +92,7 @@ test('SEO: real 404 page, pages.dev noindex, fresh sitemap, pressure-washing tit
   const faq = ld.find((b) => b['@type'] === 'FAQPage');
   assert.equal(faq.mainEntity.length, (html.match(/class="faq-item"/g) || []).length);
   assert.ok(faq.mainEntity.some((q) => /pressure washing the same as power washing/i.test(q.name)));
-  assert.match(llms, /Jupiter Inlet Lighthouse/);
+  assert.match(llms, /top hero image is an illustration of the owner/);
 });
 
 test('solar and commercial pages: canonical, H1, contacts, structured data, nav, sitemap', () => {
@@ -158,7 +159,7 @@ test('mobile car wash is quote-only; soap dishes, $25 and $99 stay gone', () => 
 
 test('work section: owner illustration (labelled) + the real paver photo, never a before-and-after', () => {
   const work = section('work');
-  assert.match(work, /owner-portrait-illustration-864w\.jpg/);
+  assert.match(work, /owner-waving-illustration-3x4-540w\.jpg/);
   assert.match(work, /owner-driveway-illustration-480w\.jpg/);
   assert.match(work, /alt="Illustration of the Jupiter Power Wash owner/);
   assert.match(work, /<figcaption>Illustration of our owner/);
@@ -209,8 +210,8 @@ test('worker and llms: car wash quote-only, commercial custom quote, no soap dis
   assert.doesNotMatch(worker, /\$99\/month for unlimited exterior washes/);
   assert.doesNotMatch(worker, /JUP WASH SOAP DISHES/);
   assert.match(worker, /There is no video on the website/);
-  assert.match(worker, /standing portrait holding a pressure washer wand, and one running a surface cleaner on a driveway/);
-  assert.doesNotMatch(worker + llms, /thumbs-up/);
+  assert.match(worker, /one waving in front of a Florida home, and one running a surface cleaner on a driveway/);
+  assert.doesNotMatch(worker + llms, /technician giving a thumbs-up/);
   assert.doesNotMatch(llms, /soap dish/i);
   assert.doesNotMatch(llms, /\$25/);
   assert.doesNotMatch(llms, /\$99(?!\d)/);

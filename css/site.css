@@ -168,15 +168,15 @@ nav {
 .hero-photo { position: absolute; inset: 0; overflow: hidden; }
 .hero-photo picture, .hero-photo img { display: block; width: 100%; height: 100%; }
 .hero-photo img {
-    object-fit: cover; object-position: 55% 50%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .55) 22%, #000 48%);
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .55) 22%, #000 48%);
+    object-fit: cover; object-position: 4% 50%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .6) 10%, #000 24%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .6) 10%, #000 24%);
 }
 .hero-photo::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(0deg, rgba(5, 48, 31, .55) 0%, rgba(5, 48, 31, 0) 30%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 48%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 48%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
 }
 .hero-image-tag {
     position: absolute; right: 112px; bottom: 32px; z-index: 2; padding: 8px 14px; border-radius: 999px;
@@ -255,8 +255,7 @@ a.service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg)
 .work-stack { display: grid; gap: 20px; }
 .work-shot { margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .work-shot picture { display: block; border-radius: var(--radius); overflow: hidden; background: var(--grey); box-shadow: var(--shadow); }
-.work-shot-lead picture, .work-shot-lead picture img { background: #FBFBF8; }
-.work-shot-lead picture img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; }
+.work-shot-lead picture img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .work-shot-scene picture img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .work-shot-detail { justify-content: center; }
 .work-shot-detail picture img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -587,7 +586,7 @@ footer a:hover { color: var(--palmetto); }
     .hero { display: block; min-height: 0; padding-top: 0; }
     .hero-container { display: flex; flex-direction: column; }
     .hero-visual { position: relative; order: -1; align-self: stretch; width: auto; height: clamp(280px, 62vw, 420px); margin: 0 calc(-1 * var(--gutter)) 28px; }
-    .hero-photo img { object-position: 50% 30%; -webkit-mask-image: none; mask-image: none; }
+    .hero-photo img { object-position: 40% 45%; -webkit-mask-image: none; mask-image: none; }
     .hero-photo::after { background: linear-gradient(0deg, var(--deep) 0%, rgba(11, 93, 59, .35) 28%, rgba(11, 93, 59, 0) 55%); -webkit-mask-image: none; mask-image: none; }
     .hero-roundel { right: var(--gutter); top: auto; bottom: -20px; width: 112px; }
     .services-grid, .why-grid, .testimonial-grid, .why-solar-grid, .town-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -703,7 +702,7 @@ footer a:hover { color: var(--palmetto); }
     .page-hero .hero-ctas > a, .page-cta .hero-ctas > a { flex: 1 1 100%; }
 }
 
-.callout.has-art { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 24px; align-items: center; }
+.callout.has-art { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 24px; align-items: center; }
 .callout figure, .car-wash-art { margin: 0; }
 .callout figure img, .car-wash-art img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-sm); }
 .callout figcaption { margin-top: 6px; font-size: .8rem; color: #A9D8BD; }

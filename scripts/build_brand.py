@@ -26,6 +26,8 @@ BRIGHT = "#2BB673"
 WHITE = "#FFFFFF"
 GREY = "#F3F4F6"
 INK = "#14201B"
+PALMETTO = "#F2C94C"   # yellow ring (brand kit, 2026-12-06)
+CREAM = "#F7F3E8"      # drop + lettering on the green roundel
 
 
 def _instance(wght, wdth):
@@ -165,10 +167,10 @@ def roundel(variant="full", bottom_text="JUPITER, FL"):
 
     if variant == "full":
         body = (
-            f'<circle cx="{C}" cy="{C}" r="{R_OUT}" fill="{BRIGHT}"/>'
-            f'<circle cx="{C}" cy="{C}" r="{R_BAND}" fill="{DEEP}"/>'
-            f'<circle cx="{C}" cy="{C}" r="{R_INNER}" fill="none" stroke="{BRIGHT}" stroke-width="{RING_W}"/>'
-            f'<g fill="{WHITE}">{jpw}{bottom}{drop}</g>'
+            f'<circle cx="{C}" cy="{C}" r="{R_OUT}" fill="{DEEP}"/>'
+            f'<circle cx="{C}" cy="{C}" r="{R_OUT - 9}" fill="none" stroke="{PALMETTO}" stroke-width="11"/>'
+            f'<circle cx="{C}" cy="{C}" r="{R_INNER}" fill="none" stroke="{PALMETTO}" stroke-width="{RING_W}"/>'
+            f'<g fill="{CREAM}">{jpw}{bottom}{drop}</g>'
         )
     elif variant == "1c":
         body = (
@@ -191,9 +193,9 @@ def roundel(variant="full", bottom_text="JUPITER, FL"):
 def icon_body():
     """Favicon-scale mark: ring + drop only (letters vanish below 64px)."""
     return (
-        f'<circle cx="{C}" cy="{C}" r="{R_OUT}" fill="{BRIGHT}"/>'
-        f'<circle cx="{C}" cy="{C}" r="{R_OUT - 22}" fill="{DEEP}"/>'
-        f'<path fill="{WHITE}" d="{drop_path(C, 82, 420, 102)}"/>'
+        f'<circle cx="{C}" cy="{C}" r="{R_OUT}" fill="{DEEP}"/>'
+        f'<circle cx="{C}" cy="{C}" r="{R_OUT - 16}" fill="none" stroke="{PALMETTO}" stroke-width="24"/>'
+        f'<path fill="{CREAM}" d="{drop_path(C, 82, 420, 102)}"/>'
     )
 
 
@@ -261,9 +263,9 @@ def og_image():
         f"{mark}"
         f'<path fill="{WHITE}" d="{WIDE.line("TWO PRICES.", 60, x, 210, 0.01)}"/>'
         f'<path fill="{WHITE}" d="{WIDE.line("TEXT A PHOTO.", 60, x, 285, 0.01)}"/>'
-        f'<path fill="{BRIGHT}" d="{TEXT.line("Half day $495  ·  Full day $995", 36, x, 372)}"/>'
+        f'<path fill="{PALMETTO}" d="{TEXT.line("Half day $495  ·  Full day $995", 36, x, 372)}"/>'
         f'<path fill="{WHITE}" d="{TEXT.line("Jupiter, FL  ·  561.532.7120", 30, x, 452)}"/>'
-        f'<rect x="{x}" y="490" width="96" height="6" rx="3" fill="{BRIGHT}"/>'
+        f'<rect x="{x}" y="490" width="96" height="6" rx="3" fill="{PALMETTO}"/>'
     )
     return svg(W, H, body, "Jupiter Power Wash: two prices, text a photo")
 
@@ -282,7 +284,7 @@ def main(extra=None):
         "jpw-roundel-reversed.svg": svg(512, 512, roundel("reversed"), "Jupiter Power Wash roundel, reversed"),
         "jpw-roundel-mark.svg": svg(512, 512, roundel("full", bottom_text=None), "JPW roundel mark"),
         "jpw-lockup-horizontal.svg": lockup(),
-        "jpw-lockup-horizontal-reversed.svg": lockup(WHITE, BRIGHT),
+        "jpw-lockup-horizontal-reversed.svg": lockup(CREAM, PALMETTO),
         "jpw-tee-mockup.svg": tee_mockup(),
         "favicon.svg": svg(512, 512, icon_body(), "Jupiter Power Wash"),
     }
