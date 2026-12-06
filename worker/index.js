@@ -341,46 +341,46 @@ async function sendCustomerConfirmation(env, { name, email, street, town, photos
 
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>We got your request - Jup Wash</title></head>
-<body style="margin:0;padding:0;background:#F3F4F6;">
+<body style="margin:0;padding:0;background:#F6F2E7;">
 <div style="display:none;max-height:0;overflow:hidden;">Thanks ${escapeHtml(first)}! Here's what happens next with your free estimate.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F3F4F6;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F6F2E7;">
 <tr><td align="center" style="padding:24px 12px;">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #DDE1E5;font-family:Arial,Helvetica,sans-serif;color:#14201B;">
-  <tr><td align="center" style="padding:28px 24px 16px;border-top:6px solid #0B5D3B;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #DDE1E5;font-family:Arial,Helvetica,sans-serif;color:#13201A;">
+  <tr><td align="center" style="padding:28px 24px 16px;border-top:6px solid #0D5C3E;">
     <a href="${SITE}"><img src="${SITE}/email/jupwash_logo_600.png" width="300" alt="Jup Wash - Jupiter Power Wash" style="display:block;border:0;width:300px;max-width:100%;height:auto;"></a>
   </td></tr>
-  <tr><td style="padding:0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="2" style="height:2px;line-height:2px;font-size:0;background:#2BB673;">&nbsp;</td></tr></table></td></tr>
+  <tr><td style="padding:0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="2" style="height:2px;line-height:2px;font-size:0;background:#2DB673;">&nbsp;</td></tr></table></td></tr>
   <tr><td style="padding:24px 32px 0;">
-    <h1 style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.3;color:#0B5D3B;font-weight:normal;">Thanks, ${escapeHtml(first)} &mdash; we got your request!</h1>
-    <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#46524D;">Request for <strong style="color:#14201B;">${escapeHtml(where)}</strong> &middot; Ref ${escapeHtml(refId)}</p>
+    <h1 style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.3;color:#0D5C3E;font-weight:normal;">Thanks, ${escapeHtml(first)} &mdash; we got your request!</h1>
+    <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#46524D;">Request for <strong style="color:#13201A;">${escapeHtml(where)}</strong> &middot; Ref ${escapeHtml(refId)}</p>
     ${areaNote ? `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#46524D;">${escapeHtml(areaNote)}</p>` : ''}
     <p style="margin:0 0 20px;font-size:15px;line-height:1.6;">${photoLine}</p>
   </td></tr>
   <tr><td style="padding:0 32px;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F3F4F6;border-left:4px solid #2BB673;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F6F2E7;border-left:4px solid #2DB673;">
       <tr><td style="padding:18px 20px;font-family:Arial,Helvetica,sans-serif;">
-        <p style="margin:0 0 10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#2BB673;font-weight:bold;">What happens next</p>
-        <p style="margin:0 0 8px;font-size:15px;line-height:1.5;"><strong style="color:#0B5D3B;">1.</strong> We look at your photos and your address.</p>
-        <p style="margin:0 0 8px;font-size:15px;line-height:1.5;"><strong style="color:#0B5D3B;">2.</strong> We get back to you &mdash; usually within 24 hours &mdash; with your free estimate: <strong>half day $495</strong> or <strong>full day $995</strong>.</p>
-        <p style="margin:0;font-size:15px;line-height:1.5;"><strong style="color:#0B5D3B;">3.</strong> We clean. You pay on the day &mdash; cash, check or card. No surprise add-ons.</p>
+        <p style="margin:0 0 10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#2DB673;font-weight:bold;">What happens next</p>
+        <p style="margin:0 0 8px;font-size:15px;line-height:1.5;"><strong style="color:#0D5C3E;">1.</strong> We look at your photos and your address.</p>
+        <p style="margin:0 0 8px;font-size:15px;line-height:1.5;"><strong style="color:#0D5C3E;">2.</strong> We get back to you &mdash; usually within 24 hours &mdash; with your free estimate: <strong>half day $495</strong> or <strong>full day $995</strong>.</p>
+        <p style="margin:0;font-size:15px;line-height:1.5;"><strong style="color:#0D5C3E;">3.</strong> We clean. You pay on the day &mdash; cash, check or card. No surprise add-ons.</p>
       </td></tr>
     </table>
   </td></tr>
   <tr><td align="center" style="padding:24px 32px 8px;font-family:Arial,Helvetica,sans-serif;">
     <p style="margin:0 0 12px;font-size:15px;color:#46524D;">Need it sooner? Call or text us:</p>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#0B5D3B" style="background:#0B5D3B;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#0D5C3E" style="background:#0D5C3E;">
       <a href="tel:${PHONE_TEL}" style="display:inline-block;padding:14px 28px;font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:bold;color:#FFFFFF;text-decoration:none;">${PHONE_DISPLAY}</a>
     </td></tr></table>
     <p style="margin:12px 0 0;font-size:13px;color:#6B7671;">Mon&ndash;Sat 8am&ndash;6pm &middot; Closed Sunday</p>
   </td></tr>
   <tr><td style="padding:16px 32px 8px;">
-    <p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:#46524D;">Tell a neighbor: share code <strong style="color:#0B5D3B;letter-spacing:1px;">JUPFRIEND50</strong> &mdash; you both save $50.</p>
+    <p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:#46524D;">Tell a neighbor: share code <strong style="color:#0D5C3E;letter-spacing:1px;">JUPFRIEND50</strong> &mdash; you both save $50.</p>
     <p style="margin:0;font-size:14px;line-height:1.6;color:#46524D;">Have solar panels? We also do hand-washed solar panel cleaning for single-story homes on Saturdays &mdash; $995, or $1,795/year for two cleanings.</p>
   </td></tr>
-  <tr><td align="center" bgcolor="#0B5D3B" style="background:#0B5D3B;padding:22px 32px;font-family:Arial,Helvetica,sans-serif;">
-    <p style="margin:0 0 6px;font-size:15px;color:#F3F4F6;letter-spacing:2px;text-transform:uppercase;">Jup Wash</p>
-    <p style="margin:0 0 6px;font-size:13px;line-height:1.6;color:#F3F4F6;">Jupiter, FL &middot; <a href="tel:${PHONE_TEL}" style="color:#F3F4F6;text-decoration:none;">${PHONE_DISPLAY}</a> &middot; <a href="${SITE}" style="color:#CDEBD9;">jupiterpowerwash.com</a></p>
-    <p style="margin:0 0 8px;font-size:12px;"><a href="${SITE}/privacy" style="color:#CDEBD9;">Privacy</a> &nbsp;&middot;&nbsp; <a href="${SITE}/terms" style="color:#CDEBD9;">Terms</a></p>
+  <tr><td align="center" bgcolor="#0D5C3E" style="background:#0D5C3E;padding:22px 32px;font-family:Arial,Helvetica,sans-serif;">
+    <p style="margin:0 0 6px;font-size:15px;color:#F6F2E7;letter-spacing:2px;text-transform:uppercase;">Jup Wash</p>
+    <p style="margin:0 0 6px;font-size:13px;line-height:1.6;color:#F6F2E7;">Jupiter, FL &middot; <a href="tel:${PHONE_TEL}" style="color:#F6F2E7;text-decoration:none;">${PHONE_DISPLAY}</a> &middot; <a href="${SITE}" style="color:#F6F2E7;">jupiterpowerwash.com</a></p>
+    <p style="margin:0 0 8px;font-size:12px;"><a href="${SITE}/privacy" style="color:#F6F2E7;">Privacy</a> &nbsp;&middot;&nbsp; <a href="${SITE}/terms" style="color:#F6F2E7;">Terms</a></p>
     <p style="margin:0;font-size:11px;line-height:1.5;color:#DDE1E5;">You're getting this because you requested an estimate on our website. Just reply if you have questions.</p>
   </td></tr>
 </table>

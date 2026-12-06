@@ -39,11 +39,12 @@ test('power-wash prices, contacts and hero credit are current', () => {
 });
 
 test('the site uses the green JPW roundel brand, not the lighthouse kit', () => {
-  assert.match(html, /images\/brand\/jpw-lockup-horizontal\.svg/);
   assert.match(html, /images\/brand\/jpw-roundel\.svg/);
-  assert.match(html, /<meta name="theme-color" content="#0B5D3B">/);
+  assert.match(html, /images\/brand\/jpw-roundel-mark\.svg/);
+  assert.match(html, /class="wordmark"/);
+  assert.match(html, /<meta name="theme-color" content="#0D5C3E">/);
   const manifest = JSON.parse(readFileSync(join(root, 'site.webmanifest'), 'utf8'));
-  assert.equal(manifest.theme_color, '#0B5D3B');
+  assert.equal(manifest.theme_color, '#0D5C3E');
   for (const icon of manifest.icons) assert.equal(existsSync(join(root, icon.src)), true, icon.src);
   for (const [name, text] of pages) {
     assert.doesNotMatch(text, /#3F5F56|#C9A876|#FAF5EA|Space Grotesk|jupwash-logo|logo-solar|lighthouse-logo/i, name);
@@ -61,7 +62,7 @@ test('hero is the Jupiter lighthouse sunset illustration, with Palmetto Yellow a
   assert.match(hero, /alt="Illustration of the red Jupiter Inlet Lighthouse at sunset/);
   assert.doesNotMatch(html, /hero-pavers|Cvcuk|jupiter-inlet-lighthouse-dusk/);
   assert.equal(existsSync(join(root, 'images/hero-pavers.jpg')), false);
-  assert.match(css, /--palmetto: #F2C94C/);
+  assert.match(css, /--palmetto: #F2C230/);
   const town = section('jupiter');
   const alts = [...town.matchAll(/alt="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(alts.length, 4);

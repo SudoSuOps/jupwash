@@ -10,17 +10,21 @@
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="/images/brand/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/jpw-favicon-32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/images/brand/jpw-favicon-96.png">
     <link rel="apple-touch-icon" href="/images/brand/jpw-apple-touch-icon-180.png">
-    <meta name="theme-color" content="#0B5D3B">
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#0D5C3E">
+    <meta property="og:image" content="https://jupiterpowerwash.com/images/brand/jpw-og-1200x630.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,600;100,800;125,800&family=JetBrains+Mono:wght@400&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --jupiter-blue: #0B5D3B;
-            --jupiter-gold: #2BB673;
-            --jupiter-orange: #0B5D3B;
-            --text-primary: #14201B;
+            --jupiter-blue: #0D5C3E;
+            --jupiter-gold: #2DB673;
+            --jupiter-orange: #0D5C3E;
+            --text-primary: #13201A;
             --text-secondary: #46524D;
-            --clean-white: #F3F4F6;
+            --clean-white: #F6F2E7;
             --card: #FFFFFF;
         }
 
@@ -28,15 +32,15 @@
 
         body {
             margin: 0;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
             color: var(--text-primary);
             background: var(--clean-white);
             line-height: 1.7;
         }
 
         .page-header {
-            background: linear-gradient(160deg, #05301F 0%, #08472D 45%, #0B5D3B 100%);
-            color: #F3F4F6;
+            background: #0D5C3E;
+            color: #F6F2E7;
             padding: 1.25rem 1.5rem;
         }
 
@@ -51,19 +55,28 @@
         }
 
         .back {
-            color: #F3F4F6;
+            color: #F6F2E7;
             text-decoration: none;
             font-family: 'Archivo', sans-serif;
-            font-weight: 700;
-            font-size: 1rem;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: .06em;
         }
 
         .back:hover { color: var(--jupiter-gold); }
 
-        .brand img {
-            display: block;
-            width: 200px;
-            height: auto;
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand .logo-roundel { display: block; height: 72px; width: 72px; }
+        .brand .logo-compact { display: none; height: 40px; width: 40px; }
+        .wordmark {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 800;
+            font-stretch: 125%;
+            font-size: 13px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            line-height: 1.05;
+            color: #F6F2E7;
         }
 
         main {
@@ -80,10 +93,11 @@
         }
 
         h1 {
-            font-family: 'Archivo', sans-serif;
+            font-family: 'Libre Caslon Text', Georgia, serif;
+            font-weight: 400;
             color: var(--jupiter-blue);
-            font-size: 2rem;
-            line-height: 1.25;
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            line-height: 1.15;
             margin: 0 0 1.25rem;
         }
 
@@ -99,15 +113,15 @@
         }
 
         footer {
-            background: linear-gradient(160deg, #05301F 0%, #08472D 45%, #0B5D3B 100%);
-            color: rgba(250, 245, 234, 0.75);
+            background: #0D5C3E;
+            color: #F6F2E7;
             text-align: center;
             padding: 1.75rem 1.5rem 2rem;
             font-size: 0.9rem;
         }
 
         footer a {
-            color: #F3F4F6;
+            color: #F6F2E7;
             text-decoration: none;
             font-weight: 600;
         }
@@ -119,6 +133,8 @@
         @media (max-width: 600px) {
             .sheet { padding: 1.5rem 1.15rem; }
             h1 { font-size: 1.65rem; }
+            .brand .logo-roundel, .brand .wordmark { display: none; }
+            .brand .logo-compact { display: block; }
         }
     </style>
 </head>
@@ -127,7 +143,9 @@
         <div class="header-inner">
             <a class="back" href="/">← Back to home</a>
             <a class="brand" href="/" aria-label="Jupiter Power Wash home">
-                <img src="/images/brand/jpw-lockup-horizontal-reversed.svg" alt="Jupiter Power Wash" width="564" height="160">
+                <img class="logo-roundel" src="/images/brand/jpw-roundel.svg" alt="" width="512" height="512">
+                <img class="logo-compact" src="/images/brand/jpw-roundel-mark.svg" alt="" width="512" height="512">
+                <span class="wordmark">Jupiter Power Wash</span>
             </a>
         </div>
     </header>

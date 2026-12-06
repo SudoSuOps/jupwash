@@ -10,32 +10,35 @@
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="/images/brand/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/jpw-favicon-32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/images/brand/jpw-favicon-96.png">
     <link rel="apple-touch-icon" href="/images/brand/jpw-apple-touch-icon-180.png">
-    <meta name="theme-color" content="#0B5D3B">
+    <meta name="theme-color" content="#0D5C3E">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jupiterpowerwash.com/coaster">
     <meta property="og:title" content="Got a Jup Wash coaster? Claim your $50 off your wash">
     <meta property="og:description" content="Request a quote from Jupiter Power Wash and include the code from your coaster. Call or text 561.532.7120.">
-    <meta property="og:image" content="https://jupiterpowerwash.com/email/jupwash_logo_600.png">
+    <meta property="og:image" content="https://jupiterpowerwash.com/images/brand/jpw-og-1200x630.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,600;100,800;125,800&family=JetBrains+Mono:wght@400&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --jupiter-cyan: #0B5D3B;
-            --jupiter-blue: #0B5D3B;
-            --jupiter-orange: #0B5D3B;
-            --jupiter-gold: #2BB673;
+            --jupiter-cyan: #0D5C3E;
+            --jupiter-blue: #0D5C3E;
+            --jupiter-orange: #0D5C3E;
+            --jupiter-gold: #2DB673;
             --jupiter-warm: #DDE1E5;
             --deep-space: #FFFFFF;
-            --clean-white: #F3F4F6;
+            --clean-white: #F6F2E7;
             --card: #FFFFFF;
-            --text-primary: #14201B;
+            --text-primary: #13201A;
             --text-secondary: #46524D;
             --text-muted: #6B7671;
             --border-subtle: rgba(20, 32, 27, 0.08);
-            --gradient-warm: linear-gradient(135deg, #0B5D3B 0%, #2BB673 100%);
-            --gradient-space: linear-gradient(160deg, #05301F 0%, #08472D 45%, #0B5D3B 100%);
+            --gradient-warm: #0D5C3E;
+            --gradient-space: #0D5C3E;
             --shadow-medium: 0 10px 20px -5px rgba(20, 32, 27, 0.12), 0 4px 8px -2px rgba(20, 32, 27, 0.06);
         }
 
@@ -43,23 +46,23 @@
 
         body {
             margin: 0;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
             color: var(--text-primary);
             background: var(--clean-white);
             line-height: 1.6;
         }
 
         h1, h2, h3 {
-            font-family: 'Archivo', sans-serif;
-            font-weight: 700;
-            line-height: 1.2;
+            font-family: 'Libre Caslon Text', Georgia, serif;
+            font-weight: 400;
+            line-height: 1.15;
         }
 
         a { color: var(--jupiter-orange); }
 
         .nav {
-            background: rgba(255, 255, 255, 0.94);
-            border-bottom: 1px solid var(--border-subtle);
+            background: #0D5C3E;
+            border-bottom: 0;
             padding: 0.85rem 1.25rem;
         }
 
@@ -72,23 +75,34 @@
             gap: 1rem;
         }
 
-        .nav-logo img {
-            display: block;
-            width: 210px;
-            height: auto;
+        .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .nav-logo .logo-roundel { display: block; height: 72px; width: 72px; }
+        .nav-logo .logo-compact { display: none; height: 40px; width: 40px; }
+        .wordmark {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 800;
+            font-stretch: 125%;
+            font-size: 13px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            line-height: 1.05;
+            color: #F6F2E7;
         }
 
         .nav-phone {
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            color: var(--text-primary);
+            color: #F6F2E7;
             text-decoration: none;
-            font-weight: 700;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: .06em;
             white-space: nowrap;
         }
 
-        .nav-phone:hover { color: var(--jupiter-orange); }
+        .nav-phone:hover { color: #FFFFFF; }
 
         main {
             max-width: 760px;
@@ -123,7 +137,7 @@
             max-width: 36rem;
             padding: 0.85rem 1rem;
             border-radius: 14px;
-            background: rgba(43, 182, 115, 0.12);
+            background: rgba(45, 182, 115, 0.12);
             border: 1px solid var(--jupiter-cyan);
             color: var(--jupiter-blue);
         }
@@ -155,14 +169,18 @@
 
         .facts strong {
             display: block;
-            font-family: 'Archivo', sans-serif;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-weight: 400;
             color: var(--jupiter-blue);
             font-size: 1.15rem;
         }
 
         .facts span {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-weight: 400;
             color: var(--text-secondary);
-            font-size: 0.85rem;
+            font-size: 0.75rem;
+            letter-spacing: .04em;
         }
 
         .card {
@@ -222,7 +240,7 @@
         .form-group textarea:focus {
             outline: none;
             border-color: var(--jupiter-cyan);
-            box-shadow: 0 0 0 3px rgba(43, 182, 115, 0.15);
+            box-shadow: 0 0 0 3px rgba(45, 182, 115, 0.15);
             background: var(--card);
         }
 
@@ -265,17 +283,21 @@
             justify-content: center;
             gap: 0.5rem;
             width: 100%;
-            background: var(--gradient-warm);
-            color: var(--deep-space);
-            padding: 1rem 1.5rem;
-            border-radius: 50px;
-            border: none;
-            font: inherit;
-            font-weight: 700;
+            background: #0D5C3E;
+            color: #F6F2E7;
+            padding: 0 1.25rem;
+            min-height: 44px;
+            border-radius: 0;
+            border: 0;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
             cursor: pointer;
         }
 
-        .btn-primary:hover { box-shadow: 0 8px 20px rgba(11, 93, 59, 0.28); }
+        .btn-primary:hover { background: #0A4A32; }
 
         .btn-primary:disabled { opacity: 0.7; cursor: wait; }
 
@@ -289,7 +311,7 @@
 
         .form-status.ok {
             display: block;
-            background: rgba(43, 182, 115, 0.12);
+            background: rgba(45, 182, 115, 0.12);
             color: var(--jupiter-blue);
             border: 1px solid var(--jupiter-cyan);
         }
@@ -316,15 +338,15 @@
         }
 
         footer {
-            background: var(--gradient-space);
-            color: rgba(250, 245, 234, 0.8);
+            background: #0D5C3E;
+            color: #F6F2E7;
             text-align: center;
             padding: 1.75rem 1.25rem 2rem;
             font-size: 0.95rem;
         }
 
         footer a {
-            color: #F3F4F6;
+            color: #F6F2E7;
             text-decoration: none;
             font-weight: 600;
         }
@@ -342,7 +364,8 @@
             h1 { font-size: 1.7rem; }
             .facts { grid-template-columns: 1fr; }
             .card { padding: 1.35rem 1.05rem; }
-            .nav-logo img { width: 160px; }
+            .nav-logo .logo-roundel, .nav-logo .wordmark { display: none; }
+            .nav-logo .logo-compact { display: block; }
         }
     </style>
     <script>
@@ -364,7 +387,9 @@
     <header class="nav">
         <div class="nav-inner">
             <a class="nav-logo" href="/" aria-label="Jupiter Power Wash home">
-                <img src="/images/brand/jpw-lockup-horizontal.svg" alt="Jupiter Power Wash" width="564" height="160">
+                <img class="logo-roundel" src="/images/brand/jpw-roundel.svg" alt="" width="512" height="512">
+                <img class="logo-compact" src="/images/brand/jpw-roundel-mark.svg" alt="" width="512" height="512">
+                <span class="wordmark">Jupiter Power Wash</span>
             </a>
             <a class="nav-phone" href="tel:+15615327120" aria-label="Call or text 561.532.7120">561.532.7120</a>
         </div>
