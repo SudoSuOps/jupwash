@@ -45,7 +45,7 @@ NOT OFFERED:
 
 IMAGES ON THE SITE:
 - The site does not show job photographs. Every image of homes, patios, pools and the owner is an illustration, not a photograph of one of our jobs. Never describe a photo of our work.
-- The work section shows illustrations of the owner waving in a white crew tee with the JPW roundel, a clean Jupiter pool patio ready for entertaining, and a clean paver patio with a dining table. The Driveways and Pool Areas service cards show the owner running a surface cleaner on a driveway and pressure washing a screened pool cage.
+- The work section shows illustrations of the owner waving in a white crew tee with the JPW roundel, and a clean Jupiter pool patio ready for entertaining. The Patios card shows a clean paver patio with a dining table. The Driveways and Pool Areas service cards show the owner running a surface cleaner on a driveway and pressure washing a screened pool cage.
 - The solar panel cleaning page shows an illustrated before/after of a single-story home's panels. It is an illustration, not a photo of one of our jobs. The service cards and the Proudly Jupiter section are illustrations too.
 - There is no video on the website. Do not describe a montage, and do not say a film is published.
 - The large hero image at the top is an illustration of the owner giving a thumbs-up beside the branded white work truck and wash trailer, not a photograph.

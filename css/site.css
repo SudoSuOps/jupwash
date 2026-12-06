@@ -711,3 +711,16 @@ footer a:hover { color: var(--palmetto); }
 .car-wash-art figcaption { margin-top: 8px; font-size: .85rem; color: var(--ink-3); }
 @media (max-width: 920px) { .work-gallery { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .callout.has-art, .car-wash { grid-template-columns: minmax(0, 1fr); } }
+
+/* Work section: two images, same height */
+.work-duo { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: stretch; }
+.work-duo .work-shot picture { height: clamp(320px, 40vw, 560px); }
+.work-duo .work-shot picture img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+.work-duo .work-shot-lead picture img { object-position: 50% 20%; }
+.work-duo .work-shot-scene picture img { object-position: 50% 60%; }
+@media (max-width: 920px) {
+    .work-duo { grid-template-columns: minmax(0, 1fr); }
+    .work-duo .work-shot picture { height: auto; }
+    .work-duo .work-shot-lead picture img { aspect-ratio: 4 / 5; }
+    .work-duo .work-shot-scene picture img { aspect-ratio: 16 / 9; }
+}

@@ -161,9 +161,8 @@ test('work section: owner + patio illustrations, all labelled; the paver photo i
   const work = section('work');
   assert.match(work, /owner-waving-illustration-3x4-540w\.jpg/);
   assert.match(work, /images\/services\/pool-deck-960w\.jpg/);
-  assert.match(work, /patio-entertaining-illustration-640w\.jpg/);
+  assert.equal((work.match(/<figure /g) || []).length, 2);
   assert.match(work, /<figcaption>Illustration: a clean Jupiter pool patio/);
-  assert.match(work, /<figcaption>Illustration: a clean paver patio/);
   assert.match(section('services'), /owner-pool-cage-illustration-480w\.jpg/);
   assert.match(section('services'), /owner-driveway-hd-illustration-960w\.jpg/);
   for (const m of work.matchAll(/<img [^>]*alt="([^"]+)"/g)) assert.match(m[1], /^Illustration/, m[1]);
