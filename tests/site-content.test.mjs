@@ -24,7 +24,6 @@ test('power-wash prices, contacts and hero credit are current', () => {
   assert.match(pricing, /\$995/);
   assert.match(section('solar'), /\$995/);
   assert.match(section('solar'), /\$1,795/);
-  assert.match(html, /commons\.wikimedia\.org/);
   for (const [name, text] of [...pages, ['worker', worker], ['llms', llms]]) {
     assert.doesNotMatch(text, /\$300|\$550|561-600-9274|561-600-WASH|5616009274|wash@jupiterpowerwash\.com/, name);
   }
@@ -55,14 +54,17 @@ test('the site uses the green JPW roundel brand, not the lighthouse kit', () => 
   assert.doesNotMatch(html, /homage|quartered/i);
 });
 
-test('hero is the public-domain Jupiter Inlet Lighthouse photo, credited, with Palmetto Yellow accents', () => {
+test('hero is the Jupiter lighthouse sunset illustration, with Palmetto Yellow accents and the Proudly Jupiter strip', () => {
   const hero = html.match(/<section class="hero">[\s\S]*?<\/section>/)[0];
-  assert.match(hero, /images\/hero\/jupiter-inlet-lighthouse-dusk-1752w\.jpg/);
-  assert.match(hero, /alt="The red Jupiter Inlet Lighthouse at dusk/);
-  assert.doesNotMatch(html, /hero-pavers|Cvcuk/);
+  assert.match(hero, /images\/hero\/jupiter-lighthouse-sunset-1600w\.jpg/);
+  assert.match(hero, /alt="Illustration of the red Jupiter Inlet Lighthouse at sunset/);
+  assert.doesNotMatch(html, /hero-pavers|Cvcuk|jupiter-inlet-lighthouse-dusk/);
   assert.equal(existsSync(join(root, 'images/hero-pavers.jpg')), false);
-  assert.match(html, /Bureau of Land Management \(public domain\)/);
   assert.match(html, /--palmetto: #F2C94C/);
+  const town = section('jupiter');
+  const alts = [...town.matchAll(/alt="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(alts.length, 4);
+  for (const alt of alts) assert.match(alt, /^Illustration of /);
 });
 
 test('service illustrations are labelled as illustrations, not job photos', () => {
