@@ -74,7 +74,9 @@ test('service illustrations are labelled as illustrations, not job photos', () =
   const alts = [...services.matchAll(/<img [^>]*src="images\/(?:services|jobs)\/[^"]+"[^>]*alt="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(alts.length, 5);
   for (const alt of alts) assert.match(alt, /^Illustration of /);
-  assert.doesNotMatch(section('work'), /images\/services\//);
+  for (const m of section('work').matchAll(/<img [^>]*alt="([^"]+)"/g)) {
+    if (!/octagon concrete pavers/.test(m[1])) assert.match(m[1], /^Illustration/, m[1]);
+  }
   assert.match(css, /url\('\.\.\/images\/services\/pool-deck-1920w\.jpg'\)/);
 });
 
@@ -160,8 +162,10 @@ test('mobile car wash is quote-only; soap dishes, $25 and $99 stay gone', () => 
 test('work section: owner illustration (labelled) + the real paver photo, never a before-and-after', () => {
   const work = section('work');
   assert.match(work, /owner-waving-illustration-3x4-540w\.jpg/);
-  assert.match(work, /owner-driveway-hd-illustration-960w\.jpg/);
+  assert.match(work, /images\/services\/pool-deck-960w\.jpg/);
+  assert.match(work, /<figcaption>Illustration: a clean Jupiter pool patio/);
   assert.match(section('services'), /owner-pool-cage-illustration-480w\.jpg/);
+  assert.match(section('services'), /owner-driveway-hd-illustration-960w\.jpg/);
   assert.match(work, /alt="Illustration of the Jupiter Power Wash owner/);
   assert.match(work, /<figcaption>Illustration of our owner/);
   assert.doesNotMatch(work, /thumbs-up|sunset-driveway/);
@@ -211,7 +215,7 @@ test('worker and llms: car wash quote-only, commercial custom quote, no soap dis
   assert.doesNotMatch(worker, /\$99\/month for unlimited exterior washes/);
   assert.doesNotMatch(worker, /JUP WASH SOAP DISHES/);
   assert.match(worker, /There is no video on the website/);
-  assert.match(worker, /one waving in front of a Florida home, and one running a surface cleaner on a driveway/);
+  assert.match(worker, /Driveways and Pool Areas service cards show the owner running a surface cleaner on a driveway and pressure washing a screened pool cage/);
   assert.doesNotMatch(worker + llms, /technician giving a thumbs-up/);
   assert.doesNotMatch(llms, /soap dish/i);
   assert.doesNotMatch(llms, /\$25/);
