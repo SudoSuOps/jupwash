@@ -2,3 +2,11 @@
 /email/jupwash_logo_600.png
   Content-Type: image/png
   X-Content-Type-Options: nosniff
+
+# Keep Cloudflare Pages hostnames (production alias + preview builds) out of search.
+# jupiterpowerwash.com is the only indexable host.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

@@ -74,6 +74,23 @@ test('service illustrations are labelled as illustrations, not job photos', () =
   assert.match(html, /url\('images\/services\/pool-deck-1920w\.jpg'\)/);
 });
 
+test('SEO: real 404 page, pages.dev noindex, fresh sitemap, pressure-washing title and FAQ', () => {
+  const notFound = readFileSync(join(root, '404.html'), 'utf8');
+  assert.match(notFound, /<meta name="robots" content="noindex, follow">/);
+  assert.doesNotMatch(notFound, /rel="canonical"/);
+  assert.match(notFound, /href="\/"/);
+  const headers = readFileSync(join(root, '_headers'), 'utf8');
+  assert.match(headers, /https:\/\/:project\.pages\.dev\/\*\n\s+X-Robots-Tag: noindex/);
+  const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+  for (const loc of ['/', '/privacy', '/terms', '/coaster']) assert.match(sitemap, new RegExp(`<loc>https://jupiterpowerwash\\.com${loc}</loc>`));
+  assert.match(html, /<title>Pressure &amp; Power Washing in Jupiter, FL/);
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const faq = ld.find((b) => b['@type'] === 'FAQPage');
+  assert.equal(faq.mainEntity.length, (html.match(/class="faq-item"/g) || []).length);
+  assert.ok(faq.mainEntity.some((q) => /pressure washing the same as power washing/i.test(q.name)));
+  assert.match(llms, /Jupiter Inlet Lighthouse/);
+});
+
 test('page script hooks still exist', () => {
   for (const id of ['contactForm', 'formStatus', 'contactTurnstile', 'contact-photos', 'photoNote', 'chatbotToggle',
     'chatbotWindow', 'chatbotClose', 'chatMessages', 'chatInput', 'chatSend', 'navLinks']) {
