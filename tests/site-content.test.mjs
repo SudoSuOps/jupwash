@@ -65,6 +65,15 @@ test('hero is the public-domain Jupiter Inlet Lighthouse photo, credited, with P
   assert.match(html, /--palmetto: #F2C94C/);
 });
 
+test('service illustrations are labelled as illustrations, not job photos', () => {
+  const services = section('services');
+  const alts = [...services.matchAll(/<img [^>]*src="images\/services\/[^"]+"[^>]*alt="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(alts.length, 5);
+  for (const alt of alts) assert.match(alt, /^Illustration of /);
+  assert.doesNotMatch(section('work'), /images\/services\//);
+  assert.match(html, /url\('images\/services\/pool-deck-1920w\.jpg'\)/);
+});
+
 test('page script hooks still exist', () => {
   for (const id of ['contactForm', 'formStatus', 'contactTurnstile', 'contact-photos', 'photoNote', 'chatbotToggle',
     'chatbotWindow', 'chatbotClose', 'chatMessages', 'chatInput', 'chatSend', 'navLinks']) {
