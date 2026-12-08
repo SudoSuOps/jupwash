@@ -380,3 +380,8 @@ test('Clean Report engine: POST needs the crew key, GET returns only by exact id
   assert.equal((await get('/api/reports')).status, 404);
   assert.equal((await handleReports(new Request('https://x/api/reports/x'), {}, {}, new URL('https://x/api/reports/x'))).status, 503);
 });
+
+test('chat is branded Ask Splash', () => {
+  assert.match(html, /<span class="chatbot-toggle-label">Ask Splash<\/span>/);
+  assert.match(html, /<h4>Ask Splash<\/h4>/);
+});
