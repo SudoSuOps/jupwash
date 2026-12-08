@@ -246,9 +246,10 @@ test('service area includes Jupiter Island and Jupiter Inlet Colony everywhere i
   for (const t of towns) assert.ok(served.includes(t), t);
 });
 
-test('all-electric: no generator promise on the site or in llms.txt', () => {
+test('all-electric: battery power, never a generator, on the site and in llms.txt', () => {
   for (const f of ['index.html', 'commercial.html', 'solar-panel-cleaning.html', 'llms.txt']) {
     assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /generator/i, f);
   }
-  assert.match(worker, /Never mention a generator/);
+  assert.match(worker, /Never mention a gas generator/);
+  for (const text of [html, llms, worker]) assert.match(text, /battery power stations/);
 });
