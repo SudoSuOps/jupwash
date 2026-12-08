@@ -140,7 +140,7 @@
 
     // Before / after
     if (data.photos && data.photos.length) {
-      var ps = section('Before and after', data.photos_are_illustrations ? 'Illustrations shown in this sample. Real reports carry the crew’s own photos.' : '');
+      var ps = section('Before and after', data.photos_are_illustrations ? 'Illustrations shown in this sample.' : '');
       data.photos.forEach(function (p) {
         var pair = el('figure', 'cr-pair');
         ['before', 'after'].forEach(function (k) {

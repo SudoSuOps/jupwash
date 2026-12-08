@@ -47,7 +47,7 @@
 
 ## The Clean Report (new, rolling out)
 
-- A one-page report on the customer's phone after a clean: surfaces cleaned with crew notes, before and after photos, time on site, the water and electricity measured at the home, the power source (house outlet or our battery stations), cleaners used, and the recommended next clean.
+- A one-page report on the customer's phone after a clean: surfaces cleaned with crew notes, time on site, the water and electricity used at the home when the job is metered, the power source (house outlet or our battery stations), cleaners used, and the recommended next clean.
 - Sample: https://jupiterpowerwash.com/clean-report (sample data; the before/after images on the sample are illustrations).
 - Included with the clean; no extra charge.
 

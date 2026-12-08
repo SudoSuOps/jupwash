@@ -41,7 +41,7 @@ COMMERCIAL:
 - Details: https://jupiterpowerwash.com/commercial
 
 CLEAN REPORT (new, rolling out):
-- After a clean we send a one-page Clean Report to the customer's phone: what we cleaned with crew notes, before and after photos, time on site, the water and electricity we measured at the home, the power source, cleaners used, and when to rebook. No extra charge.
+- After a clean we send a one-page Clean Report to the customer's phone: what we cleaned with crew notes, time on site, the water and electricity used at the home when we meter the job, the power source, cleaners used, and when to rebook. No extra charge.
 - A sample is at https://jupiterpowerwash.com/clean-report (sample data, illustrations). You cannot look up anyone's real report; if asked, tell them to use the link we texted or emailed them, or call ${PHONE_DISPLAY}.
 
 SMART HOME CARE (pilot):

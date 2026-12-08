@@ -294,7 +294,9 @@ test('Clean Report: sample page renders from one renderer, honest labels, no unv
     assert.equal(existsSync(join(root, p[k].src)), true, p[k].src);
   }
   assert.doesNotMatch(js, /\.innerHTML|\.outerHTML|insertAdjacentHTML/);
-  for (const text of [page, js, html]) assert.doesNotMatch(text, /\$1\.61|insurance discount|prevents? (?:water )?damage|1 in 9/i);
+  for (const text of [page, js, html]) assert.doesNotMatch(text, /\$1\.61|insurance discount|prevents? (?:water )?damage|1 in 9|No other crew/i);
+  // v1 has no photo upload: never promise photos on real reports
+  for (const text of [page, js, html, worker, llms]) assert.doesNotMatch(text, /before and after photos|crew\u2019s own photos/i);
   // Homepage: Clean Report + Smart Home Care, pilot framing, no prices, licensed plumber line
   const cr = section('clean-report');
   assert.match(cr, /href="\/clean-report"/);
