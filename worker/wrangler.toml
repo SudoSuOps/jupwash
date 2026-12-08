@@ -27,6 +27,15 @@ binding = "TOKENS_DB"
 database_name = "jupwash-tokens"
 database_id = "85742ac2-00b8-49db-aafb-f4720a76ad60"
 
+# Clean Reports (worker/reports.js). Created at ship time:
+#   wrangler d1 create jupwash-reports  (done 2026-12-07)
+#   wrangler d1 execute jupwash-reports --remote --file schema/reports.sql
+#   wrangler secret put CREW_TOKEN       (the crew key typed into /crew)
+[[d1_databases]]
+binding = "REPORTS_DB"
+database_name = "jupwash-reports"
+database_id = "dd06c1ec-00d0-45ae-aa2f-d9d62a1e8034"
+
 # Rate limits (approximate, per Cloudflare location): 5 form submits and
 # 20 chat messages per visitor IP per minute.
 [[ratelimits]]

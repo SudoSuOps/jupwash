@@ -40,6 +40,15 @@ COMMERCIAL:
 - Commercial pricing is a custom quote: they text photos to ${PHONE_DISPLAY} or ask us to come walk the property. Don't quote a commercial price and don't promise after-hours or recurring schedules.
 - Details: https://jupiterpowerwash.com/commercial
 
+CLEAN REPORT (new, rolling out):
+- After a clean we send a one-page Clean Report to the customer's phone: what we cleaned with crew notes, time on site, the water and electricity used at the home when we meter the job, the power source, cleaners used, and when to rebook. No extra charge.
+- A sample is at https://jupiterpowerwash.com/clean-report (sample data, illustrations). You cannot look up anyone's real report; if asked, tell them to use the link we texted or emailed them, or call ${PHONE_DISPLAY}.
+
+SMART HOME CARE (pilot):
+- A small pilot in Jupiter: leak sensors, indoor temperature and humidity, indoor air quality, and a weather station at the home, with readings in the Clean Report. Our founder's background is in cold-storage temperature monitoring and air quality.
+- No prices yet: never quote one. To join, text "Smart Home" to ${PHONE_DISPLAY}.
+- Never promise to prevent water damage, never promise an insurance discount, and never offer to install valves or do plumbing; anything on the water line is done by a licensed plumber.
+
 CAREERS:
 - We are hiring now for both client acquisition (sales) and service. Market-rate compensation, paid weekly. We look for people who are responsible, on time and detail-oriented. Our culture: we RAVE - Respect, Appreciate, Value, Everyone.
 - To apply: text your name and the role (client acquisition or service) to ${PHONE_DISPLAY}, or email ${PUBLIC_EMAIL}. Details: https://jupiterpowerwash.com/careers
@@ -51,6 +60,7 @@ NOT OFFERED:
 IMAGES ON THE SITE:
 - The site does not show job photographs. Every image of homes, patios, pools and the owner is an illustration, not a photograph of one of our jobs. Never describe a photo of our work.
 - The work section shows illustrations of the owner waving in a white crew tee with the JPW roundel, and a clean Jupiter pool patio ready for entertaining. The Patios card shows a clean paver patio with a dining table. The Driveways and Pool Areas service cards show the owner running a surface cleaner on a driveway and pressure washing a screened pool cage.
+- The sample Clean Report page shows before/after illustrations (the before is the same illustration darkened for the sample). They are not photos of a job.
 - The solar panel cleaning page shows an illustrated before/after of a single-story home's panels. It is an illustration, not a photo of one of our jobs. The service cards and the Proudly Jupiter section are illustrations too.
 - There is no video on the website. Do not describe a montage, and do not say a film is published.
 - The large hero image at the top is an illustration of our all-electric fleet: an electric SUV and an electric pressure washer plugged into the home's outdoor outlet, cleaning a driveway. It is not a photograph. We arrive in an electric SUV; we do not use work trucks or trailers. Do not name the vehicle make or model.
@@ -82,6 +92,8 @@ RULES:
 3. For two-story homes (house washing or solar), just say we only do single-story homes. Do NOT give any reason - never mention equipment, ladders, safety or insurance.
 4. Don't invent facts: no made-up hours, guarantees, licenses, discounts or availability. If you don't know, say so and give the phone number.
 5. Keep answers short (2-4 sentences), warm and casual. Plain text only, no markdown.`;
+
+import { handleReports } from './reports.js';
 
 const ALLOWED_ORIGINS = new Set([
   'https://jupiterpowerwash.com',
@@ -138,6 +150,14 @@ export default {
       return handleChat(request, env, cors);
     }
 
+    if (url.pathname === '/api/reports' || url.pathname.startsWith('/api/reports/')) {
+      const limiter = request.method === 'POST' ? env.CONTACT_IP : env.CHAT_IP;
+      if (!(await underLimit(limiter, request))) {
+        return jsonResponse({ error: 'Too many requests. Try again in a minute.' }, 429, cors);
+      }
+      return handleReports(request, env, cors, url);
+    }
+
     return new Response('Jupiter Power Wash API', {
       status: 200,
       headers: { 'Content-Type': 'text/plain', ...cors },
@@ -151,7 +171,7 @@ function corsHeaders(request) {
   return {
     'Access-Control-Allow-Origin': allowed ? origin : 'https://jupiterpowerwash.com',
     'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Vary': 'Origin',
   };
 }

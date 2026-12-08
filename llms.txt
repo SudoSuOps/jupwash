@@ -26,6 +26,7 @@
 - The site does not show job photographs. Every image of homes, patios, pools and the owner is an illustration, not a photograph of one of our jobs. Never describe a photo of our work.
 - The work section shows illustrations of the owner waving in a white crew tee with the JPW roundel, and a clean Jupiter pool patio ready for entertaining. The Patios card shows a clean paver patio with a dining table. The Driveways and Pool Areas service cards show the owner running a surface cleaner on a driveway and pressure washing a screened pool cage.
 - The top hero image is an illustration of the electric fleet: an electric SUV and an electric pressure washer plugged into the home's outdoor outlet, cleaning a driveway. It is not a photograph. We do not use work trucks or trailers.
+- The sample Clean Report page uses before/after illustrations (the before is the same illustration darkened for the sample), not job photos.
 - A "Proudly Jupiter" section shows four illustrations of local scenes (the inlet jetty, a beach dune walkover, boats on the water, the Loxahatchee mangroves).
 - The service cards use illustrations of a single-story Florida home (driveway, patio, pool cage, walkway, pool deck). They are illustrations, not photographs of our jobs.
 
@@ -43,6 +44,19 @@
 - Electric pressure washers: Kränzle K1122TST (1,400 PSI, 2.1 GPM, 110V) for stucco, screen enclosures, pool decks, lanais and travertine; Kränzle K700TST (2,500 PSI, 3.3 GPM) for driveways, pavers and concrete. Quiet, no exhaust fumes at the home. We plug into an outdoor electrical outlet; if there isn't one, or a spot is out of cord reach, we bring our own charged battery power stations (120V). Silent, no gas. No gas engines, no trucks or trailers: we arrive in an electric SUV.
 - Pressure washing and power washing: most people use the two names for the same job, and we do both under the same two prices ($495 half day, $995 full day).
 - No online booking: call, text, or use the contact form on the website.
+
+## The Clean Report (new, rolling out)
+
+- A one-page report on the customer's phone after a clean: surfaces cleaned with crew notes, time on site, the water and electricity used at the home when the job is metered, the power source (house outlet or our battery stations), cleaners used, and the recommended next clean.
+- Sample: https://jupiterpowerwash.com/clean-report (sample data; the before/after images on the sample are illustrations).
+- Included with the clean; no extra charge.
+
+## Smart Home Care (pilot)
+
+- A small pilot in Jupiter: leak sensors (water heater, sinks, laundry, AC drain pan, pool equipment), indoor temperature and humidity, indoor air quality, and a weather station at the home. Readings appear in the customer's Clean Report and stay private.
+- The founder's background is in cold-storage temperature monitoring and air quality.
+- No published prices yet. To join the pilot, text "Smart Home" to 561.532.7120.
+- Anything on the water line (such as an automatic shutoff valve) is installed by a licensed plumber.
 
 ## Careers
 

@@ -103,7 +103,7 @@ test('SEO: real 404 page, pages.dev noindex, fresh sitemap, pressure-washing tit
 
 test('solar and commercial pages: canonical, H1, contacts, structured data, nav, sitemap', () => {
   const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
-  for (const [file, path] of [['solar-panel-cleaning.html', '/solar-panel-cleaning'], ['commercial.html', '/commercial'], ['careers.html', '/careers']]) {
+  for (const [file, path] of [['solar-panel-cleaning.html', '/solar-panel-cleaning'], ['commercial.html', '/commercial'], ['careers.html', '/careers'], ['clean-report.html', '/clean-report']]) {
     const page = readFileSync(join(root, file), 'utf8');
     assert.match(page, new RegExp(`<link rel="canonical" href="https://jupiterpowerwash\\.com${path}">`), file);
     assert.equal((page.match(/<h1>/g) || []).length, 1, file);
@@ -138,7 +138,7 @@ test('solar and commercial pages: canonical, H1, contacts, structured data, nav,
 });
 
 test('every page footer carries the operator and D-U-N-S; schema lists the parent org', () => {
-  for (const f of ['index.html', 'solar-panel-cleaning.html', 'commercial.html', 'careers.html', 'privacy.html', 'terms.html', 'coaster.html', '404.html']) {
+  for (const f of ['index.html', 'solar-panel-cleaning.html', 'commercial.html', 'careers.html', 'clean-report.html', 'privacy.html', 'terms.html', 'coaster.html', '404.html']) {
     const page = readFileSync(join(root, f), 'utf8');
     const footer = page.match(/<footer[\s\S]*?<\/footer>/)[0];
     assert.match(footer, /Caballerz Network LLC \(d\/b\/a Swarm and Bee\) &middot; D-U-N-S 138652395/, f);
@@ -280,4 +280,108 @@ test('careers: hiring client acquisition + service, market-rate weekly pay, JobP
   assert.match(worker, /CAREERS:/);
   assert.match(worker, /Never quote a wage/);
   assert.match(llms, /jupiterpowerwash\.com\/careers/);
+});
+
+test('Clean Report: sample page renders from one renderer, honest labels, no unverified figures', () => {
+  const page = readFileSync(join(root, 'clean-report.html'), 'utf8');
+  const js = readFileSync(join(root, 'js/clean-report.js'), 'utf8');
+  assert.match(page, /src="\/js\/clean-report\.js"/);
+  const sample = JSON.parse(page.match(/<script type="application\/json" id="sampleReport">([\s\S]*?)<\/script>/)[1].replace(/<\\\//g, '</'));
+  assert.equal(sample.sample, true);
+  assert.equal(sample.photos_are_illustrations, true);
+  for (const p of sample.photos) for (const k of ['before', 'after']) {
+    assert.match(p[k].alt, /^Illustration/);
+    assert.equal(existsSync(join(root, p[k].src)), true, p[k].src);
+  }
+  assert.doesNotMatch(js, /\.innerHTML|\.outerHTML|insertAdjacentHTML/);
+  for (const text of [page, js, html]) assert.doesNotMatch(text, /\$1\.61|insurance discount|prevents? (?:water )?damage|1 in 9|No other crew/i);
+  // v1 has no photo upload: never promise photos on real reports
+  for (const text of [page, js, html, worker, llms]) assert.doesNotMatch(text, /before and after photos|crew\u2019s own photos/i);
+  // Homepage: Clean Report + Smart Home Care, pilot framing, no prices, licensed plumber line
+  const cr = section('clean-report');
+  assert.match(cr, /href="\/clean-report"/);
+  assert.doesNotMatch(cr, /every job ends/i);
+  const sh = section('smart-home');
+  assert.match(sh, /Pilot/);
+  assert.match(sh, /cold-storage temperature monitoring and air quality/);
+  assert.match(sh, /licensed plumber/);
+  assert.doesNotMatch(sh, /\$\d/);
+  for (const text of [worker, llms]) { assert.match(text, /clean-report/); assert.match(text, /Smart Home/); }
+  assert.match(worker, /never quote one/);
+  assert.match(worker, /cannot look up anyone's real report/);
+});
+
+test('Clean Report engine: private pages, sanitizer, id rules', async () => {
+  const { cleanReport } = await import('../worker/reports.js');
+  const r = cleanReport({ home: ' Smith home ', surfaces: [{ name: 'Driveway', note: '<b>oil</b>' }, { name: '' }], water_gal: '212', energy_kwh: -3, power: 'gas', visit: 'Hack', start: '8:30', next_clean: '2027-06', extra: 'x' });
+  assert.equal(r.home, 'Smith home');
+  assert.equal(r.surfaces.length, 1);
+  assert.equal(r.surfaces[0].note, '<b>oil</b>'); // stored as text; the renderer only ever uses textContent
+  assert.equal(r.water_gal, 212);
+  assert.equal('energy_kwh' in r, false);
+  assert.equal(r.power, '');
+  assert.equal(r.visit, '');
+  assert.equal(r.start, '');
+  assert.equal('extra' in r, false);
+  const src = readFileSync(join(root, 'worker/reports.js'), 'utf8');
+  assert.match(src, /getRandomValues\(new Uint8Array\(16\)\)/);
+  assert.doesNotMatch(src, /SELECT[^']*FROM reports(?! WHERE id = \?)/); // no list/search query
+  for (const f of ['report.html', 'crew.html']) {
+    const page = readFileSync(join(root, f), 'utf8');
+    assert.match(page, /<meta name="robots" content="noindex, nofollow">/, f);
+    assert.match(page, /<meta name="referrer" content="no-referrer">/, f);
+    assert.doesNotMatch(page, /rel="canonical"/, f);
+    assert.doesNotMatch(page, /\.innerHTML/, f);
+  }
+  const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+  assert.doesNotMatch(sitemap, /\/report|\/crew/);
+  const headers = readFileSync(join(root, '_headers'), 'utf8');
+  assert.match(headers, /\/report\n\s+X-Robots-Tag: noindex, nofollow/);
+  assert.match(headers, /\/crew\n\s+X-Robots-Tag: noindex, nofollow/);
+  assert.match(readFileSync(join(root, 'privacy.html'), 'utf8'), /Clean Reports and home sensors/);
+  assert.match(worker, /handleReports/);
+});
+
+test('Clean Report engine: POST needs the crew key, GET returns only by exact id', async () => {
+  const { handleReports } = await import('../worker/reports.js');
+  const rows = new Map();
+  const db = {
+    prepare(sql) {
+      return {
+        bind(...args) {
+          return {
+            async run() { rows.set(args[0], { created_at: args[1], data: args[2] }); },
+            async first() { return /WHERE id = \?/.test(sql) && rows.has(args[0]) ? { data: rows.get(args[0]).data } : null; },
+          };
+        },
+      };
+    },
+  };
+  const env = { REPORTS_DB: db, CREW_TOKEN: 'crew-secret-123' };
+  const body = JSON.stringify({ home: 'Smith home', surfaces: [{ name: 'Driveway' }], water_gal: 212 });
+  const post = (auth) => handleReports(new Request('https://x/api/reports', { method: 'POST', headers: auth ? { Authorization: auth } : {}, body }), env, {}, new URL('https://x/api/reports'));
+  assert.equal((await post()).status, 401);
+  assert.equal((await post('Bearer wrong')).status, 401);
+  const ok = await post('Bearer crew-secret-123');
+  assert.equal(ok.status, 201);
+  const { id, url } = await ok.json();
+  assert.match(id, /^[A-Za-z0-9_-]{22}$/);
+  assert.equal(url, `https://jupiterpowerwash.com/report#${id}`);
+  const get = (p) => handleReports(new Request(`https://x${p}`), env, {}, new URL(`https://x${p}`));
+  const got = await get(`/api/reports/${id}`);
+  assert.equal(got.status, 200);
+  assert.equal(got.headers.get('Cache-Control'), 'no-store');
+  const data = await got.json();
+  assert.equal(data.home, 'Smith home');
+  assert.equal(data.water_gal, 212);
+  assert.match(data.id, /^JPW-/);
+  assert.equal((await get('/api/reports/AAAAAAAAAAAAAAAAAAAAAA')).status, 404);
+  assert.equal((await get('/api/reports/../../etc')).status, 404);
+  assert.equal((await get('/api/reports')).status, 404);
+  assert.equal((await handleReports(new Request('https://x/api/reports/x'), {}, {}, new URL('https://x/api/reports/x'))).status, 503);
+});
+
+test('chat is branded Ask Splash', () => {
+  assert.match(html, /<span class="chatbot-toggle-label">Ask Splash<\/span>/);
+  assert.match(html, /<h4>Ask Splash<\/h4>/);
 });
