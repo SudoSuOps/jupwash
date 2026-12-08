@@ -245,7 +245,7 @@ section { position: relative; }
 
 /* ===== Services ===== */
 .services { background: var(--grey); }
-.services-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .service-card {
     display: flex; flex-direction: column; gap: .4rem; padding: 28px; border-radius: var(--radius);
     background: #fff; border: 1px solid var(--grey-2); box-shadow: var(--shadow); color: var(--ink); text-decoration: none;
@@ -262,6 +262,8 @@ a.service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg)
 .service-card { overflow: hidden; }
 .service-art { display: block; margin: -28px -28px 10px; background: var(--grey); }
 .service-art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s ease; }
+.service-art-svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; transition: transform .5s ease; }
+.service-card:hover .service-art-svg { transform: scale(1.04); }
 .service-card:hover .service-art img { transform: scale(1.04); }
 .service-card.wide.home { padding: 0; gap: 0; align-items: stretch; }
 .service-card.wide.home > div { padding: 32px 36px; align-self: center; }
