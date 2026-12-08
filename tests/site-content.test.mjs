@@ -103,7 +103,7 @@ test('SEO: real 404 page, pages.dev noindex, fresh sitemap, pressure-washing tit
 
 test('solar and commercial pages: canonical, H1, contacts, structured data, nav, sitemap', () => {
   const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
-  for (const [file, path] of [['solar-panel-cleaning.html', '/solar-panel-cleaning'], ['commercial.html', '/commercial']]) {
+  for (const [file, path] of [['solar-panel-cleaning.html', '/solar-panel-cleaning'], ['commercial.html', '/commercial'], ['careers.html', '/careers']]) {
     const page = readFileSync(join(root, file), 'utf8');
     assert.match(page, new RegExp(`<link rel="canonical" href="https://jupiterpowerwash\\.com${path}">`), file);
     assert.equal((page.match(/<h1>/g) || []).length, 1, file);
@@ -138,7 +138,7 @@ test('solar and commercial pages: canonical, H1, contacts, structured data, nav,
 });
 
 test('every page footer carries the operator and D-U-N-S; schema lists the parent org', () => {
-  for (const f of ['index.html', 'solar-panel-cleaning.html', 'commercial.html', 'privacy.html', 'terms.html', 'coaster.html', '404.html']) {
+  for (const f of ['index.html', 'solar-panel-cleaning.html', 'commercial.html', 'careers.html', 'privacy.html', 'terms.html', 'coaster.html', '404.html']) {
     const page = readFileSync(join(root, f), 'utf8');
     const footer = page.match(/<footer[\s\S]*?<\/footer>/)[0];
     assert.match(footer, /Caballerz Network LLC \(d\/b\/a Swarm and Bee\) &middot; D-U-N-S 138652395/, f);
@@ -261,4 +261,23 @@ test('full service end to end: fences and windows are services everywhere', () =
   assert.match(services, /Full service, end to end/);
   for (const t of [/Illustration of a white vinyl fence/, /Illustration of a sparkling clean window/]) assert.match(services, t);
   for (const text of [llms, worker]) { assert.match(text, /fences/); assert.match(text, /window cleaning/); }
+});
+
+test('careers: hiring sales + service, market-rate weekly pay, JobPosting schema, Splash + llms know', () => {
+  const page = readFileSync(join(root, 'careers.html'), 'utf8');
+  assert.match(page, /hiring now for sales and service/i);
+  assert.match(page, /Market-rate compensation/);
+  assert.match(page, /Weekly pay/);
+  for (const t of ['Responsible', 'On time', 'Attention to detail']) assert.match(page, new RegExp(t));
+  const ld = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const jobs = ld.filter((b) => b['@type'] === 'JobPosting');
+  assert.equal(jobs.length, 2);
+  for (const j of jobs) { assert.ok(j.datePosted && j.hiringOrganization && j.jobLocation); assert.equal(j.baseSalary, undefined); }
+  assert.doesNotMatch(page, /\$\d+\s*(?:\/|per)\s*(?:hr|hour)|full-time|benefits/i);
+  for (const w of ['Respect', 'Appreciate', 'Value', 'Everyone']) assert.match(page, new RegExp(`<h3>${w}</h3>`));
+  assert.match(worker, /we RAVE/);
+  assert.match(html, /href="\/careers"/);
+  assert.match(worker, /CAREERS:/);
+  assert.match(worker, /Never quote a wage/);
+  assert.match(llms, /jupiterpowerwash\.com\/careers/);
 });
