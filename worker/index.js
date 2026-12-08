@@ -93,6 +93,8 @@ RULES:
 4. Don't invent facts: no made-up hours, guarantees, licenses, discounts or availability. If you don't know, say so and give the phone number.
 5. Keep answers short (2-4 sentences), warm and casual. Plain text only, no markdown.`;
 
+import { handleReports } from './reports.js';
+
 const ALLOWED_ORIGINS = new Set([
   'https://jupiterpowerwash.com',
   'https://www.jupiterpowerwash.com',
@@ -148,6 +150,14 @@ export default {
       return handleChat(request, env, cors);
     }
 
+    if (url.pathname === '/api/reports' || url.pathname.startsWith('/api/reports/')) {
+      const limiter = request.method === 'POST' ? env.CONTACT_IP : env.CHAT_IP;
+      if (!(await underLimit(limiter, request))) {
+        return jsonResponse({ error: 'Too many requests. Try again in a minute.' }, 429, cors);
+      }
+      return handleReports(request, env, cors, url);
+    }
+
     return new Response('Jupiter Power Wash API', {
       status: 200,
       headers: { 'Content-Type': 'text/plain', ...cors },
@@ -161,7 +171,7 @@ function corsHeaders(request) {
   return {
     'Access-Control-Allow-Origin': allowed ? origin : 'https://jupiterpowerwash.com',
     'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Vary': 'Origin',
   };
 }

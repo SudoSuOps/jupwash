@@ -308,3 +308,73 @@ test('Clean Report: sample page renders from one renderer, honest labels, no unv
   assert.match(worker, /never quote one/);
   assert.match(worker, /cannot look up anyone's real report/);
 });
+
+test('Clean Report engine: private pages, sanitizer, id rules', async () => {
+  const { cleanReport } = await import('../worker/reports.js');
+  const r = cleanReport({ home: ' Smith home ', surfaces: [{ name: 'Driveway', note: '<b>oil</b>' }, { name: '' }], water_gal: '212', energy_kwh: -3, power: 'gas', visit: 'Hack', start: '8:30', next_clean: '2027-06', extra: 'x' });
+  assert.equal(r.home, 'Smith home');
+  assert.equal(r.surfaces.length, 1);
+  assert.equal(r.surfaces[0].note, '<b>oil</b>'); // stored as text; the renderer only ever uses textContent
+  assert.equal(r.water_gal, 212);
+  assert.equal('energy_kwh' in r, false);
+  assert.equal(r.power, '');
+  assert.equal(r.visit, '');
+  assert.equal(r.start, '');
+  assert.equal('extra' in r, false);
+  const src = readFileSync(join(root, 'worker/reports.js'), 'utf8');
+  assert.match(src, /getRandomValues\(new Uint8Array\(16\)\)/);
+  assert.doesNotMatch(src, /SELECT[^']*FROM reports(?! WHERE id = \?)/); // no list/search query
+  for (const f of ['report.html', 'crew.html']) {
+    const page = readFileSync(join(root, f), 'utf8');
+    assert.match(page, /<meta name="robots" content="noindex, nofollow">/, f);
+    assert.match(page, /<meta name="referrer" content="no-referrer">/, f);
+    assert.doesNotMatch(page, /rel="canonical"/, f);
+    assert.doesNotMatch(page, /\.innerHTML/, f);
+  }
+  const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+  assert.doesNotMatch(sitemap, /\/report|\/crew/);
+  const headers = readFileSync(join(root, '_headers'), 'utf8');
+  assert.match(headers, /\/report\n\s+X-Robots-Tag: noindex, nofollow/);
+  assert.match(headers, /\/crew\n\s+X-Robots-Tag: noindex, nofollow/);
+  assert.match(readFileSync(join(root, 'privacy.html'), 'utf8'), /Clean Reports and home sensors/);
+  assert.match(worker, /handleReports/);
+});
+
+test('Clean Report engine: POST needs the crew key, GET returns only by exact id', async () => {
+  const { handleReports } = await import('../worker/reports.js');
+  const rows = new Map();
+  const db = {
+    prepare(sql) {
+      return {
+        bind(...args) {
+          return {
+            async run() { rows.set(args[0], { created_at: args[1], data: args[2] }); },
+            async first() { return /WHERE id = \?/.test(sql) && rows.has(args[0]) ? { data: rows.get(args[0]).data } : null; },
+          };
+        },
+      };
+    },
+  };
+  const env = { REPORTS_DB: db, CREW_TOKEN: 'crew-secret-123' };
+  const body = JSON.stringify({ home: 'Smith home', surfaces: [{ name: 'Driveway' }], water_gal: 212 });
+  const post = (auth) => handleReports(new Request('https://x/api/reports', { method: 'POST', headers: auth ? { Authorization: auth } : {}, body }), env, {}, new URL('https://x/api/reports'));
+  assert.equal((await post()).status, 401);
+  assert.equal((await post('Bearer wrong')).status, 401);
+  const ok = await post('Bearer crew-secret-123');
+  assert.equal(ok.status, 201);
+  const { id, url } = await ok.json();
+  assert.match(id, /^[A-Za-z0-9_-]{22}$/);
+  assert.equal(url, `https://jupiterpowerwash.com/report#${id}`);
+  const get = (p) => handleReports(new Request(`https://x${p}`), env, {}, new URL(`https://x${p}`));
+  const got = await get(`/api/reports/${id}`);
+  assert.equal(got.status, 200);
+  assert.equal(got.headers.get('Cache-Control'), 'no-store');
+  const data = await got.json();
+  assert.equal(data.home, 'Smith home');
+  assert.equal(data.water_gal, 212);
+  assert.match(data.id, /^JPW-/);
+  assert.equal((await get('/api/reports/AAAAAAAAAAAAAAAAAAAAAA')).status, 404);
+  assert.equal((await get('/api/reports/../../etc')).status, 404);
+  assert.equal((await get('/api/reports')).status, 404);
+  assert.equal((await handleReports(new Request('https://x/api/reports/x'), {}, {}, new URL('https://x/api/reports/x'))).status, 503);
+});

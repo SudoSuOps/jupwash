@@ -90,3 +90,26 @@
     .cr { box-shadow: none; border-radius: 0; }
     .cr-head, .cr-next, .cr-metric-icon, .cr-check, .cr-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+.cr-status-msg { max-width: 860px; margin: 0 auto; padding: 48px 24px; text-align: center; background: #fff; border-radius: 22px; color: var(--ink-2); }
+
+/* ===== Crew form (crew.html) ===== */
+.crew .section-header { margin-bottom: 1.6rem; }
+.crew-form { max-width: 760px; margin: 0 auto; display: grid; gap: 18px; }
+.crew-form fieldset { margin: 0; padding: 18px 20px; border: 1px solid var(--grey-2); border-radius: 16px; display: grid; gap: 10px; }
+.crew-form legend { padding: 0 6px; font-weight: 800; color: var(--deep); }
+.crew-form label { display: grid; gap: 6px; font-size: .9rem; font-weight: 600; color: var(--ink); }
+.crew-form input[type="text"], .crew-form input[type="password"], .crew-form input[type="number"], .crew-form input[type="date"],
+.crew-form input[type="time"], .crew-form input[type="month"], .crew-form select, .crew-form textarea {
+    font: inherit; font-weight: 400; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; width: 100%;
+}
+.crew-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.crew-form label.crew-check { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.crew-check input { width: 20px; height: 20px; accent-color: var(--deep); }
+.crew-surface { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 10px; align-items: center; }
+.crew-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.crew-actions .btn-secondary { background: #fff; color: var(--deep); border-color: var(--deep); }
+.crew-msg { margin: 0; min-height: 1.4em; font-weight: 600; color: var(--deep); }
+.crew-done { padding: 18px 20px; border-radius: 16px; background: var(--mint); border: 1px solid var(--mint-2); display: grid; gap: 10px; }
+.crew-done p { margin: 0; }
+.crew-done input { font: inherit; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; width: 100%; background: #fff; }
+@media (max-width: 640px) { .crew-grid, .crew-surface { grid-template-columns: minmax(0, 1fr); } }

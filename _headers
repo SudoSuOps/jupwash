@@ -10,3 +10,17 @@ https://:project.pages.dev/*
 
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+# Clean Reports and the crew form: private, never indexed, never leak the report id via Referer.
+/report
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+/report.html
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+/crew
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+/crew.html
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
