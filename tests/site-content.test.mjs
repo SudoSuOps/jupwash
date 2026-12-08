@@ -245,3 +245,10 @@ test('service area includes Jupiter Island and Jupiter Inlet Colony everywhere i
   const served = ld.flatMap((b) => b.areaServed || []).map((a) => a.name);
   for (const t of towns) assert.ok(served.includes(t), t);
 });
+
+test('all-electric: no generator promise on the site or in llms.txt', () => {
+  for (const f of ['index.html', 'commercial.html', 'solar-panel-cleaning.html', 'llms.txt']) {
+    assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /generator/i, f);
+  }
+  assert.match(worker, /Never mention a generator/);
+});
