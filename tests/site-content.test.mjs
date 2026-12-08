@@ -253,3 +253,12 @@ test('all-electric: battery power, never a generator, on the site and in llms.tx
   assert.match(worker, /Never mention a gas generator/);
   for (const text of [html, llms, worker]) assert.match(text, /battery power stations/);
 });
+
+test('full service end to end: fences and windows are services everywhere', () => {
+  const services = section('services');
+  assert.match(services, /<h3>Fences<\/h3>/);
+  assert.match(services, /<h3>Windows<\/h3>/);
+  assert.match(services, /Full service, end to end/);
+  for (const t of [/Illustration of a white vinyl fence/, /Illustration of a sparkling clean window/]) assert.match(services, t);
+  for (const text of [llms, worker]) { assert.match(text, /fences/); assert.match(text, /window cleaning/); }
+});
