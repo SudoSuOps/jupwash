@@ -333,6 +333,12 @@ a.service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg)
 }
 .electric-note svg { flex: none; color: var(--deep); }
 .electric-note p { margin: 0; color: var(--ink-2); }
+.washer-fleet { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.washer-fleet li { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: var(--radius-sm); background: #fff; border-left: 4px solid var(--deep); }
+.washer-fleet strong { font-family: var(--display); color: var(--deep); }
+.washer-fleet span { font-size: .88rem; color: var(--ink); font-weight: 600; }
+.washer-fleet em { font-style: normal; font-size: .85rem; color: var(--ink-3); }
+@media (max-width: 640px) { .washer-fleet { grid-template-columns: minmax(0, 1fr); } }
 .pricing-ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 2.4rem; }
 
 /* ===== Solar ===== */
