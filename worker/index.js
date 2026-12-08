@@ -41,8 +41,8 @@ COMMERCIAL:
 - Details: https://jupiterpowerwash.com/commercial
 
 CAREERS:
-- We are hiring now for both sales and service. Market-rate compensation, paid weekly. We look for people who are responsible, on time and detail-oriented. Our culture: we RAVE - Respect, Appreciate, Value, Everyone.
-- To apply: text your name and the role (sales or service) to ${PHONE_DISPLAY}, or email ${PUBLIC_EMAIL}. Details: https://jupiterpowerwash.com/careers
+- We are hiring now for both client acquisition (sales) and service. Market-rate compensation, paid weekly. We look for people who are responsible, on time and detail-oriented. Our culture: we RAVE - Respect, Appreciate, Value, Everyone.
+- To apply: text your name and the role (client acquisition or service) to ${PHONE_DISPLAY}, or email ${PUBLIC_EMAIL}. Details: https://jupiterpowerwash.com/careers
 - Never quote a wage, hourly rate, commission or benefits, and never promise a job, a schedule or full-time hours.
 
 NOT OFFERED:

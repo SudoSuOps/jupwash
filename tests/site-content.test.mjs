@@ -263,9 +263,9 @@ test('full service end to end: fences and windows are services everywhere', () =
   for (const text of [llms, worker]) { assert.match(text, /fences/); assert.match(text, /window cleaning/); }
 });
 
-test('careers: hiring sales + service, market-rate weekly pay, JobPosting schema, Splash + llms know', () => {
+test('careers: hiring client acquisition + service, market-rate weekly pay, JobPosting schema, Splash + llms know', () => {
   const page = readFileSync(join(root, 'careers.html'), 'utf8');
-  assert.match(page, /hiring now for sales and service/i);
+  assert.match(page, /hiring now for client acquisition and service/i);
   assert.match(page, /Market-rate compensation/);
   assert.match(page, /Weekly pay/);
   for (const t of ['Responsible', 'On time', 'Attention to detail']) assert.match(page, new RegExp(t));
