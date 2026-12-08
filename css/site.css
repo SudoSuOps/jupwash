@@ -794,3 +794,46 @@ footer a:hover { color: var(--palmetto); }
 .rave-grid p { margin: 0; color: #D3E6DB; font-size: .96rem; }
 @media (max-width: 1100px) { .rave-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .rave-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== Clean Report promo ===== */
+.cr-promo { padding: var(--section) 0; background: #fff; }
+.cr-promo-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 6vw, 72px); align-items: center; }
+.cr-promo .section-subtitle { margin-left: 0; text-align: left; }
+.cr-promo-ctas { margin-top: 1.8rem; }
+.cr-mini {
+    display: block; border-radius: 22px; overflow: hidden; background: #fff; color: var(--ink); text-decoration: none;
+    box-shadow: 0 2px 4px rgba(8, 40, 26, .06), 0 30px 70px rgba(8, 40, 26, .18); transform: rotate(1.2deg); transition: transform .3s ease;
+}
+.cr-mini:hover { transform: rotate(0) translateY(-4px); color: var(--ink); }
+.cr-mini-head { display: flex; align-items: center; gap: 12px; padding: 18px 20px; background: linear-gradient(150deg, var(--deep), var(--deep-3)); color: #fff; }
+.cr-mini-head div { display: grid; line-height: 1.15; }
+.cr-mini-head span { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--palmetto); }
+.cr-mini-head strong { font-family: var(--display); font-size: 1.3rem; }
+.cr-mini-head em { margin-left: auto; font-style: normal; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--palmetto); color: var(--deep-3); }
+.cr-mini-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 16px 20px 6px; }
+.cr-mini-metrics div { padding: 12px; border-radius: 12px; background: var(--mint); display: grid; }
+.cr-mini-metrics strong { font-family: var(--display); font-size: 1.2rem; color: var(--deep-3); }
+.cr-mini-metrics small { font-size: .75rem; color: var(--deep); }
+.cr-mini-metrics span { font-size: .74rem; color: var(--ink-3); }
+.cr-mini-list { list-style: none; margin: 0; padding: 8px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: .88rem; font-weight: 600; }
+.cr-mini-list li { display: flex; gap: 8px; align-items: center; }
+.cr-mini-list svg { width: 16px; height: 16px; color: var(--bright-2); flex: none; stroke-width: 3; }
+.cr-mini-next { margin: 10px 20px 20px; padding: 12px 16px; border-radius: 12px; background: var(--deep); color: #fff; display: flex; justify-content: space-between; align-items: center; font-size: .9rem; }
+.cr-mini-next span { color: var(--palmetto); font-weight: 700; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+
+/* ===== Smart Home Care ===== */
+.smart-home { padding: var(--section) 0; background: radial-gradient(900px 400px at 80% 0%, rgba(43, 182, 115, .22), transparent 65%), var(--deep-3); color: #fff; }
+.smart-home .section-title { color: #fff; }
+.smart-home .section-subtitle { color: #CFE5D8; max-width: 780px; }
+.smart-home .section-label { color: var(--palmetto); }
+.sh-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 2.6rem; }
+.sh-card { padding: 24px; border-radius: var(--radius); background: rgba(255, 255, 255, .06); border: 1px solid rgba(242, 201, 76, .3); }
+.sh-card h3 { color: #fff; margin: .9rem 0 .35rem; font-size: 1.08rem; }
+.sh-card p { margin: 0; color: #CFE5D8; font-size: .94rem; }
+.sh-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--palmetto); color: var(--deep-3); display: grid; place-items: center; }
+.sh-icon svg { width: 24px; height: 24px; }
+.sh-foot { margin-top: 2.2rem; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 20px 24px; border-radius: var(--radius); border: 1px dashed rgba(255, 255, 255, .25); }
+.sh-foot p { margin: 0; color: #CFE5D8; max-width: 640px; font-size: .95rem; }
+@media (max-width: 1100px) { .sh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 920px) { .cr-promo-grid { grid-template-columns: minmax(0, 1fr); } .cr-mini { transform: none; max-width: 520px; } }
+@media (max-width: 640px) { .sh-grid, .cr-mini-list { grid-template-columns: minmax(0, 1fr); } }

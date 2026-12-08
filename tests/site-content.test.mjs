@@ -103,7 +103,7 @@ test('SEO: real 404 page, pages.dev noindex, fresh sitemap, pressure-washing tit
 
 test('solar and commercial pages: canonical, H1, contacts, structured data, nav, sitemap', () => {
   const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
-  for (const [file, path] of [['solar-panel-cleaning.html', '/solar-panel-cleaning'], ['commercial.html', '/commercial'], ['careers.html', '/careers']]) {
+  for (const [file, path] of [['solar-panel-cleaning.html', '/solar-panel-cleaning'], ['commercial.html', '/commercial'], ['careers.html', '/careers'], ['clean-report.html', '/clean-report']]) {
     const page = readFileSync(join(root, file), 'utf8');
     assert.match(page, new RegExp(`<link rel="canonical" href="https://jupiterpowerwash\\.com${path}">`), file);
     assert.equal((page.match(/<h1>/g) || []).length, 1, file);
@@ -138,7 +138,7 @@ test('solar and commercial pages: canonical, H1, contacts, structured data, nav,
 });
 
 test('every page footer carries the operator and D-U-N-S; schema lists the parent org', () => {
-  for (const f of ['index.html', 'solar-panel-cleaning.html', 'commercial.html', 'careers.html', 'privacy.html', 'terms.html', 'coaster.html', '404.html']) {
+  for (const f of ['index.html', 'solar-panel-cleaning.html', 'commercial.html', 'careers.html', 'clean-report.html', 'privacy.html', 'terms.html', 'coaster.html', '404.html']) {
     const page = readFileSync(join(root, f), 'utf8');
     const footer = page.match(/<footer[\s\S]*?<\/footer>/)[0];
     assert.match(footer, /Caballerz Network LLC \(d\/b\/a Swarm and Bee\) &middot; D-U-N-S 138652395/, f);
@@ -280,4 +280,31 @@ test('careers: hiring client acquisition + service, market-rate weekly pay, JobP
   assert.match(worker, /CAREERS:/);
   assert.match(worker, /Never quote a wage/);
   assert.match(llms, /jupiterpowerwash\.com\/careers/);
+});
+
+test('Clean Report: sample page renders from one renderer, honest labels, no unverified figures', () => {
+  const page = readFileSync(join(root, 'clean-report.html'), 'utf8');
+  const js = readFileSync(join(root, 'js/clean-report.js'), 'utf8');
+  assert.match(page, /src="\/js\/clean-report\.js"/);
+  const sample = JSON.parse(page.match(/<script type="application\/json" id="sampleReport">([\s\S]*?)<\/script>/)[1].replace(/<\\\//g, '</'));
+  assert.equal(sample.sample, true);
+  assert.equal(sample.photos_are_illustrations, true);
+  for (const p of sample.photos) for (const k of ['before', 'after']) {
+    assert.match(p[k].alt, /^Illustration/);
+    assert.equal(existsSync(join(root, p[k].src)), true, p[k].src);
+  }
+  assert.doesNotMatch(js, /\.innerHTML|\.outerHTML|insertAdjacentHTML/);
+  for (const text of [page, js, html]) assert.doesNotMatch(text, /\$1\.61|insurance discount|prevents? (?:water )?damage|1 in 9/i);
+  // Homepage: Clean Report + Smart Home Care, pilot framing, no prices, licensed plumber line
+  const cr = section('clean-report');
+  assert.match(cr, /href="\/clean-report"/);
+  assert.doesNotMatch(cr, /every job ends/i);
+  const sh = section('smart-home');
+  assert.match(sh, /Pilot/);
+  assert.match(sh, /cold-storage temperature monitoring and air quality/);
+  assert.match(sh, /licensed plumber/);
+  assert.doesNotMatch(sh, /\$\d/);
+  for (const text of [worker, llms]) { assert.match(text, /clean-report/); assert.match(text, /Smart Home/); }
+  assert.match(worker, /never quote one/);
+  assert.match(worker, /cannot look up anyone's real report/);
 });
