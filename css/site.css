@@ -771,3 +771,26 @@ footer a:hover { color: var(--palmetto); }
     .work-duo .work-shot-lead picture img { aspect-ratio: 4 / 5; }
     .work-duo .work-shot-scene picture img { aspect-ratio: 16 / 9; }
 }
+
+/* ===== Careers ===== */
+.careers-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.careers-offer { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .careers-offer { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.careers-roles .why-card { border-top: 4px solid var(--palmetto); }
+.role-apply { margin-top: 1rem !important; }
+.role-apply a { font-weight: 700; color: var(--deep); }
+.careers-look .price-list { max-width: 640px; margin: 2rem auto 0; }
+.careers-more { text-align: center; margin: 1.6rem 0 0; color: var(--ink-2); font-weight: 600; }
+@media (max-width: 640px) { .careers-roles, .careers-offer { grid-template-columns: minmax(0, 1fr); } }
+.rave { background: var(--deep-3); color: #fff; }
+.rave .section-title, .rave h3 { color: #fff; }
+.rave .section-subtitle { color: #A9D8BD; }
+.rave .section-label { color: var(--palmetto); }
+.rave-word { color: var(--palmetto); letter-spacing: .08em; }
+.rave-grid { list-style: none; margin: 2.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.rave-grid li { padding: 28px; border-radius: var(--radius); background: rgba(255, 255, 255, .06); border: 1px solid rgba(242, 201, 76, .35); }
+.rave-letter { display: block; font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: 3.4rem; line-height: 1; color: var(--palmetto); }
+.rave-grid h3 { margin: .6rem 0 .3rem; }
+.rave-grid p { margin: 0; color: #D3E6DB; font-size: .96rem; }
+@media (max-width: 1100px) { .rave-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .rave-grid { grid-template-columns: minmax(0, 1fr); } }
