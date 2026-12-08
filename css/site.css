@@ -161,23 +161,52 @@ nav {
 .hero .btn-secondary { background: transparent; border-color: rgba(255, 255, 255, .5); }
 .hero .btn-secondary:hover { background: #fff; color: var(--deep); }
 .hero-tagline { margin: 1.6rem 0 0; font-size: .95rem; color: #A9D8BD; }
-/* Lighthouse scene: full-height on the right, fading into the green behind the copy. */
-.hero { min-height: clamp(640px, 86vh, 860px); display: flex; align-items: center; }
+/* Electric fleet scene: full-height on the right, fading into the green behind the copy. */
+.hero { min-height: clamp(680px, 90vh, 900px); display: flex; align-items: center; }
 .hero > .hero-container { width: 100%; }
-.hero-visual { position: absolute; top: 0; right: 0; bottom: 0; width: 60%; z-index: 1; }
-.hero-photo { position: absolute; inset: 0; overflow: hidden; }
-.hero-photo picture, .hero-photo img { display: block; width: 100%; height: 100%; }
-.hero-photo img {
-    object-fit: cover; object-position: 4% 50%;
+.hero-visual { position: absolute; top: 0; right: 0; bottom: 0; width: 56%; z-index: 1; }
+.hero-scene { position: absolute; inset: 0; overflow: hidden; }
+.hero-scene::before { content: ''; position: absolute; inset: 0; background: radial-gradient(600px 420px at 70% 40%, rgba(43, 182, 115, .22), transparent 70%); }
+.fleet-svg {
+    position: relative; display: block; width: 100%; height: 100%;
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .6) 10%, #000 24%);
     mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .6) 10%, #000 24%);
 }
-.hero-photo::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(0deg, rgba(5, 48, 31, .55) 0%, rgba(5, 48, 31, 0) 30%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
+.hero-badge .bolt { color: var(--palmetto); font-size: 1rem; line-height: 1; filter: drop-shadow(0 0 6px rgba(242, 201, 76, .7)); }
+.fleet-specs {
+    list-style: none; margin: 1.8rem 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 600px;
 }
+.fleet-specs li {
+    position: relative; padding: 12px 14px 12px 40px; border-radius: var(--radius-sm);
+    background: rgba(5, 48, 31, .55); border: 1px solid rgba(242, 201, 76, .35);
+    display: flex; flex-direction: column; line-height: 1.25;
+}
+.fleet-specs li::before {
+    content: ''; position: absolute; left: 14px; top: 14px; width: 16px; height: 16px; background: var(--palmetto);
+    clip-path: polygon(60% 0, 10% 58%, 45% 58%, 30% 100%, 90% 38%, 55% 38%);
+}
+.fleet-specs strong { color: #fff; font-size: .95rem; }
+.fleet-specs span { color: #A9D8BD; font-size: .82rem; }
+.hero-tagline { font-family: var(--display); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--palmetto); }
+.fleet-svg .suv { animation: suvIn 1.2s cubic-bezier(.2, .8, .2, 1) both; }
+.fleet-svg .wheel { transform-box: fill-box; transform-origin: center; animation: wheelSpin 1.2s cubic-bezier(.2, .8, .2, 1) both; }
+.fleet-svg .headlight { animation: glow 2.4s ease-in-out 1.2s infinite; }
+.fleet-svg .cord-pulse { stroke-dasharray: 14 26; animation: cordFlow 1.1s linear infinite; }
+.fleet-svg .clean-swath { transform-box: fill-box; transform-origin: left center; animation: cleanSweep 7s ease-in-out 1s infinite; }
+.fleet-svg .spray circle { animation: spray .9s ease-out infinite; }
+.fleet-svg .spray circle:nth-child(2n) { animation-delay: .3s; }
+.fleet-svg .spray circle:nth-child(3n) { animation-delay: .6s; }
+.fleet-svg .sparks path { transform-box: fill-box; transform-origin: center; animation: spark 3s ease-in-out infinite; }
+.fleet-svg .sparks path:nth-child(2) { animation-delay: 1s; }
+.fleet-svg .sparks path:nth-child(3) { animation-delay: 2s; }
+@keyframes suvIn { from { transform: translateX(-260px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes wheelSpin { from { transform: rotate(-540deg); } to { transform: none; } }
+@keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes cordFlow { to { stroke-dashoffset: -40; } }
+@keyframes cleanSweep { 0% { transform: scaleX(.05); } 55%, 85% { transform: scaleX(1); } 100% { transform: scaleX(.05); } }
+@keyframes spray { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(14px, 10px); opacity: 0; } }
+@keyframes spark { 0%, 100% { opacity: 0; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.15); } }
 .hero-image-tag {
     position: absolute; right: 112px; bottom: 32px; z-index: 2; padding: 8px 14px; border-radius: 999px;
     background: rgba(5, 48, 31, .7); color: #fff; font-size: .85rem; font-weight: 600;
@@ -573,6 +602,14 @@ footer a:hover { color: var(--palmetto); }
     .nav-links { gap: 1.1rem; }
     .nav-phone { display: none; }
 }
+@media (max-width: 1100px) {
+    .hero { display: block; min-height: 0; padding-top: 0; }
+    .hero-container { display: flex; flex-direction: column; grid-template-columns: minmax(0, 1fr); }
+    .hero-visual { position: relative; order: -1; align-self: stretch; width: auto; height: clamp(260px, 50vw, 440px); margin: 0 calc(-1 * var(--gutter)) 28px; }
+    .fleet-svg { -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 18%); mask-image: linear-gradient(0deg, transparent 0%, #000 18%); }
+    .hero-roundel { right: var(--gutter); top: auto; bottom: -20px; width: 112px; }
+    .hero-image-tag { display: none; }
+}
 @media (max-width: 920px) {
     .mobile-menu-btn { display: inline-flex; }
     .nav-cta { display: none; }
@@ -586,8 +623,8 @@ footer a:hover { color: var(--palmetto); }
     .hero { display: block; min-height: 0; padding-top: 0; }
     .hero-container { display: flex; flex-direction: column; }
     .hero-visual { position: relative; order: -1; align-self: stretch; width: auto; height: clamp(280px, 62vw, 420px); margin: 0 calc(-1 * var(--gutter)) 28px; }
-    .hero-photo img { object-position: 40% 45%; -webkit-mask-image: none; mask-image: none; }
-    .hero-photo::after { background: linear-gradient(0deg, var(--deep) 0%, rgba(11, 93, 59, .35) 28%, rgba(11, 93, 59, 0) 55%); -webkit-mask-image: none; mask-image: none; }
+    .fleet-svg { -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 18%); mask-image: linear-gradient(0deg, transparent 0%, #000 18%); }
+    .hero-visual { height: clamp(260px, 58vw, 400px); }
     .hero-roundel { right: var(--gutter); top: auto; bottom: -20px; width: 112px; }
     .services-grid, .why-grid, .testimonial-grid, .why-solar-grid, .town-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .solar-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -611,6 +648,8 @@ footer a:hover { color: var(--palmetto); }
     .hero-ctas > a { flex: 1 1 100%; }
     .hero-roundel { width: 96px; }
     .hero-image-tag { bottom: 16px; left: var(--gutter); right: auto; }
+    .fleet-specs { grid-template-columns: minmax(0, 1fr); }
+    .hero-image-tag { display: none; }
     .referral-content { grid-template-columns: minmax(0, 1fr); text-align: center; }
     .referral-code { justify-self: center; }
     .about-badge { right: 8px; }

@@ -55,11 +55,17 @@ test('the site uses the green JPW roundel brand, not the lighthouse kit', () => 
   assert.doesNotMatch(html, /homage|quartered/i);
 });
 
-test('hero is the owner + branded truck illustration, with Palmetto Yellow accents and the Proudly Jupiter strip', () => {
+test('hero is the all-electric fleet illustration (no truck, no trailer), with Palmetto Yellow accents and the Proudly Jupiter strip', () => {
   const hero = html.match(/<section class="hero">[\s\S]*?<\/section>/)[0];
-  assert.match(hero, /images\/hero\/owner-truck-hero-1600w\.jpg/);
-  assert.match(hero, /images\/hero\/owner-truck-hero-mobile-720w\.webp/);
-  assert.match(hero, /alt="Illustration of the Jupiter Power Wash owner giving a thumbs-up beside the branded white work truck/);
+  assert.match(hero, /<h1>Jupiter power washing\. <span class="highlight">All electric\.<\/span><\/h1>/);
+  assert.match(hero, /<title id="fleetTitle">Illustration of the Jupiter Power Wash electric fleet/);
+  assert.match(hero, /class="fleet-specs"/);
+  assert.match(hero, /\$495/);
+  assert.match(hero, /\$995/);
+  assert.doesNotMatch(hero, /owner-truck-hero|<img[^>]*truck/i);
+  assert.doesNotMatch(hero, /BMW|iX|xDrive|zero emissions/);
+  assert.match(llms, /hero image is an illustration of the electric fleet/);
+  assert.match(worker, /hero image at the top is an illustration of our all-electric fleet/);
   assert.doesNotMatch(html, /hero-pavers|Cvcuk|jupiter-inlet-lighthouse-dusk|jupiter-lighthouse-sunset/);
   assert.equal(existsSync(join(root, 'images/hero-pavers.jpg')), false);
   assert.match(css, /--palmetto: #F2C94C/);
@@ -92,7 +98,7 @@ test('SEO: real 404 page, pages.dev noindex, fresh sitemap, pressure-washing tit
   const faq = ld.find((b) => b['@type'] === 'FAQPage');
   assert.equal(faq.mainEntity.length, (html.match(/class="faq-item"/g) || []).length);
   assert.ok(faq.mainEntity.some((q) => /pressure washing the same as power washing/i.test(q.name)));
-  assert.match(llms, /top hero image is an illustration of the owner/);
+  assert.match(llms, /top hero image is an illustration of the electric fleet/);
 });
 
 test('solar and commercial pages: canonical, H1, contacts, structured data, nav, sitemap', () => {
@@ -228,4 +234,14 @@ test('worker and llms: car wash quote-only, commercial custom quote, no soap dis
   assert.doesNotMatch(llms, /\$99(?!\d)/);
   assert.doesNotMatch(llms, /montage|homepage film/i);
   execFileSync(process.execPath, ['--check', join(root, 'worker/index.js')], { stdio: 'pipe' });
+});
+
+test('service area includes Jupiter Island and Jupiter Inlet Colony everywhere it is listed', () => {
+  const towns = ['Jupiter Island', 'Jupiter Inlet Colony', 'Tequesta'];
+  for (const text of [html, worker, llms]) for (const t of towns) assert.match(text, new RegExp(t));
+  assert.match(worker, /const TOWNS = \['Jupiter', 'Jupiter Island', 'Jupiter Inlet Colony', 'Tequesta'/);
+  for (const t of towns) assert.match(html, new RegExp(`<option>${t}</option>`));
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const served = ld.flatMap((b) => b.areaServed || []).map((a) => a.name);
+  for (const t of towns) assert.ok(served.includes(t), t);
 });

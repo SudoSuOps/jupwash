@@ -14,7 +14,7 @@ const PHONE_DISPLAY = '561.532.7120';
 const PHONE_TEL = '+15615327120';
 const PUBLIC_EMAIL = 'cleanit@jupiterpowerwash.com';
 
-const SERVICE_AREA = 'Jupiter, Tequesta, Palm Beach Gardens and Juno Beach';
+const SERVICE_AREA = 'Jupiter, Jupiter Island, Jupiter Inlet Colony, Tequesta, Palm Beach Gardens and Juno Beach';
 
 const SYSTEM_PROMPT = `You are Splash, the friendly assistant on the Jupiter Power Wash website. Jupiter Power Wash is a local, family-owned power washing company in Jupiter, Florida.
 
@@ -48,7 +48,7 @@ IMAGES ON THE SITE:
 - The work section shows illustrations of the owner waving in a white crew tee with the JPW roundel, and a clean Jupiter pool patio ready for entertaining. The Patios card shows a clean paver patio with a dining table. The Driveways and Pool Areas service cards show the owner running a surface cleaner on a driveway and pressure washing a screened pool cage.
 - The solar panel cleaning page shows an illustrated before/after of a single-story home's panels. It is an illustration, not a photo of one of our jobs. The service cards and the Proudly Jupiter section are illustrations too.
 - There is no video on the website. Do not describe a montage, and do not say a film is published.
-- The large hero image at the top is an illustration of the owner giving a thumbs-up beside the branded white work truck and wash trailer, not a photograph.
+- The large hero image at the top is an illustration of our all-electric fleet: an electric SUV and an electric pressure washer plugged into the home's outdoor outlet, cleaning a driveway. It is not a photograph. We arrive in an electric SUV; we do not use work trucks or trailers. Do not name the vehicle make or model.
 
 MASCOT:
 - Jup Wash CEO is the name of our bull mascot. The bull validates the clean. It is a playful mascot, not a real person, and not an outside certification or inspection. The mascot artwork is not on the website. Do not describe a picture of it.
@@ -84,7 +84,7 @@ const ALLOWED_ORIGINS = new Set([
   'https://jupwash.pages.dev',
 ]);
 
-const TOWNS = ['Jupiter', 'Tequesta', 'Palm Beach Gardens', 'Juno Beach'];
+const TOWNS = ['Jupiter', 'Jupiter Island', 'Jupiter Inlet Colony', 'Tequesta', 'Palm Beach Gardens', 'Juno Beach'];
 
 const COASTER_CODES = new Set(['COAST-H', 'COAST-R', 'COAST-H2']);
 
@@ -279,7 +279,7 @@ async function handleContact(request, env, cors, ctx) {
     '',
     `Address: ${address}`,
     `Map:     ${mapsUrl}`,
-    ...(town === 'Other' ? ['** OUTSIDE SERVICE AREA (Jupiter, Tequesta, Palm Beach Gardens, Juno Beach) **'] : []),
+    ...(town === 'Other' ? ['** OUTSIDE SERVICE AREA (Jupiter, Jupiter Island, Jupiter Inlet Colony, Tequesta, Palm Beach Gardens, Juno Beach) **'] : []),
     '',
     `Name:  ${name}`,
     `Phone: ${phone || 'Not provided'}`,
