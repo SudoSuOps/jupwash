@@ -86,4 +86,4 @@
 - One page per town or neighborhood we serve, at the top level (/tequesta, /jupiter-island, ...), listed on /neighborhoods/. Same crew, same two prices everywhere.
 - Abacoa and Admiral's Cove are neighborhoods within Jupiter. Community names are descriptive: Jupiter Power Wash is not affiliated with or endorsed by any town, club or homeowners association.
 - We never name our clients.
-- Images on the neighborhood pages are illustrations, not job photos.
+- Images on the neighborhood pages are illustrations or South Florida lifestyle photos, not job photos.
