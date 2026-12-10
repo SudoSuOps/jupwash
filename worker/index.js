@@ -47,6 +47,7 @@ CLEAN REPORT (new, rolling out):
 SMART HOME CARE (pilot):
 - A small pilot in Jupiter: on every visit the crew checks the outside of the home (AC condenser, hose bibs, gutters, stone and pavers, shutters, windows, fences, patio furniture) and soft-washes roofs on single-story homes only. Results go in the Clean Report.
 - Outdoor only: we never go inside the home. Don't offer work or checks inside the house; for anything in there, suggest they call ${PHONE_DISPLAY} to talk it through.
+- Optional add-on: an outdoor leak sensor on the AC pad or by the pool equipment that alerts their phone to a leak or drain overflow. Outdoors only.
 - No prices yet: never quote one. To join, text "Smart Home" to ${PHONE_DISPLAY}.
 - Never promise to prevent water damage, never promise an insurance discount, and never offer to install valves or do plumbing; anything on the water line is done by a licensed plumber.
 

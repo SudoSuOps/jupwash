@@ -56,6 +56,7 @@
 
 - A small pilot in Jupiter: on every visit the crew checks the outside of the home (AC condenser, hose bibs, gutters, stone and pavers, shutters, windows, fences, patio furniture) and soft-washes roofs on single-story homes only. Results appear in the customer's Clean Report and stay private.
 - Outdoor only. The crew never goes inside the home, and nothing about the inside of the home appears on a report.
+- Optional add-on: an outdoor leak sensor on the AC pad or by the pool equipment that alerts the customer's phone to a leak or drain overflow. Outdoors only; checked on every visit.
 - No published prices yet. To join the pilot, text "Smart Home" to 561.532.7120.
 - Anything on the water line (such as an automatic shutoff valve) is installed by a licensed plumber.
 

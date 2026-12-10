@@ -870,3 +870,6 @@ a.hood-tile:hover, a.hood-tile:focus-visible { transform: translateY(-3px); box-
 .sh-photos img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-lg); display: block; }
 .sh-photo-note { grid-column: 1 / -1; margin: 0; font-size: .85rem; color: #A9D8BD; }
 @media (max-width: 640px) { .sh-photos { grid-template-columns: minmax(0, 1fr); } }
+
+.sh-card.sh-addon { grid-column: 1 / -1; }
+.sh-tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--palmetto); color: var(--deep); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; }
