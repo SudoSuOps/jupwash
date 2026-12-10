@@ -386,6 +386,7 @@
         </div>
     </nav>
 
+    <main id="main">
     <!-- Hero Section: the all-electric fleet -->
     <section class="hero">
         <div class="hero-container">
@@ -1164,6 +1165,7 @@
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer>
@@ -1331,6 +1333,7 @@
                 if (response.ok && result.success) {
                     form.reset();
                     photoInput.dispatchEvent(new Event('change'));
+                    if (window.jpwTrack) window.jpwTrack('lead_submit');
                     showFormStatus('ok', "Thanks! Your message is in. We'll get back to you soon. Need it faster? Call or text " + CALL_LINK + '.');
                 } else if (response.status === 403) {
                     showFormStatus('err', "The security check didn't go through. Please try again, or call or text " + CALL_LINK + '.');
@@ -1379,5 +1382,6 @@
         });
 
     </script>
+    <script src="/js/track.js?v=0b5e316001" defer></script>
 </body>
 </html>
