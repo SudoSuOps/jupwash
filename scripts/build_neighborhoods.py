@@ -391,3 +391,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+    import version_assets  # keep ?v= cache-bust tags current on the regenerated pages
+    version_assets.main()

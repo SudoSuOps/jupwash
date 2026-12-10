@@ -109,7 +109,7 @@ test('solar and commercial pages: canonical, H1, contacts, structured data, nav,
     assert.equal((page.match(/<h1>/g) || []).length, 1, file);
     assert.match(page, /tel:\+15615327120/);
     assert.match(page, /cleanit@jupiterpowerwash\.com/);
-    assert.match(page, /href="\/css\/site\.css"/);
+    assert.match(page, /href="\/css\/site\.css(\?v=[0-9a-f]+)?"/);
     assert.doesNotMatch(page, /\$300|\$550|561-600-9274|wash@jupiterpowerwash/);
     const ld = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     const faq = ld.find((b) => b['@type'] === 'FAQPage');
@@ -120,7 +120,7 @@ test('solar and commercial pages: canonical, H1, contacts, structured data, nav,
     for (const m of page.matchAll(/(?:src|srcset)="([^"]+)"/g)) {
       for (const part of m[1].split(',')) {
         const url = part.trim().split(/\s+/)[0];
-        if (/^\//.test(url)) assert.equal(existsSync(join(root, url)), true, `${file}: ${url}`);
+        if (/^\//.test(url)) assert.equal(existsSync(join(root, url.split("?")[0])), true, `${file}: ${url}`);
       }
     }
   }
@@ -285,7 +285,7 @@ test('careers: hiring client acquisition + service, market-rate weekly pay, JobP
 test('Clean Report: sample page renders from one renderer, honest labels, no unverified figures', () => {
   const page = readFileSync(join(root, 'clean-report.html'), 'utf8');
   const js = readFileSync(join(root, 'js/clean-report.js'), 'utf8');
-  assert.match(page, /src="\/js\/clean-report\.js"/);
+  assert.match(page, /src="\/js\/clean-report\.js(\?v=[0-9a-f]+)?"/);
   const sample = JSON.parse(page.match(/<script type="application\/json" id="sampleReport">([\s\S]*?)<\/script>/)[1].replace(/<\\\//g, '</'));
   assert.equal(sample.sample, true);
   assert.equal(sample.photos_are_illustrations, true);
@@ -460,4 +460,26 @@ test('neighborhood pages: generated, canonical, one H1, illustrations, disclaime
   assert.equal(existsSync(join(root, 'hobe-sound.html')), false);
   assert.match(html, /href="\/neighborhoods\/"/);
   assert.match(llms, /jupiterpowerwash\.com\/neighborhoods\//);
+});
+
+test('local CSS/JS references carry a current ?v= content hash (run scripts/version_assets.py)', async () => {
+  const { createHash } = await import('node:crypto');
+  const skip = new Set(['.git', 'node_modules', 'worker', 'tests', 'scripts']);
+  const walk = (dir) => readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) return skip.has(name) ? [] : walk(p);
+    return name.endsWith('.html') ? [p] : [];
+  });
+  const hashes = new Map();
+  let refs = 0;
+  for (const file of walk(root)) {
+    const src = readFileSync(file, 'utf8');
+    for (const m of src.matchAll(/(?:href|src)="(\/(?:css|js)\/[^"?]+\.(?:css|js))(\?v=([0-9a-f]+))?"/g)) {
+      refs += 1;
+      const [, path, , v] = m;
+      if (!hashes.has(path)) hashes.set(path, createHash('sha256').update(readFileSync(join(root, path))).digest('hex').slice(0, 10));
+      assert.equal(v, hashes.get(path), `${file.slice(root.length)}: ${path} needs ?v=${hashes.get(path)}`);
+    }
+  }
+  assert.ok(refs >= 15, `expected versioned asset refs, found ${refs}`);
 });
