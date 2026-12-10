@@ -417,6 +417,13 @@ test('neighborhood pages: generated, canonical, one H1, illustrations, disclaime
     if (path !== '/neighborhoods/') assert.match(redirects, new RegExp(`^/neighborhoods${path} ${path} 301$`, 'm'), f);
   }
   assert.doesNotMatch(sitemap, /neighborhoods\/[a-z]/);
+  // Yearly plan: 2 full days = $1,990, plan $1,495, savings exactly $495
+  for (const f of ['index.html', 'llms.txt', 'worker/index.js']) {
+    const t = readFileSync(join(root, f), 'utf8');
+    assert.match(t, /\$1,495/, f);
+    assert.match(t, /[Ss]aves? \$495/, f);
+    assert.doesNotMatch(t, /\$500 (off|discount|savings)|save \$500/i, f);
+  }
   // Package lengths: half day up to 5 hours, full day up to 10 hours, stated everywhere prices are.
   for (const f of ['index.html', 'llms.txt', 'worker/index.js', 'tequesta.html']) {
     const t = readFileSync(join(root, f), 'utf8');

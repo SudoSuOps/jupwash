@@ -306,6 +306,9 @@ a.service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg)
 }
 .price-amount small { font-size: .35em; font-weight: 700; color: var(--ink-3); letter-spacing: 0; margin-left: 4px; }
 .price-sub { color: var(--ink-2); margin: 0; }
+.price-card.price-plan { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 24px; text-align: left; border: 2px solid var(--deep); }
+.price-card.price-plan .price-sub { margin: 0; max-width: 520px; }
+@media (max-width: 640px) { .price-card.price-plan { flex-direction: column; align-items: flex-start; } }
 .price-card.featured { background: var(--deep); border-color: var(--deep); box-shadow: var(--shadow-lg); }
 .price-card.featured h3 { color: var(--palmetto); }
 .price-card.featured .price-amount { color: #fff; }
