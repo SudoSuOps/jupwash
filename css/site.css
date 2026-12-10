@@ -864,3 +864,9 @@ a.hood-tile:hover, a.hood-tile:focus-visible { transform: translateY(-3px); box-
 .hood-note { margin: 1.6rem 0 0; font-size: .88rem; color: var(--ink-3); }
 @media (max-width: 920px) { .hood-hero { grid-template-columns: minmax(0, 1fr); } .hood-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .hood-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.sh-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 0 24px; }
+.sh-photos figure { margin: 0; }
+.sh-photos img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-lg); display: block; }
+.sh-photo-note { grid-column: 1 / -1; margin: 0; font-size: .85rem; color: #A9D8BD; }
+@media (max-width: 640px) { .sh-photos { grid-template-columns: minmax(0, 1fr); } }

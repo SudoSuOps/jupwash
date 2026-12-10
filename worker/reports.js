@@ -11,11 +11,6 @@ const VISITS = ['Half day', 'Full day', 'Solar panel cleaning', 'Commercial', 'M
 const MAX_BODY = 32 * 1024;
 
 const str = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max) : '');
-const num = (v, max) => {
-  const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN;
-  return Number.isFinite(n) && n >= 0 && n <= max ? Math.round(n * 10) / 10 : undefined;
-};
-const list = (v, n, max) => (Array.isArray(v) ? v.map((x) => str(x, max)).filter(Boolean).slice(0, n) : []);
 
 export function cleanReport(raw) {
   const r = raw && typeof raw === 'object' ? raw : {};
@@ -26,19 +21,12 @@ export function cleanReport(raw) {
     start: TIME_RE.test(r.start) ? r.start : '',
     end: TIME_RE.test(r.end) ? r.end : '',
     crew: str(r.crew, 60),
-    power: r.power === 'outlet' || r.power === 'battery' ? r.power : '',
     surfaces: Array.isArray(r.surfaces)
       ? r.surfaces.slice(0, 12).map((s) => ({ name: str(s && s.name, 60), note: str(s && s.note, 240) })).filter((s) => s.name)
       : [],
-    equipment: list(r.equipment, 6, 80),
-    cleaners: list(r.cleaners, 6, 120),
     notes: str(r.notes, 1200),
     next_clean: MONTH_RE.test(r.next_clean) ? r.next_clean : '',
   };
-  const water = num(r.water_gal, 5000);
-  const energy = num(r.energy_kwh, 200);
-  if (water !== undefined) out.water_gal = water;
-  if (energy !== undefined) out.energy_kwh = energy;
   return out;
 }
 
