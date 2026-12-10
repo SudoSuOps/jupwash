@@ -118,7 +118,9 @@
         "@type": "State",
         "name": "Florida"
       }
-    }
+    },
+        { "@type": "Place", "name": "Abacoa, Jupiter, FL" },
+        { "@type": "Place", "name": "Admiral’s Cove, Jupiter, FL" }
   ],
   "priceRange": "$495–$1,795",
   "paymentAccepted": "Cash, Check, Credit Card",
@@ -158,6 +160,7 @@
       {
         "@type": "Offer",
         "name": "Half day, full-service power washing",
+        "description": "Up to 5 hours on site.",
         "price": "495",
         "priceCurrency": "USD",
         "itemOffered": {
@@ -169,11 +172,24 @@
       {
         "@type": "Offer",
         "name": "Full day, full-service power washing",
+        "description": "Up to 10 hours on site.",
         "price": "995",
         "priceCurrency": "USD",
         "itemOffered": {
           "@type": "Service",
           "name": "Power washing — full day",
+          "serviceType": "Power washing"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Yearly plan: two full-day cleans",
+        "description": "Two full-day cleans a year (up to 10 hours each). Saves $495 over two single full days.",
+        "price": "1495",
+        "priceCurrency": "USD",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Power washing — yearly plan",
           "serviceType": "Power washing"
         }
       },
@@ -229,7 +245,7 @@
       "name": "How much does power washing cost in Jupiter, FL?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Two prices: $495 for a half day or $995 for a full day of full-service power washing. Text us a photo of what you want cleaned and we'll tell you up front which one it is. No surprise add-ons."
+        "text": "Two prices: $495 for a half day (up to 5 hours) or $995 for a full day (up to 10 hours) of full-service power washing. Text us a photo of what you want cleaned and we'll tell you up front which one it is. No surprise add-ons."
       }
     },
     {
@@ -584,13 +600,20 @@
                 <div class="price-card">
                     <h3>Half Day</h3>
                     <div class="price-amount">$495</div>
-                    <p class="price-sub">Full service, half a day on your property</p>
+                    <p class="price-sub">Full service, up to 5 hours on your property</p>
                 </div>
                 <div class="price-card featured">
                     <span class="price-tag">Most Popular</span>
                     <h3>Full Day</h3>
                     <div class="price-amount">$995</div>
-                    <p class="price-sub">Full service, a full day on your property</p>
+                    <p class="price-sub">Full service, up to 10 hours on your property</p>
+                </div>
+                <div class="price-card price-plan">
+                    <div>
+                        <h3>Yearly Plan</h3>
+                        <p class="price-sub">Two full-day cleans a year, about every six months, before the mildew comes back. Save $495 over booking them one at a time.</p>
+                    </div>
+                    <div class="price-amount">$1,495<small>/yr</small></div>
                 </div>
             </div>
             <p class="price-promise"><strong>Our promise: full service made easy.</strong> Driveways, patios, pool areas, sidewalks, fences, windows &mdash; whatever needs a clean. Send us a photo and we'll tell you up front if it's a half day or a full day. That's the price.</p>
@@ -901,6 +924,8 @@
                     <figcaption>The Loxahatchee</figcaption>
                 </figure>
             </div>
+            <p class="solar-more town-links">Pressure washing in <a href="/tequesta" style="color:var(--deep)">Tequesta</a> &middot; <a href="/jupiter-island" style="color:var(--deep)">Jupiter Island</a> &middot; <a href="/jupiter-inlet-colony" style="color:var(--deep)">Jupiter Inlet Colony</a> &middot; <a href="/juno-beach" style="color:var(--deep)">Juno Beach</a> &middot; <a href="/palm-beach-gardens" style="color:var(--deep)">Palm Beach Gardens</a> &middot; <a href="/abacoa" style="color:var(--deep)">Abacoa</a> &middot; <a href="/admirals-cove" style="color:var(--deep)">Admiral&rsquo;s Cove</a>.</p>
+            <p class="solar-more"><a href="/neighborhoods/" style="color:var(--deep)">See every neighborhood we serve &rarr;</a></p>
         </div>
     </section>
 
@@ -1066,7 +1091,7 @@
             <div class="faq-list">
                 <details class="faq-item">
                     <summary><h3>How much does power washing cost in Jupiter, FL?</h3></summary>
-                    <p>Two prices: $495 for a half day or $995 for a full day of full-service power washing. Text us a photo of what you want cleaned and we'll tell you up front which one it is. No surprise add-ons.</p>
+                    <p>Two prices: $495 for a half day (up to 5 hours) or $995 for a full day (up to 10 hours) of full-service power washing. Text us a photo of what you want cleaned and we'll tell you up front which one it is. No surprise add-ons.</p>
                 </details>
                 <details class="faq-item">
                     <summary><h3>Is pressure washing the same as power washing?</h3></summary>
@@ -1163,6 +1188,7 @@
                         <li><a href="/#about">About Us</a></li>
                         <li><a href="/#contact">Contact</a></li>
                         <li><a href="/#faq">FAQ</a></li>
+                        <li><a href="/neighborhoods/">Neighborhoods</a></li>
                         <li><a href="/careers">Careers &middot; Hiring now</a></li>
                     </ul>
                 </div>

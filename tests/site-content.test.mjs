@@ -392,3 +392,70 @@ test('chat is branded Ask Splash', () => {
   assert.match(html, /<span class="chatbot-toggle-label">Ask Splash<\/span>/);
   assert.match(html, /<h4>Ask Splash<\/h4>/);
 });
+
+test('neighborhood pages: generated, canonical, one H1, illustrations, disclaimer, sitemap, linked', () => {
+  const dir = join(root, 'neighborhoods');
+  assert.deepEqual(readdirSync(dir).filter((f) => f.endsWith('.html')), ['index.html']);
+  const towns = Object.values(JSON.parse(readFileSync(join(root, 'seo', 'neighborhood-domains.json'), 'utf8')).redirects);
+  const slugs = [...new Set(towns)].filter((p) => /^\/[a-z]+(-[a-z]+)*$/.test(p)).map((p) => p.replace(/^\//, ''));
+  assert.ok(slugs.length >= 7);
+  for (const s of slugs) assert.match(s, /^[a-z]+(-[a-z]+)*$/);
+  const files = [['neighborhoods/index.html', '/neighborhoods/'], ...slugs.map((s) => [`${s}.html`, `/${s}`])];
+  const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+  const redirects = readFileSync(join(root, '_redirects'), 'utf8');
+  for (const [f, path] of files) {
+    const page = readFileSync(join(root, f), 'utf8');
+    assert.match(page, new RegExp(`<link rel="canonical" href="https://jupiterpowerwash\\.com${path}">`), f);
+    assert.match(sitemap, new RegExp(`<loc>https://jupiterpowerwash\\.com${path}</loc>`), f);
+    assert.equal((page.match(/<h1>/g) || []).length, 1, f);
+    assert.match(page, /tel:\+15615327120/);
+    assert.match(page, /cleanit@jupiterpowerwash\.com/);
+    assert.match(page, /not affiliated with or endorsed by/);
+    assert.match(page, /Caballerz Network LLC \(d\/b\/a Swarm and Bee\) &middot; D-U-N-S 138652395/, f);
+    for (const m of page.matchAll(/<img [^>]*alt="([^"]+)"/g)) {
+      if (!/^Jupiter Power Wash$/.test(m[1])) assert.match(m[1], /^Illustration/, `${f}: ${m[1]}`);
+    }
+    for (const m of page.matchAll(/(?:src|srcset)="(\/[^"\s]+)/g)) assert.equal(existsSync(join(root, m[1])), true, `${f}: ${m[1]}`);
+    const ld = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    assert.ok(ld.some((b) => b['@type'] === 'BreadcrumbList'), f);
+    const faq = ld.find((b) => b['@type'] === 'FAQPage');
+    if (faq) assert.equal(faq.mainEntity.length, (page.match(/class="faq-item"/g) || []).length, f);
+    assert.doesNotMatch(page, /before and after photos|\$300|\$550|href="\/neighborhoods\/[a-z]/i, f);
+    if (path !== '/neighborhoods/') assert.match(redirects, new RegExp(`^/neighborhoods${path} ${path} 301$`, 'm'), f);
+  }
+  assert.doesNotMatch(sitemap, /neighborhoods\/[a-z]/);
+  // Search snippets: every indexable page keeps title <= 60 and description <= 160 characters
+  for (const f of readdirSync(root).filter((x) => x.endsWith('.html')).concat(['neighborhoods/index.html'])) {
+    const p = readFileSync(join(root, f), 'utf8');
+    if (/<meta name="robots" content="noindex/.test(p)) continue;
+    const dec = (x) => x.replace(/&amp;/g, '&').replace(/&rsquo;|’/g, "'");
+    const title = dec((p.match(/<title>([^<]*)<\/title>/) || [])[1] || '');
+    const desc = dec((p.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
+    assert.ok(title.length > 0 && title.length <= 60, `${f} title ${title.length}`);
+    assert.ok(desc.length >= 70 && desc.length <= 160, `${f} description ${desc.length}`);
+  }
+  // Every town page is linked straight from the homepage
+  for (const slug of slugs) assert.match(html, new RegExp(`href="/${slug}"`), slug);
+  // Every domain we own has a forward target with UTM tracking
+  const map = JSON.parse(readFileSync(join(root, 'seo', 'neighborhood-domains.json'), 'utf8'));
+  for (const d of ['NorthPalmBeachPowerWash.com', 'HobeSoundPowerWash.com', 'JupiterSmartHome.com', 'JupiterSmartSensors.com', 'TequestaPowerWash.com'])
+    assert.match(map.forward_to[d], /^https:\/\/jupiterpowerwash\.com\/.*utm_source=/, d);
+  // Yearly plan: 2 full days = $1,990, plan $1,495, savings exactly $495
+  for (const f of ['index.html', 'llms.txt', 'worker/index.js']) {
+    const t = readFileSync(join(root, f), 'utf8');
+    assert.match(t, /\$1,495/, f);
+    assert.match(t, /[Ss]aves? \$495/, f);
+    assert.doesNotMatch(t, /\$500 (off|discount|savings)|save \$500/i, f);
+  }
+  // Package lengths: half day up to 5 hours, full day up to 10 hours, stated everywhere prices are.
+  for (const f of ['index.html', 'llms.txt', 'worker/index.js', 'tequesta.html']) {
+    const t = readFileSync(join(root, f), 'utf8');
+    assert.match(t, /up to 5 h(ou)?rs/i, f);
+    assert.match(t, /up to 10 h(ou)?rs/i, f);
+  }
+  // Only towns in the published service area get pages until they are added.
+  assert.equal(existsSync(join(root, 'north-palm-beach.html')), false);
+  assert.equal(existsSync(join(root, 'hobe-sound.html')), false);
+  assert.match(html, /href="\/neighborhoods\/"/);
+  assert.match(llms, /jupiterpowerwash\.com\/neighborhoods\//);
+});
