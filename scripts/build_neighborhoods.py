@@ -191,7 +191,7 @@ def cta(title, text):
 def town_page(t, nav, foot):
     path = f'/{t["slug"]}'
     title = f'{t["name"]} Pressure Washing | Jupiter Power Wash'
-    desc = f'All-electric pressure and power washing in {t["name"]}, FL: driveways, pavers, pool decks and patios. $495 half day, $995 full day. Text a photo to 561.532.7120.'
+    desc = f'Electric pressure washing in {t["name"]}, FL: driveways, pavers, pool decks and patios. $495 half day, $995 full day. Text a photo to 561.532.7120.'
     qs = [
         (f'Do you serve {t["name"]}?', f'Yes. {t["name"]} is in our service area, along with Jupiter, Jupiter Island, Jupiter Inlet Colony, Tequesta, Palm Beach Gardens and Juno Beach.'),
         (f'How much does pressure washing cost in {t["name"]}?', 'Two prices: $495 for a half day (up to 5 hours) and $995 for a full day (up to 10 hours), full service. Text a photo and the street address to 561.532.7120 and we tell you which one it is, up front.'),
@@ -285,7 +285,7 @@ def town_page(t, nav, foot):
 def hub_page(nav, foot):
     path = '/neighborhoods/'
     title = 'Neighborhoods We Serve | Jupiter Power Wash'
-    desc = 'All-electric pressure washing in Jupiter, Tequesta, Jupiter Island, Jupiter Inlet Colony, Juno Beach, Palm Beach Gardens, Abacoa and Admiral’s Cove. $495 half day, $995 full day.'
+    desc = 'Pressure washing in Jupiter, Tequesta, Jupiter Island, Jupiter Inlet Colony, Juno Beach, Palm Beach Gardens, Abacoa and Admiral’s Cove. $495 or $995.'
     ld = [crumbs([('Home', '/'), ('Neighborhoods', path)]), {
         '@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Neighborhoods served by Jupiter Power Wash',
         'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{SITE}/{t["slug"]}', 'name': t['name']} for i, t in enumerate(TOWNS)]}]
@@ -346,6 +346,22 @@ def hub_page(nav, foot):
 
 
 DOMAINS = {d: f'/{t["slug"]}' for t in TOWNS for d in t['domains']}
+# Domains we own that have no page of their own (yet). Outside the service area -> the hub, so
+# nobody lands on a town page promising service we don't offer there.
+DOMAINS.update({
+    'NorthPalmBeachPowerWash.com': '/neighborhoods/',
+    'HobeSoundPowerWash.com': '/neighborhoods/',
+    'JupiterSmartHome.com': '/#smart-home',
+    'JupiterSmartSensors.com': '/#smart-home',
+})
+
+
+def forward_url(domain, path):
+    # utm_source lets analytics show which domain sent each visit; the page's canonical tag keeps
+    # the clean URL as the one search engines index.
+    base, _, frag = path.partition('#')
+    src = domain.lower().replace('.com', '')
+    return f'{SITE}{base}?utm_source={src}&utm_medium=domain' + (f'#{frag}' if frag else '')
 
 
 def main():
@@ -358,7 +374,7 @@ def main():
             fh.write(page)
         print('wrote', os.path.relpath(f, ROOT))
     with open(os.path.join(ROOT, 'seo', 'neighborhood-domains.json'), 'w', encoding='utf-8') as fh:
-        json.dump({'note': 'Each domain (apex and www) should 301 to SITE + path. Not configured by this repo.', 'site': SITE, 'redirects': DOMAINS}, fh, indent=2)
+        json.dump({'note': 'Each domain (apex and www) should 301, single hop, over HTTPS, to forward_to. Not configured by this repo.', 'site': SITE, 'redirects': DOMAINS, 'forward_to': {d: forward_url(d, p) for d, p in DOMAINS.items()}}, fh, indent=2)
         fh.write('\n')
     print('wrote seo/neighborhood-domains.json')
     # Short, no-hyphen aliases (people type /jupiterisland) -> permanent redirect to the real page.

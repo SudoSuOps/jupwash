@@ -390,7 +390,7 @@ test('neighborhood pages: generated, canonical, one H1, illustrations, disclaime
   const dir = join(root, 'neighborhoods');
   assert.deepEqual(readdirSync(dir).filter((f) => f.endsWith('.html')), ['index.html']);
   const towns = Object.values(JSON.parse(readFileSync(join(root, 'seo', 'neighborhood-domains.json'), 'utf8')).redirects);
-  const slugs = [...new Set(towns)].map((p) => p.replace(/^\//, ''));
+  const slugs = [...new Set(towns)].filter((p) => /^\/[a-z]+(-[a-z]+)*$/.test(p)).map((p) => p.replace(/^\//, ''));
   assert.ok(slugs.length >= 7);
   for (const s of slugs) assert.match(s, /^[a-z]+(-[a-z]+)*$/);
   const files = [['neighborhoods/index.html', '/neighborhoods/'], ...slugs.map((s) => [`${s}.html`, `/${s}`])];
@@ -417,6 +417,22 @@ test('neighborhood pages: generated, canonical, one H1, illustrations, disclaime
     if (path !== '/neighborhoods/') assert.match(redirects, new RegExp(`^/neighborhoods${path} ${path} 301$`, 'm'), f);
   }
   assert.doesNotMatch(sitemap, /neighborhoods\/[a-z]/);
+  // Search snippets: every indexable page keeps title <= 60 and description <= 160 characters
+  for (const f of readdirSync(root).filter((x) => x.endsWith('.html')).concat(['neighborhoods/index.html'])) {
+    const p = readFileSync(join(root, f), 'utf8');
+    if (/<meta name="robots" content="noindex/.test(p)) continue;
+    const dec = (x) => x.replace(/&amp;/g, '&').replace(/&rsquo;|’/g, "'");
+    const title = dec((p.match(/<title>([^<]*)<\/title>/) || [])[1] || '');
+    const desc = dec((p.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
+    assert.ok(title.length > 0 && title.length <= 60, `${f} title ${title.length}`);
+    assert.ok(desc.length >= 70 && desc.length <= 160, `${f} description ${desc.length}`);
+  }
+  // Every town page is linked straight from the homepage
+  for (const slug of slugs) assert.match(html, new RegExp(`href="/${slug}"`), slug);
+  // Every domain we own has a forward target with UTM tracking
+  const map = JSON.parse(readFileSync(join(root, 'seo', 'neighborhood-domains.json'), 'utf8'));
+  for (const d of ['NorthPalmBeachPowerWash.com', 'HobeSoundPowerWash.com', 'JupiterSmartHome.com', 'JupiterSmartSensors.com', 'TequestaPowerWash.com'])
+    assert.match(map.forward_to[d], /^https:\/\/jupiterpowerwash\.com\/.*utm_source=/, d);
   // Yearly plan: 2 full days = $1,990, plan $1,495, savings exactly $495
   for (const f of ['index.html', 'llms.txt', 'worker/index.js']) {
     const t = readFileSync(join(root, f), 'utf8');
