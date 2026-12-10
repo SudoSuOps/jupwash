@@ -310,8 +310,10 @@ test('Clean Report: sample page renders from one renderer, honest labels, no unv
   assert.match(sh, /never go inside your home/);
   for (const item of ['AC condenser', 'Hose bibs', 'Gutters', 'Stone and pavers', 'single-story homes only', 'Shutters and windows', 'Fences', 'Patio furniture']) assert.match(sh, new RegExp(item), item);
   // Outdoor only: nothing about the inside of the home on the site, the sample report or the renderer
-  for (const text of [sh, page, js, worker, llms]) assert.doesNotMatch(text, /indoor|water heater|kitchen sink|laundry|AC drain pan|humidity_pct|leak sensors/i);
+  for (const text of [sh, page, js, worker, llms]) assert.doesNotMatch(text, /indoor|water heater|kitchen sink|laundry|AC drain pan|humidity_pct|under the sink|inside the home sensor/i);
   assert.match(sh, /licensed plumber/);
+  // Founder decision (Dec 9 2026): outdoor leak sensor is an optional add-on, outdoors only, no price.
+  assert.match(sh, /Outdoor leak sensor[\s\S]*Add-on[\s\S]*Outdoors only/);
   for (const m of sh.matchAll(/<img [^>]*alt="([^"]+)"/g)) assert.match(m[1], /^Photo of /, m[1]);
   assert.match(sh, /Not job photos\./);
   assert.doesNotMatch(sh, /\$\d/);
