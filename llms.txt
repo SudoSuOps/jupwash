@@ -72,17 +72,17 @@
 - [Commercial pressure washing and mobile car wash](https://jupiterpowerwash.com/commercial)
 - [Careers: hiring client acquisition and service](https://jupiterpowerwash.com/careers)
 - [Neighborhoods we serve](https://jupiterpowerwash.com/neighborhoods/)
-- [Tequesta pressure washing](https://jupiterpowerwash.com/neighborhoods/tequesta)
-- [Jupiter Island pressure washing](https://jupiterpowerwash.com/neighborhoods/jupiter-island)
-- [Jupiter Inlet Colony pressure washing](https://jupiterpowerwash.com/neighborhoods/jupiter-inlet-colony)
-- [Juno Beach pressure washing](https://jupiterpowerwash.com/neighborhoods/juno-beach)
-- [Palm Beach Gardens pressure washing](https://jupiterpowerwash.com/neighborhoods/palm-beach-gardens)
-- [Abacoa pressure washing](https://jupiterpowerwash.com/neighborhoods/abacoa)
-- [Admiral’s Cove pressure washing](https://jupiterpowerwash.com/neighborhoods/admirals-cove)
+- [Tequesta pressure washing](https://jupiterpowerwash.com/tequesta)
+- [Jupiter Island pressure washing](https://jupiterpowerwash.com/jupiter-island)
+- [Jupiter Inlet Colony pressure washing](https://jupiterpowerwash.com/jupiter-inlet-colony)
+- [Juno Beach pressure washing](https://jupiterpowerwash.com/juno-beach)
+- [Palm Beach Gardens pressure washing](https://jupiterpowerwash.com/palm-beach-gardens)
+- [Abacoa pressure washing](https://jupiterpowerwash.com/abacoa)
+- [Admiral’s Cove pressure washing](https://jupiterpowerwash.com/admirals-cove)
 
 ## Neighborhood pages
 
-- One page per town or neighborhood we serve, under /neighborhoods/. Same crew, same two prices everywhere.
+- One page per town or neighborhood we serve, at the top level (/tequesta, /jupiter-island, ...), listed on /neighborhoods/. Same crew, same two prices everywhere.
 - Abacoa and Admiral's Cove are neighborhoods within Jupiter. Community names are descriptive: Jupiter Power Wash is not affiliated with or endorsed by any town, club or homeowners association.
 - We never name our clients.
 - Images on the neighborhood pages are illustrations, not job photos.

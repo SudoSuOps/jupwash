@@ -388,13 +388,16 @@ test('chat is branded Ask Splash', () => {
 
 test('neighborhood pages: generated, canonical, one H1, illustrations, disclaimer, sitemap, linked', () => {
   const dir = join(root, 'neighborhoods');
-  const files = readdirSync(dir).filter((f) => f.endsWith('.html'));
-  assert.ok(files.includes('index.html'));
-  assert.ok(files.length >= 8);
+  assert.deepEqual(readdirSync(dir).filter((f) => f.endsWith('.html')), ['index.html']);
+  const towns = Object.values(JSON.parse(readFileSync(join(root, 'seo', 'neighborhood-domains.json'), 'utf8')).redirects);
+  const slugs = [...new Set(towns)].map((p) => p.replace(/^\//, ''));
+  assert.ok(slugs.length >= 7);
+  for (const s of slugs) assert.match(s, /^[a-z]+(-[a-z]+)*$/);
+  const files = [['neighborhoods/index.html', '/neighborhoods/'], ...slugs.map((s) => [`${s}.html`, `/${s}`])];
   const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
-  for (const f of files) {
-    const page = readFileSync(join(dir, f), 'utf8');
-    const path = f === 'index.html' ? '/neighborhoods/' : `/neighborhoods/${f.replace(/\.html$/, '')}`;
+  const redirects = readFileSync(join(root, '_redirects'), 'utf8');
+  for (const [f, path] of files) {
+    const page = readFileSync(join(root, f), 'utf8');
     assert.match(page, new RegExp(`<link rel="canonical" href="https://jupiterpowerwash\\.com${path}">`), f);
     assert.match(sitemap, new RegExp(`<loc>https://jupiterpowerwash\\.com${path}</loc>`), f);
     assert.equal((page.match(/<h1>/g) || []).length, 1, f);
@@ -410,11 +413,13 @@ test('neighborhood pages: generated, canonical, one H1, illustrations, disclaime
     assert.ok(ld.some((b) => b['@type'] === 'BreadcrumbList'), f);
     const faq = ld.find((b) => b['@type'] === 'FAQPage');
     if (faq) assert.equal(faq.mainEntity.length, (page.match(/class="faq-item"/g) || []).length, f);
-    assert.doesNotMatch(page, /before and after photos|\$300|\$550/i, f);
+    assert.doesNotMatch(page, /before and after photos|\$300|\$550|href="\/neighborhoods\/[a-z]/i, f);
+    if (path !== '/neighborhoods/') assert.match(redirects, new RegExp(`^/neighborhoods${path} ${path} 301$`, 'm'), f);
   }
+  assert.doesNotMatch(sitemap, /neighborhoods\/[a-z]/);
   // Only towns in the published service area get pages until they are added.
-  assert.equal(existsSync(join(dir, 'north-palm-beach.html')), false);
-  assert.equal(existsSync(join(dir, 'hobe-sound.html')), false);
+  assert.equal(existsSync(join(root, 'north-palm-beach.html')), false);
+  assert.equal(existsSync(join(root, 'hobe-sound.html')), false);
   assert.match(html, /href="\/neighborhoods\/"/);
   assert.match(llms, /jupiterpowerwash\.com\/neighborhoods\//);
 });
