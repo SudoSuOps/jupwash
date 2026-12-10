@@ -312,6 +312,8 @@ test('Clean Report: sample page renders from one renderer, honest labels, no unv
   // Outdoor only: nothing about the inside of the home on the site, the sample report or the renderer
   for (const text of [sh, page, js, worker, llms]) assert.doesNotMatch(text, /indoor|water heater|kitchen sink|laundry|AC drain pan|humidity_pct|leak sensors/i);
   assert.match(sh, /licensed plumber/);
+  for (const m of sh.matchAll(/<img [^>]*alt="([^"]+)"/g)) assert.match(m[1], /^Photo of /, m[1]);
+  assert.match(sh, /Not job photos\./);
   assert.doesNotMatch(sh, /\$\d/);
   for (const text of [worker, llms]) { assert.match(text, /clean-report/); assert.match(text, /Smart Home/); }
   assert.match(worker, /never quote one/);
