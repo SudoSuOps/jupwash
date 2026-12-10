@@ -347,7 +347,7 @@ test('Clean Report engine: private pages, sanitizer, id rules', async () => {
   const headers = readFileSync(join(root, '_headers'), 'utf8');
   assert.match(headers, /\/report\n\s+X-Robots-Tag: noindex, nofollow/);
   assert.match(headers, /\/crew\n\s+X-Robots-Tag: noindex, nofollow/);
-  assert.match(readFileSync(join(root, 'privacy.html'), 'utf8'), /Clean Reports and home sensors/);
+  assert.match(readFileSync(join(root, 'privacy.html'), 'utf8'), /Clean Reports and Smart Home Care/);
   assert.match(worker, /handleReports/);
 });
 
