@@ -303,7 +303,10 @@ test('Clean Report: sample page renders from one renderer, honest labels, no unv
   assert.doesNotMatch(cr, /every job ends/i);
   const sh = section('smart-home');
   assert.match(sh, /Pilot/);
-  assert.match(sh, /cold-storage temperature monitoring and air quality/);
+  assert.match(sh, /never go inside your home/);
+  for (const item of ['AC condenser', 'Hose bibs', 'Gutters', 'Stone and pavers', 'single-story homes only', 'Shutters and windows', 'Fences', 'Patio furniture']) assert.match(sh, new RegExp(item), item);
+  // Outdoor only: nothing about the inside of the home on the site, the sample report or the renderer
+  for (const text of [sh, page, js, worker, llms]) assert.doesNotMatch(text, /indoor|water heater|kitchen sink|laundry|AC drain pan|humidity_pct|leak sensors/i);
   assert.match(sh, /licensed plumber/);
   assert.doesNotMatch(sh, /\$\d/);
   for (const text of [worker, llms]) { assert.match(text, /clean-report/); assert.match(text, /Smart Home/); }

@@ -58,7 +58,7 @@
       "name": "What is Smart Home Care?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A small pilot in Jupiter: leak sensors, indoor temperature and humidity, air quality and a weather station at your home, with readings in your Clean Report. Text “Smart Home” to 561.532.7120 to join."
+        "text": "A small pilot in Jupiter: an outdoor check on every visit (AC condenser, hose bibs, gutters, stone and pavers, single-story roofs, shutters, windows, fences and patio furniture) in your Clean Report. We stay outdoors and never go inside. Text “Smart Home” to 561.532.7120 to join."
       }
     }
   ]
@@ -168,7 +168,7 @@
                 </details>
                 <details class="faq-item">
                     <summary><h3>What is Smart Home Care?</h3></summary>
-                    <p>A small pilot in Jupiter: leak sensors, indoor temperature and humidity, air quality and a weather station at your home, with readings in your Clean Report. Text &ldquo;Smart Home&rdquo; to 561.532.7120 to join.</p>
+                    <p>A small pilot in Jupiter: an outdoor check on every visit (AC condenser, hose bibs, gutters, stone and pavers, single-story roofs, shutters, windows, fences and patio furniture) in your Clean Report. We stay outdoors and never go inside. Text &ldquo;Smart Home&rdquo; to 561.532.7120 to join.</p>
                 </details>
             </div>
         </div>
@@ -315,45 +315,15 @@
     "Fresh-water rinse for coastal salt film",
     "Plants soaked before and rinsed after"
   ],
-  "sensors": {
-    "period": "Nov 28 to Dec 5",
-    "leaks": [
-      {
-        "place": "Water heater",
-        "ok": true
-      },
-      {
-        "place": "Kitchen sink",
-        "ok": true
-      },
-      {
-        "place": "AC drain pan",
-        "ok": true
-      },
-      {
-        "place": "Laundry",
-        "ok": true
-      },
-      {
-        "place": "Pool equipment pad",
-        "ok": true
-      }
-    ],
-    "indoor": {
-      "temp_f": 74,
-      "humidity_pct": 54,
-      "note": "Indoor humidity under 60% keeps mold risk low."
-    },
-    "air": {
-      "label": "Good",
-      "note": "Particles and gases in the normal range all week."
-    },
-    "weather": {
-      "rain_in": 1.4,
-      "gust_mph": 22,
-      "note": "Two irrigation cycles skipped after rain."
-    }
-  },
+  "home_check": [
+    { "item": "AC condenser", "ok": true, "note": "Cleared clippings from around the unit." },
+    { "item": "Hose bibs", "ok": false, "note": "Back spigot drips with the handle closed. Worth a call to a plumber." },
+    { "item": "Gutters", "ok": true },
+    { "item": "Stone and pavers", "ok": true },
+    { "item": "Shutters and windows", "ok": true },
+    { "item": "Fences", "ok": true },
+    { "item": "Patio furniture", "ok": true, "note": "Washed four chairs and the table." }
+  ],
   "notes": "The north wall had black mildew behind the hibiscus. We soft-washed it after you said OK, soaked the plants first and rinsed them after. That corner is the first to come back, so we'll check it next visit.",
   "next_clean": "2027-06"
 }

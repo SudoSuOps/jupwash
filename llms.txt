@@ -53,8 +53,8 @@
 
 ## Smart Home Care (pilot)
 
-- A small pilot in Jupiter: leak sensors (water heater, sinks, laundry, AC drain pan, pool equipment), indoor temperature and humidity, indoor air quality, and a weather station at the home. Readings appear in the customer's Clean Report and stay private.
-- The founder's background is in cold-storage temperature monitoring and air quality.
+- A small pilot in Jupiter: on every visit the crew checks the outside of the home (AC condenser, hose bibs, gutters, stone and pavers, shutters, windows, fences, patio furniture) and soft-washes roofs on single-story homes only. Results appear in the customer's Clean Report and stay private.
+- Outdoor only. The crew never goes inside the home, and nothing about the inside of the home appears on a report.
 - No published prices yet. To join the pilot, text "Smart Home" to 561.532.7120.
 - Anything on the water line (such as an automatic shutoff valve) is installed by a licensed plumber.
 
