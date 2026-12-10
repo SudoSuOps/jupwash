@@ -29,7 +29,7 @@ IMG = {
     # South Florida living photos (founder-supplied, Dec 2026). Not job photos: captioned as such.
     'modern-drive': ('/images/homes/modern-drive-800w', 800, 450, 'Photo of a white South Florida home with a paver driveway, palms and hibiscus'),
     'paver-drive': ('/images/homes/paver-drive-800w', 800, 450, 'Photo of a curved paver driveway leading to a white South Florida home'),
-    'pool-terrace': ('/images/homes/pool-terrace-800w', 800, 450, 'Photo of a pool with a travertine deck and tropical landscaping'),
+    'pool-terrace': ('/images/homes/pool-terrace-800w', 800, 450, 'Photo of a pool with a spillway, travertine deck and a covered lanai among palms'),
     'pool-deck': ('/images/homes/pool-deck-800w', 800, 450, 'Photo of a stone pool deck with lounge chairs and palms'),
     'covered-lanai': ('/images/homes/covered-lanai-800w', 800, 450, 'Photo of a covered lanai with wicker patio furniture and a stone floor'),
     'garden-lanai': ('/images/homes/garden-lanai-800w', 800, 450, 'Photo of a covered patio with outdoor seating facing a tropical garden'),
