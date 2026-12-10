@@ -1,0 +1,14 @@
+{
+  "note": "Each domain (apex and www) should 301 to SITE + path. Not configured by this repo.",
+  "site": "https://jupiterpowerwash.com",
+  "redirects": {
+    "TequestaPowerWash.com": "/neighborhoods/tequesta",
+    "JupiterIslandPowerWash.com": "/neighborhoods/jupiter-island",
+    "JupiterInletColonyPowerWash.com": "/neighborhoods/jupiter-inlet-colony",
+    "InletColonyPowerWash.com": "/neighborhoods/jupiter-inlet-colony",
+    "JunoBeachPowerWash.com": "/neighborhoods/juno-beach",
+    "PalmBeachGardensPowerWash.com": "/neighborhoods/palm-beach-gardens",
+    "AbacoaPowerWash.com": "/neighborhoods/abacoa",
+    "AdmiralsCovePowerWash.com": "/neighborhoods/admirals-cove"
+  }
+}

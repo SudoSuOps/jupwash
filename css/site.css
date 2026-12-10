@@ -839,3 +839,25 @@ footer a:hover { color: var(--palmetto); }
 @media (max-width: 1100px) { .sh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 920px) { .cr-promo-grid { grid-template-columns: minmax(0, 1fr); } .cr-mini { transform: none; max-width: 520px; } }
 @media (max-width: 640px) { .sh-grid, .cr-mini-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== Neighborhoods (/neighborhoods/) — built by scripts/build_neighborhoods.py ===== */
+.page-hero h1 .highlight { color: var(--palmetto); }
+.hood-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.hood-tag { margin: 0 0 .8rem; font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--palmetto); }
+.hood-art { margin: 0; }
+.hood-art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+.hood-art figcaption { margin-top: 8px; font-size: .85rem; color: #A9D8BD; }
+.hood-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+a.hood-tile { display: block; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+a.hood-tile:hover, a.hood-tile:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.hood-tile figure { margin: 0; }
+.hood-tile figcaption span { display: block; margin-top: 2px; font-family: var(--body); font-weight: 500; font-size: .85rem; color: var(--ink-3); }
+.hood-notes .price-list { margin: 0; max-width: 760px; }
+.hood-notes .price-list li { font-size: 1.02rem; }
+.hood-near-title { margin-top: 3rem; font-size: 1.3rem; }
+.hood-near { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.hood-near a { display: inline-block; padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--deep); color: var(--deep); font-family: var(--display); font-weight: 700; text-decoration: none; }
+.hood-near a:hover { background: var(--deep); color: #fff; }
+.hood-note { margin: 1.6rem 0 0; font-size: .88rem; color: var(--ink-3); }
+@media (max-width: 920px) { .hood-hero { grid-template-columns: minmax(0, 1fr); } .hood-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .hood-grid { grid-template-columns: minmax(0, 1fr); } }

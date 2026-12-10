@@ -385,3 +385,36 @@ test('chat is branded Ask Splash', () => {
   assert.match(html, /<span class="chatbot-toggle-label">Ask Splash<\/span>/);
   assert.match(html, /<h4>Ask Splash<\/h4>/);
 });
+
+test('neighborhood pages: generated, canonical, one H1, illustrations, disclaimer, sitemap, linked', () => {
+  const dir = join(root, 'neighborhoods');
+  const files = readdirSync(dir).filter((f) => f.endsWith('.html'));
+  assert.ok(files.includes('index.html'));
+  assert.ok(files.length >= 8);
+  const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+  for (const f of files) {
+    const page = readFileSync(join(dir, f), 'utf8');
+    const path = f === 'index.html' ? '/neighborhoods/' : `/neighborhoods/${f.replace(/\.html$/, '')}`;
+    assert.match(page, new RegExp(`<link rel="canonical" href="https://jupiterpowerwash\\.com${path}">`), f);
+    assert.match(sitemap, new RegExp(`<loc>https://jupiterpowerwash\\.com${path}</loc>`), f);
+    assert.equal((page.match(/<h1>/g) || []).length, 1, f);
+    assert.match(page, /tel:\+15615327120/);
+    assert.match(page, /cleanit@jupiterpowerwash\.com/);
+    assert.match(page, /not affiliated with or endorsed by/);
+    assert.match(page, /Caballerz Network LLC \(d\/b\/a Swarm and Bee\) &middot; D-U-N-S 138652395/, f);
+    for (const m of page.matchAll(/<img [^>]*alt="([^"]+)"/g)) {
+      if (!/^Jupiter Power Wash$/.test(m[1])) assert.match(m[1], /^Illustration/, `${f}: ${m[1]}`);
+    }
+    for (const m of page.matchAll(/(?:src|srcset)="(\/[^"\s]+)/g)) assert.equal(existsSync(join(root, m[1])), true, `${f}: ${m[1]}`);
+    const ld = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    assert.ok(ld.some((b) => b['@type'] === 'BreadcrumbList'), f);
+    const faq = ld.find((b) => b['@type'] === 'FAQPage');
+    if (faq) assert.equal(faq.mainEntity.length, (page.match(/class="faq-item"/g) || []).length, f);
+    assert.doesNotMatch(page, /before and after photos|\$300|\$550/i, f);
+  }
+  // Only towns in the published service area get pages until they are added.
+  assert.equal(existsSync(join(dir, 'north-palm-beach.html')), false);
+  assert.equal(existsSync(join(dir, 'hobe-sound.html')), false);
+  assert.match(html, /href="\/neighborhoods\/"/);
+  assert.match(llms, /jupiterpowerwash\.com\/neighborhoods\//);
+});
