@@ -100,24 +100,19 @@
     var strip = el('div', 'cr-strip');
     function stripItem(k, v) { if (!v) return null; var d = el('div'); add(d, el('span', null, k), el('strong', null, v)); return d; }
     add(strip,
-      stripItem('Home', data.home),
+      stripItem('Property', data.home),
       stripItem('Visit', data.visit),
-      stripItem('On site', mins ? fmtTime(data.start) + ' to ' + fmtTime(data.end) : ''),
       stripItem('Crew', data.crew));
     doc.appendChild(strip);
 
-    // Measured
-    var metrics = el('div', 'cr-metrics');
-    if (mins) metrics.appendChild(metric('clock', fmtDuration(mins), '', 'Time on site', 'Crew clock-in and clock-out'));
-    if (isNum(data.water_gal)) metrics.appendChild(metric('water', String(Math.round(data.water_gal)), 'gal', 'Water used', 'Measured by our inline flow meter'));
-    if (isNum(data.energy_kwh)) metrics.appendChild(metric('bolt', data.energy_kwh.toFixed(1), 'kWh', 'Electricity used', 'Measured at the washer'));
-    if (data.power === 'outlet' || data.power === 'battery') {
-      metrics.appendChild(metric(data.power === 'outlet' ? 'plug' : 'battery',
-        data.power === 'outlet' ? 'Your outlet' : 'Our batteries', '', 'Power source',
-        data.power === 'outlet' ? 'Electric washers, no gas engine at your home' : 'Charged battery stations, no gas engine at your home'));
-    }
-    if (metrics.childNodes.length) {
-      var ms = section('By the numbers', 'What this clean took, measured on site.');
+    // Time in / time out
+    if (mins) {
+      var metrics = el('div', 'cr-metrics');
+      add(metrics,
+        metric('clock', fmtTime(data.start), '', 'Time in', 'Crew clock-in'),
+        metric('clock', fmtTime(data.end), '', 'Time out', 'Crew clock-out'),
+        metric('clock', fmtDuration(mins), '', 'Time on site', null));
+      var ms = section('Time on site');
       ms.appendChild(metrics);
       doc.appendChild(ms);
     }
@@ -154,24 +149,6 @@
         ps.appendChild(pair);
       });
       doc.appendChild(ps);
-    }
-
-    // Products + equipment
-    if ((data.cleaners && data.cleaners.length) || (data.equipment && data.equipment.length)) {
-      var cs = section('How we cleaned it');
-      var grid = el('div', 'cr-two');
-      if (data.equipment && data.equipment.length) {
-        var e = el('div', 'cr-card'); e.appendChild(el('h3', null, 'Equipment'));
-        var eu = el('ul'); data.equipment.forEach(function (x) { eu.appendChild(el('li', null, x)); });
-        add(e, eu); grid.appendChild(e);
-      }
-      if (data.cleaners && data.cleaners.length) {
-        var c = el('div', 'cr-card'); c.appendChild(el('h3', null, 'Cleaners'));
-        var cu = el('ul'); data.cleaners.forEach(function (x) { cu.appendChild(el('li', null, x)); });
-        add(c, cu); grid.appendChild(c);
-      }
-      cs.appendChild(grid);
-      doc.appendChild(cs);
     }
 
     // Smart Home Care: outdoor check (pilot homes only). We never go inside the home.

@@ -296,7 +296,11 @@ test('Clean Report: sample page renders from one renderer, honest labels, no unv
   assert.doesNotMatch(js, /\.innerHTML|\.outerHTML|insertAdjacentHTML/);
   for (const text of [page, js, html]) assert.doesNotMatch(text, /\$1\.61|insurance discount|prevents? (?:water )?damage|1 in 9|No other crew/i);
   // v1 has no photo upload: never promise photos on real reports
-  for (const text of [page, js, html, worker, llms]) assert.doesNotMatch(text, /before and after photos|crew\u2019s own photos/i);
+  // Report = property, before/after photos, time in/out, what we cleaned. No water or electricity yet.
+  assert.match(page, /before and after photos/i);
+  for (const label of ['Time in', 'Time out', 'What we cleaned', 'Before and after', 'Property']) assert.match(js, new RegExp(label), label);
+  for (const text of [page, js, worker, llms, section('clean-report'), readFileSync(join(root, 'crew.html'), 'utf8'), readFileSync(join(root, 'worker/reports.js'), 'utf8')])
+    assert.doesNotMatch(text, /water_gal|energy_kwh|kWh|water used|electricity used|Water and electricity|By the numbers/i);
   // Homepage: Clean Report + Smart Home Care, pilot framing, no prices, licensed plumber line
   const cr = section('clean-report');
   assert.match(cr, /href="\/clean-report"/);
@@ -320,9 +324,9 @@ test('Clean Report engine: private pages, sanitizer, id rules', async () => {
   assert.equal(r.home, 'Smith home');
   assert.equal(r.surfaces.length, 1);
   assert.equal(r.surfaces[0].note, '<b>oil</b>'); // stored as text; the renderer only ever uses textContent
-  assert.equal(r.water_gal, 212);
+  assert.equal('water_gal' in r, false);
   assert.equal('energy_kwh' in r, false);
-  assert.equal(r.power, '');
+  assert.equal('power' in r, false);
   assert.equal(r.visit, '');
   assert.equal(r.start, '');
   assert.equal('extra' in r, false);
@@ -376,7 +380,7 @@ test('Clean Report engine: POST needs the crew key, GET returns only by exact id
   assert.equal(got.headers.get('Cache-Control'), 'no-store');
   const data = await got.json();
   assert.equal(data.home, 'Smith home');
-  assert.equal(data.water_gal, 212);
+  assert.equal('water_gal' in data, false);
   assert.match(data.id, /^JPW-/);
   assert.equal((await get('/api/reports/AAAAAAAAAAAAAAAAAAAAAA')).status, 404);
   assert.equal((await get('/api/reports/../../etc')).status, 404);
