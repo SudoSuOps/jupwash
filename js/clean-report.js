@@ -100,24 +100,19 @@
     var strip = el('div', 'cr-strip');
     function stripItem(k, v) { if (!v) return null; var d = el('div'); add(d, el('span', null, k), el('strong', null, v)); return d; }
     add(strip,
-      stripItem('Home', data.home),
+      stripItem('Property', data.home),
       stripItem('Visit', data.visit),
-      stripItem('On site', mins ? fmtTime(data.start) + ' to ' + fmtTime(data.end) : ''),
       stripItem('Crew', data.crew));
     doc.appendChild(strip);
 
-    // Measured
-    var metrics = el('div', 'cr-metrics');
-    if (mins) metrics.appendChild(metric('clock', fmtDuration(mins), '', 'Time on site', 'Crew clock-in and clock-out'));
-    if (isNum(data.water_gal)) metrics.appendChild(metric('water', String(Math.round(data.water_gal)), 'gal', 'Water used', 'Measured by our inline flow meter'));
-    if (isNum(data.energy_kwh)) metrics.appendChild(metric('bolt', data.energy_kwh.toFixed(1), 'kWh', 'Electricity used', 'Measured at the washer'));
-    if (data.power === 'outlet' || data.power === 'battery') {
-      metrics.appendChild(metric(data.power === 'outlet' ? 'plug' : 'battery',
-        data.power === 'outlet' ? 'Your outlet' : 'Our batteries', '', 'Power source',
-        data.power === 'outlet' ? 'Electric washers, no gas engine at your home' : 'Charged battery stations, no gas engine at your home'));
-    }
-    if (metrics.childNodes.length) {
-      var ms = section('By the numbers', 'What this clean took, measured on site.');
+    // Time in / time out
+    if (mins) {
+      var metrics = el('div', 'cr-metrics');
+      add(metrics,
+        metric('clock', fmtTime(data.start), '', 'Time in', 'Crew clock-in'),
+        metric('clock', fmtTime(data.end), '', 'Time out', 'Crew clock-out'),
+        metric('clock', fmtDuration(mins), '', 'Time on site', null));
+      var ms = section('Time on site');
       ms.appendChild(metrics);
       doc.appendChild(ms);
     }
@@ -156,74 +151,22 @@
       doc.appendChild(ps);
     }
 
-    // Products + equipment
-    if ((data.cleaners && data.cleaners.length) || (data.equipment && data.equipment.length)) {
-      var cs = section('How we cleaned it');
-      var grid = el('div', 'cr-two');
-      if (data.equipment && data.equipment.length) {
-        var e = el('div', 'cr-card'); e.appendChild(el('h3', null, 'Equipment'));
-        var eu = el('ul'); data.equipment.forEach(function (x) { eu.appendChild(el('li', null, x)); });
-        add(e, eu); grid.appendChild(e);
-      }
-      if (data.cleaners && data.cleaners.length) {
-        var c = el('div', 'cr-card'); c.appendChild(el('h3', null, 'Cleaners'));
-        var cu = el('ul'); data.cleaners.forEach(function (x) { cu.appendChild(el('li', null, x)); });
-        add(c, cu); grid.appendChild(c);
-      }
-      cs.appendChild(grid);
-      doc.appendChild(cs);
-    }
-
-    // Smart Home Care readings (pilot homes only)
-    var sn = data.sensors;
-    if (sn) {
-      var hs = section('Smart Home Care', 'Readings from the sensors in this home' + (sn.period ? ' (' + sn.period + ')' : '') + '.');
-      var hg = el('div', 'cr-sensors');
-      if (sn.leaks && sn.leaks.length) {
-        var lc = el('div', 'cr-card cr-sensor');
-        var lh = el('h3'); lh.appendChild(svgIcon(ICON.water)); lh.appendChild(document.createTextNode('Leak sensors'));
-        lc.appendChild(lh);
-        var lu = el('ul', 'cr-status');
-        sn.leaks.forEach(function (l) {
-          var li = el('li');
-          add(li, el('span', null, l.place), el('strong', l.ok ? 'ok' : 'alert', l.ok ? 'Dry' : 'Water found'));
-          lu.appendChild(li);
-        });
-        lc.appendChild(lu); hg.appendChild(lc);
-      }
-      if (sn.indoor) {
-        var ic2 = el('div', 'cr-card cr-sensor');
-        var ih = el('h3'); ih.appendChild(svgIcon(ICON.thermo)); ih.appendChild(document.createTextNode('Temperature and humidity'));
-        ic2.appendChild(ih);
-        var iu = el('ul', 'cr-status');
-        if (isNum(sn.indoor.temp_f)) { var a = el('li'); add(a, el('span', null, 'Indoor temperature'), el('strong', null, sn.indoor.temp_f + '°F')); iu.appendChild(a); }
-        if (isNum(sn.indoor.humidity_pct)) { var b = el('li'); add(b, el('span', null, 'Indoor humidity'), el('strong', sn.indoor.humidity_pct <= 60 ? 'ok' : 'alert', sn.indoor.humidity_pct + '%')); iu.appendChild(b); }
-        ic2.appendChild(iu);
-        if (sn.indoor.note) ic2.appendChild(el('p', 'cr-note', sn.indoor.note));
-        hg.appendChild(ic2);
-      }
-      if (sn.air) {
-        var ac = el('div', 'cr-card cr-sensor');
-        var ah = el('h3'); ah.appendChild(svgIcon(ICON.air)); ah.appendChild(document.createTextNode('Air quality'));
-        ac.appendChild(ah);
-        var au = el('ul', 'cr-status');
-        var al = el('li'); add(al, el('span', null, 'Indoor air'), el('strong', 'ok', sn.air.label)); au.appendChild(al);
-        ac.appendChild(au);
-        if (sn.air.note) ac.appendChild(el('p', 'cr-note', sn.air.note));
-        hg.appendChild(ac);
-      }
-      if (sn.weather) {
-        var wc = el('div', 'cr-card cr-sensor');
-        var wh = el('h3'); wh.appendChild(svgIcon(ICON.wind)); wh.appendChild(document.createTextNode('Weather at this home'));
-        wc.appendChild(wh);
-        var wu = el('ul', 'cr-status');
-        if (isNum(sn.weather.rain_in)) { var r = el('li'); add(r, el('span', null, 'Rain, last 7 days'), el('strong', null, sn.weather.rain_in + ' in')); wu.appendChild(r); }
-        if (isNum(sn.weather.gust_mph)) { var g = el('li'); add(g, el('span', null, 'Top gust, last 7 days'), el('strong', null, sn.weather.gust_mph + ' mph')); wu.appendChild(g); }
-        wc.appendChild(wu);
-        if (sn.weather.note) wc.appendChild(el('p', 'cr-note', sn.weather.note));
-        hg.appendChild(wc);
-      }
-      hs.appendChild(hg);
+    // Smart Home Care: outdoor check (pilot homes only). We never go inside the home.
+    var hc = data.home_check;
+    if (hc && hc.length) {
+      var hs = section('Smart Home Care', 'Our outdoor check of your home on this visit.');
+      var hcard = el('div', 'cr-card cr-sensor');
+      var hh = el('h3'); hh.appendChild(svgIcon(ICON.water)); hh.appendChild(document.createTextNode('Outdoor check'));
+      hcard.appendChild(hh);
+      var hu = el('ul', 'cr-status');
+      hc.forEach(function (x) {
+        var li = el('li');
+        add(li, el('span', null, x.item), el('strong', x.ok ? 'ok' : 'alert', x.ok ? 'Good' : 'Needs attention'));
+        hu.appendChild(li);
+        if (x.note) hu.appendChild(el('li', 'cr-note', x.note));
+      });
+      hcard.appendChild(hu);
+      hs.appendChild(hcard);
       doc.appendChild(hs);
     }
 

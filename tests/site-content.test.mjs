@@ -109,7 +109,7 @@ test('solar and commercial pages: canonical, H1, contacts, structured data, nav,
     assert.equal((page.match(/<h1>/g) || []).length, 1, file);
     assert.match(page, /tel:\+15615327120/);
     assert.match(page, /cleanit@jupiterpowerwash\.com/);
-    assert.match(page, /href="\/css\/site\.css"/);
+    assert.match(page, /href="\/css\/site\.css(\?v=[0-9a-f]+)?"/);
     assert.doesNotMatch(page, /\$300|\$550|561-600-9274|wash@jupiterpowerwash/);
     const ld = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     const faq = ld.find((b) => b['@type'] === 'FAQPage');
@@ -120,7 +120,7 @@ test('solar and commercial pages: canonical, H1, contacts, structured data, nav,
     for (const m of page.matchAll(/(?:src|srcset)="([^"]+)"/g)) {
       for (const part of m[1].split(',')) {
         const url = part.trim().split(/\s+/)[0];
-        if (/^\//.test(url)) assert.equal(existsSync(join(root, url)), true, `${file}: ${url}`);
+        if (/^\//.test(url)) assert.equal(existsSync(join(root, url.split("?")[0])), true, `${file}: ${url}`);
       }
     }
   }
@@ -285,7 +285,7 @@ test('careers: hiring client acquisition + service, market-rate weekly pay, JobP
 test('Clean Report: sample page renders from one renderer, honest labels, no unverified figures', () => {
   const page = readFileSync(join(root, 'clean-report.html'), 'utf8');
   const js = readFileSync(join(root, 'js/clean-report.js'), 'utf8');
-  assert.match(page, /src="\/js\/clean-report\.js"/);
+  assert.match(page, /src="\/js\/clean-report\.js(\?v=[0-9a-f]+)?"/);
   const sample = JSON.parse(page.match(/<script type="application\/json" id="sampleReport">([\s\S]*?)<\/script>/)[1].replace(/<\\\//g, '</'));
   assert.equal(sample.sample, true);
   assert.equal(sample.photos_are_illustrations, true);
@@ -296,15 +296,24 @@ test('Clean Report: sample page renders from one renderer, honest labels, no unv
   assert.doesNotMatch(js, /\.innerHTML|\.outerHTML|insertAdjacentHTML/);
   for (const text of [page, js, html]) assert.doesNotMatch(text, /\$1\.61|insurance discount|prevents? (?:water )?damage|1 in 9|No other crew/i);
   // v1 has no photo upload: never promise photos on real reports
-  for (const text of [page, js, html, worker, llms]) assert.doesNotMatch(text, /before and after photos|crew\u2019s own photos/i);
+  // Report = property, before/after photos, time in/out, what we cleaned. No water or electricity yet.
+  assert.match(page, /before and after photos/i);
+  for (const label of ['Time in', 'Time out', 'What we cleaned', 'Before and after', 'Property']) assert.match(js, new RegExp(label), label);
+  for (const text of [page, js, worker, llms, section('clean-report'), readFileSync(join(root, 'crew.html'), 'utf8'), readFileSync(join(root, 'worker/reports.js'), 'utf8')])
+    assert.doesNotMatch(text, /water_gal|energy_kwh|kWh|water used|electricity used|Water and electricity|By the numbers/i);
   // Homepage: Clean Report + Smart Home Care, pilot framing, no prices, licensed plumber line
   const cr = section('clean-report');
   assert.match(cr, /href="\/clean-report"/);
   assert.doesNotMatch(cr, /every job ends/i);
   const sh = section('smart-home');
   assert.match(sh, /Pilot/);
-  assert.match(sh, /cold-storage temperature monitoring and air quality/);
+  assert.match(sh, /never go inside your home/);
+  for (const item of ['AC condenser', 'Hose bibs', 'Gutters', 'Stone and pavers', 'single-story homes only', 'Shutters and windows', 'Fences', 'Patio furniture']) assert.match(sh, new RegExp(item), item);
+  // Outdoor only: nothing about the inside of the home on the site, the sample report or the renderer
+  for (const text of [sh, page, js, worker, llms]) assert.doesNotMatch(text, /indoor|water heater|kitchen sink|laundry|AC drain pan|humidity_pct|leak sensors/i);
   assert.match(sh, /licensed plumber/);
+  for (const m of sh.matchAll(/<img [^>]*alt="([^"]+)"/g)) assert.match(m[1], /^Photo of /, m[1]);
+  assert.match(sh, /Not job photos\./);
   assert.doesNotMatch(sh, /\$\d/);
   for (const text of [worker, llms]) { assert.match(text, /clean-report/); assert.match(text, /Smart Home/); }
   assert.match(worker, /never quote one/);
@@ -317,9 +326,9 @@ test('Clean Report engine: private pages, sanitizer, id rules', async () => {
   assert.equal(r.home, 'Smith home');
   assert.equal(r.surfaces.length, 1);
   assert.equal(r.surfaces[0].note, '<b>oil</b>'); // stored as text; the renderer only ever uses textContent
-  assert.equal(r.water_gal, 212);
+  assert.equal('water_gal' in r, false);
   assert.equal('energy_kwh' in r, false);
-  assert.equal(r.power, '');
+  assert.equal('power' in r, false);
   assert.equal(r.visit, '');
   assert.equal(r.start, '');
   assert.equal('extra' in r, false);
@@ -338,7 +347,7 @@ test('Clean Report engine: private pages, sanitizer, id rules', async () => {
   const headers = readFileSync(join(root, '_headers'), 'utf8');
   assert.match(headers, /\/report\n\s+X-Robots-Tag: noindex, nofollow/);
   assert.match(headers, /\/crew\n\s+X-Robots-Tag: noindex, nofollow/);
-  assert.match(readFileSync(join(root, 'privacy.html'), 'utf8'), /Clean Reports and home sensors/);
+  assert.match(readFileSync(join(root, 'privacy.html'), 'utf8'), /Clean Reports and Smart Home Care/);
   assert.match(worker, /handleReports/);
 });
 
@@ -373,7 +382,7 @@ test('Clean Report engine: POST needs the crew key, GET returns only by exact id
   assert.equal(got.headers.get('Cache-Control'), 'no-store');
   const data = await got.json();
   assert.equal(data.home, 'Smith home');
-  assert.equal(data.water_gal, 212);
+  assert.equal('water_gal' in data, false);
   assert.match(data.id, /^JPW-/);
   assert.equal((await get('/api/reports/AAAAAAAAAAAAAAAAAAAAAA')).status, 404);
   assert.equal((await get('/api/reports/../../etc')).status, 404);
@@ -457,4 +466,26 @@ test('neighborhood pages: generated, canonical, one H1, images labeled, disclaim
   assert.equal(existsSync(join(root, 'hobe-sound.html')), false);
   assert.match(html, /href="\/neighborhoods\/"/);
   assert.match(llms, /jupiterpowerwash\.com\/neighborhoods\//);
+});
+
+test('local CSS/JS references carry a current ?v= content hash (run scripts/version_assets.py)', async () => {
+  const { createHash } = await import('node:crypto');
+  const skip = new Set(['.git', 'node_modules', 'worker', 'tests', 'scripts']);
+  const walk = (dir) => readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) return skip.has(name) ? [] : walk(p);
+    return name.endsWith('.html') ? [p] : [];
+  });
+  const hashes = new Map();
+  let refs = 0;
+  for (const file of walk(root)) {
+    const src = readFileSync(file, 'utf8');
+    for (const m of src.matchAll(/(?:href|src)="(\/(?:css|js)\/[^"?]+\.(?:css|js))(\?v=([0-9a-f]+))?"/g)) {
+      refs += 1;
+      const [, path, , v] = m;
+      if (!hashes.has(path)) hashes.set(path, createHash('sha256').update(readFileSync(join(root, path))).digest('hex').slice(0, 10));
+      assert.equal(v, hashes.get(path), `${file.slice(root.length)}: ${path} needs ?v=${hashes.get(path)}`);
+    }
+  }
+  assert.ok(refs >= 15, `expected versioned asset refs, found ${refs}`);
 });

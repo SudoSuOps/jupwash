@@ -17,8 +17,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/site.css">
-    <link rel="stylesheet" href="/css/report.css">
+    <link rel="stylesheet" href="/css/site.css?v=596e6460cf">
+    <link rel="stylesheet" href="/css/report.css?v=51ad370fc0">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -68,13 +68,6 @@
                         <label>Finish<input type="time" id="end"></label>
                     </div>
                 </fieldset>
-                <fieldset><legend>Measured on site</legend>
-                    <div class="crew-grid">
-                        <label>Water used (gal)<input type="number" id="water" min="0" max="5000" step="1" inputmode="numeric" placeholder="From the flow meter"></label>
-                        <label>Electricity used (kWh)<input type="number" id="energy" min="0" max="200" step="0.1" inputmode="decimal" placeholder="From the energy meter"></label>
-                        <label>Power source<select id="power"><option value="outlet">Customer's outlet</option><option value="battery">Our battery stations</option><option value="">Leave off</option></select></label>
-                    </div>
-                </fieldset>
                 <fieldset><legend>What we cleaned</legend>
                     <div class="crew-surface"><label class="crew-check"><input type="checkbox" name="surface" value="Stucco walls and shutters"> Stucco walls and shutters</label><input type="text" class="crew-note" data-for="Stucco walls and shutters" maxlength="240" placeholder="Note (optional)"></div>
                     <div class="crew-surface"><label class="crew-check"><input type="checkbox" name="surface" value="Windows and screens"> Windows and screens</label><input type="text" class="crew-note" data-for="Windows and screens" maxlength="240" placeholder="Note (optional)"></div>
@@ -86,19 +79,6 @@
                     <div class="crew-surface"><label class="crew-check"><input type="checkbox" name="surface" value="Fence"> Fence</label><input type="text" class="crew-note" data-for="Fence" maxlength="240" placeholder="Note (optional)"></div>
                     <div class="crew-surface"><label class="crew-check"><input type="checkbox" name="surface" value="Sidewalk"> Sidewalk</label><input type="text" class="crew-note" data-for="Sidewalk" maxlength="240" placeholder="Note (optional)"></div>
                     <div class="crew-surface"><label class="crew-check"><input type="checkbox" name="surface" value="Solar panels"> Solar panels</label><input type="text" class="crew-note" data-for="Solar panels" maxlength="240" placeholder="Note (optional)"></div>
-                </fieldset>
-                <fieldset><legend>Equipment</legend>
-                    <label class="crew-check"><input type="checkbox" name="equipment" value="Kränzle K1122TST electric pressure washer"> Kränzle K1122TST electric pressure washer</label>
-                    <label class="crew-check"><input type="checkbox" name="equipment" value="Kränzle K700TST electric pressure washer"> Kränzle K700TST electric pressure washer</label>
-                    <label class="crew-check"><input type="checkbox" name="equipment" value="Surface cleaner for flat paving"> Surface cleaner for flat paving</label>
-                    <label class="crew-check"><input type="checkbox" name="equipment" value="Anker SOLIX F3800 battery station"> Anker SOLIX F3800 battery station</label>
-                    <label class="crew-check"><input type="checkbox" name="equipment" value="Bluetti AC300 battery station"> Bluetti AC300 battery station</label>
-                </fieldset>
-                <fieldset><legend>Cleaners</legend>
-                    <label class="crew-check"><input type="checkbox" name="cleaners" value="Simple Green Oxy Solve House & Siding" checked> Simple Green Oxy Solve House & Siding</label>
-                    <label class="crew-check"><input type="checkbox" name="cleaners" value="Simple Green Oxy Solve Concrete & Driveway" checked> Simple Green Oxy Solve Concrete & Driveway</label>
-                    <label class="crew-check"><input type="checkbox" name="cleaners" value="Fresh-water rinse for coastal salt film" checked> Fresh-water rinse for coastal salt film</label>
-                    <label class="crew-check"><input type="checkbox" name="cleaners" value="Plants soaked before and rinsed after" checked> Plants soaked before and rinsed after</label>
                 </fieldset>
                 <fieldset><legend>Wrap up</legend>
                     <label>Note to the customer<textarea id="notes" maxlength="1200" rows="4" placeholder="Anything we found, what we treated, what to watch"></textarea></label>
@@ -179,7 +159,7 @@
             });
         })();
     </script>
-    <script src="/js/clean-report.js"></script>
+    <script src="/js/clean-report.js?v=c7228d308d"></script>
     <script>
         (function () {
             var API = 'https://jupwash-api.dm-6ab.workers.dev/api/reports';
@@ -195,10 +175,8 @@
                     return { name: s, note: note ? note.value.trim() : '' };
                 });
                 var r = { home: $('home').value.trim(), date: $('date').value, visit: $('visit').value, crew: $('crew').value.trim(),
-                    start: $('start').value, end: $('end').value, power: $('power').value, surfaces: surfaces,
-                    equipment: checked('equipment'), cleaners: checked('cleaners'), notes: $('notes').value.trim(), next_clean: $('next').value };
-                if ($('water').value !== '') r.water_gal = Number($('water').value);
-                if ($('energy').value !== '') r.energy_kwh = Number($('energy').value);
+                    start: $('start').value, end: $('end').value, surfaces: surfaces,
+                    notes: $('notes').value.trim(), next_clean: $('next').value };
                 return r;
             }
             function msg(t) { $('crewMsg').textContent = t; }
