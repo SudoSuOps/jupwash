@@ -395,7 +395,7 @@ test('chat is branded Ask Splash', () => {
   assert.match(html, /<h4>Ask Splash<\/h4>/);
 });
 
-test('neighborhood pages: generated, canonical, one H1, illustrations, disclaimer, sitemap, linked', () => {
+test('neighborhood pages: generated, canonical, one H1, images labeled, disclaimer, sitemap, linked', () => {
   const dir = join(root, 'neighborhoods');
   assert.deepEqual(readdirSync(dir).filter((f) => f.endsWith('.html')), ['index.html']);
   const towns = Object.values(JSON.parse(readFileSync(join(root, 'seo', 'neighborhood-domains.json'), 'utf8')).redirects);
@@ -414,9 +414,15 @@ test('neighborhood pages: generated, canonical, one H1, illustrations, disclaime
     assert.match(page, /cleanit@jupiterpowerwash\.com/);
     assert.match(page, /not affiliated with or endorsed by/);
     assert.match(page, /Caballerz Network LLC \(d\/b\/a Swarm and Bee\) &middot; D-U-N-S 138652395/, f);
+    // Founder rule (Dec 2026): town pages may use South Florida lifestyle photos, but never as job photos.
     for (const m of page.matchAll(/<img [^>]*alt="([^"]+)"/g)) {
-      if (!/^Jupiter Power Wash$/.test(m[1])) assert.match(m[1], /^Illustration/, `${f}: ${m[1]}`);
+      if (!/^Jupiter Power Wash$/.test(m[1])) assert.match(m[1], /^(Illustration|Photo) of /, `${f}: ${m[1]}`);
+      if (/^Photo of /.test(m[1])) assert.match(m[0], /src="\/images\/homes\//, `${f}: photos live in /images/homes/`);
     }
+    for (const m of page.matchAll(/<figure class="hood-art">([\s\S]*?)<\/figure>/g)) {
+      assert.match(m[1], /<figcaption>[^<]*[Nn]ot a job photo\.<\/figcaption>/, `${f}: hero caption must say it is not a job photo`);
+    }
+    assert.doesNotMatch(page, /before (and|&amp;) after/i, `${f}: lifestyle photos are not before/after results`);
     for (const m of page.matchAll(/(?:src|srcset)="(\/[^"\s]+)/g)) assert.equal(existsSync(join(root, m[1])), true, `${f}: ${m[1]}`);
     const ld = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     assert.ok(ld.some((b) => b['@type'] === 'BreadcrumbList'), f);

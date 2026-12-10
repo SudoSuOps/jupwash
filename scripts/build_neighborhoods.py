@@ -26,6 +26,13 @@ IMG = {
     'pool': ('/images/services/pool-deck-960w', 960, 540, 'Illustration of a clean Jupiter pool patio: sparkling pool, clean stone deck and lounge chairs ready for entertaining'),
     'patio': ('/images/services/patio-640w', 640, 360, 'Illustration of a clean paver patio with a table and umbrella outside a Florida home'),
     'walk': ('/images/services/walkway-640w', 640, 360, 'Illustration of a clean stone walkway through a lawn to a Florida home entrance'),
+    # South Florida living photos (founder-supplied, Dec 2026). Not job photos: captioned as such.
+    'modern-drive': ('/images/homes/modern-drive-800w', 800, 450, 'Photo of a white South Florida home with a metal roof, glass entry, paver driveway and palms'),
+    'paver-drive': ('/images/homes/paver-drive-800w', 800, 450, 'Photo of a curved paver driveway leading to a white South Florida home'),
+    'pool-terrace': ('/images/homes/pool-terrace-800w', 800, 450, 'Photo of a pool with a spillway, travertine deck and a covered lanai among palms'),
+    'pool-deck': ('/images/homes/pool-deck-800w', 800, 450, 'Photo of a stone pool deck with lounge chairs and palms'),
+    'covered-lanai': ('/images/homes/covered-lanai-800w', 800, 450, 'Photo of a covered lanai with wicker patio furniture and a stone floor'),
+    'garden-lanai': ('/images/homes/garden-lanai-800w', 800, 450, 'Photo of a covered patio with outdoor seating facing a tropical garden'),
 }
 
 SV = {
@@ -39,7 +46,7 @@ SV = {
 # Only towns in the published service area. North Palm Beach and Hobe Sound are held
 # until they are added to the service area.
 TOWNS = [
-    dict(slug='tequesta', name='Tequesta', domains=['TequestaPowerWash.com'], img='mangroves', place='Tequesta',
+    dict(slug='tequesta', name='Tequesta', domains=['TequestaPowerWash.com'], img='garden-lanai', place='Tequesta',
          tag='The village on the Loxahatchee',
          lead='Just north of Jupiter along the Loxahatchee River. Rental turnovers, seasonal homes and river-side pool decks, with a Clean Report for owners who are out of town.',
          services=['pool', 'patio', 'drive'],
@@ -48,7 +55,7 @@ TOWNS = [
                 'Shaded, river-side decks grow algae fastest. Book a clean before peak season.'],
          story=('From a Tequesta job, December 2026',
                 'While cleaning a rental’s patio and pool deck, we noticed the owner’s garden hose was damaged. We showed them, offered a replacement hose and nozzle at a set price, and they approved it on the spot. Fixed before the guests arrived, on the same invoice. We tell you what we see. You decide.')),
-    dict(slug='jupiter-island', name='Jupiter Island', domains=['JupiterIslandPowerWash.com'], img='beach', place='Jupiter Island',
+    dict(slug='jupiter-island', name='Jupiter Island', domains=['JupiterIslandPowerWash.com'], img='modern-drive', place='Jupiter Island',
          tag='The barrier island',
          lead='Long drives, large pool decks and full exposure to the ocean breeze. Quiet electric equipment and a crew that works discreetly.',
          services=['pool', 'drive', 'walk'],
@@ -62,28 +69,28 @@ TOWNS = [
          notes=['Spray off the inlet coats glass and screens quickly; regular fresh-water rinses help.',
                 'Plant beds are soaked before and rinsed after every clean.',
                 'Single-story home exteriors, driveways and pool areas, one crew, one visit.']),
-    dict(slug='juno-beach', name='Juno Beach', domains=['JunoBeachPowerWash.com'], img='beach', place='Juno Beach',
+    dict(slug='juno-beach', name='Juno Beach', domains=['JunoBeachPowerWash.com'], img='covered-lanai', place='Juno Beach',
          tag='Oceanfront, just south of Jupiter',
          lead='Beachside homes: entries, walkways, pool decks and the salt film that builds up between storms.',
          services=['walk', 'pool', 'house'],
          notes=['Salt film on windows and screens is the most common request near the ocean.',
                 'During sea turtle nesting season our work stays on your property, and we pack up the same day.',
                 'Text a photo and we tell you half day or full day up front.']),
-    dict(slug='palm-beach-gardens', name='Palm Beach Gardens', domains=['PalmBeachGardensPowerWash.com'], img='home', place='Palm Beach Gardens',
+    dict(slug='palm-beach-gardens', name='Palm Beach Gardens', domains=['PalmBeachGardensPowerWash.com'], img='paver-drive', place='Palm Beach Gardens',
          tag='Golf country',
          lead='Home of PGA National and some of the best-kept neighborhoods on the coast. Driveways, entries and pool areas, held to a clubhouse standard.',
          services=['drive', 'house', 'pool'],
          notes=['Many communities hold exteriors to a standard: your Clean Report is a record of the work.',
                 'Paver driveways and entries are the first thing a guest sees.',
                 'Electric equipment: no gas engine noise in the neighborhood.']),
-    dict(slug='abacoa', name='Abacoa', domains=['AbacoaPowerWash.com'], img='walk', place='Jupiter',
+    dict(slug='abacoa', name='Abacoa', domains=['AbacoaPowerWash.com'], img='pool-deck', place='Jupiter',
          tag='Jupiter’s town-center neighborhood',
          lead='Walkable streets near the spring-training ballpark and FAU’s Jupiter campus. Front walks, porches, driveways and courtyard patios.',
          services=['walk', 'drive', 'patio'],
          notes=['In a walkable neighborhood, front porches and walks are on display every day.',
                 'Courtyard patios hold shade and moisture, so mildew comes back faster.',
                 'Abacoa is part of Jupiter: same crew, same two prices.']),
-    dict(slug='admirals-cove', name='Admiral’s Cove', domains=['AdmiralsCovePowerWash.com'], img='pool', place='Jupiter',
+    dict(slug='admirals-cove', name='Admiral’s Cove', domains=['AdmiralsCovePowerWash.com'], img='pool-terrace', place='Jupiter',
          tag='Waterfront and golf homes in Jupiter',
          lead='Waterfront and golf homes with large pool decks and outdoor living. We schedule entry ahead of time and follow the community’s work rules.',
          services=['pool', 'patio', 'drive'],
@@ -150,6 +157,12 @@ def picture(key, cls='', lazy=True, sizes='(max-width: 920px) 92vw, 480px'):
     load = ' loading="lazy" decoding="async"' if lazy else ''
     return (f'<picture><source type="image/webp" srcset="{base}.webp">'
             f'<img src="{base}.jpg" width="{w}" height="{h}" alt="{e(alt)}"{load}{cls}></picture>')
+
+
+def caption(key):
+    if IMG[key][3].startswith('Photo of '):
+        return 'South Florida living. Not a job photo.'
+    return 'Illustration, not a job photo.'
 
 
 def crumbs(items):
@@ -231,7 +244,7 @@ def town_page(t, nav, foot):
                     {BTN_TEL}
                 </div>
             </div>
-            <figure class="hood-art">{picture(t["img"], lazy=False)}<figcaption>Illustration, not a job photo.</figcaption></figure>
+            <figure class="hood-art">{picture(t["img"], lazy=False)}<figcaption>{caption(t["img"])}</figcaption></figure>
         </div>
     </section>
 
@@ -321,7 +334,7 @@ def hub_page(nav, foot):
             <div class="hood-grid">
 {tiles}
             </div>
-            <p class="hood-note">{e(DISCLAIMER)} All images are illustrations.</p>
+            <p class="hood-note">{e(DISCLAIMER)} Images are illustrations or South Florida lifestyle photos, not job photos.</p>
         </div>
     </section>
 
