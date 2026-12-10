@@ -27,7 +27,7 @@ IMG = {
     'patio': ('/images/services/patio-640w', 640, 360, 'Illustration of a clean paver patio with a table and umbrella outside a Florida home'),
     'walk': ('/images/services/walkway-640w', 640, 360, 'Illustration of a clean stone walkway through a lawn to a Florida home entrance'),
     # South Florida living photos (founder-supplied, Dec 2026). Not job photos: captioned as such.
-    'modern-drive': ('/images/homes/modern-drive-800w', 800, 450, 'Photo of a white South Florida home with a paver driveway, palms and hibiscus'),
+    'modern-drive': ('/images/homes/modern-drive-800w', 800, 450, 'Photo of a white South Florida home with a metal roof, glass entry, paver driveway and palms'),
     'paver-drive': ('/images/homes/paver-drive-800w', 800, 450, 'Photo of a curved paver driveway leading to a white South Florida home'),
     'pool-terrace': ('/images/homes/pool-terrace-800w', 800, 450, 'Photo of a pool with a spillway, travertine deck and a covered lanai among palms'),
     'pool-deck': ('/images/homes/pool-deck-800w', 800, 450, 'Photo of a stone pool deck with lounge chairs and palms'),
