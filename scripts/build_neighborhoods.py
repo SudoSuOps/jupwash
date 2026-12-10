@@ -15,6 +15,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://jupiterpowerwash.com'
+SPLASH = '    <script src="/js/splash.js" defer></script>\n'  # Ask Splash chat on every town page
 TEL, SMS = 'tel:+15615327120', 'sms:+15615327120'
 
 IMG = {
@@ -292,7 +293,7 @@ def town_page(t, nav, foot):
 
 {cta(f'Send us a photo from {e(t["name"])}.', 'Text a photo of what needs cleaning and your street address to 561.532.7120. We tell you half day or full day, up front.')}
     </main>'''
-    return path, head(title, desc, path, ld) + nav + body + foot + '</body>\n</html>\n'
+    return path, head(title, desc, path, ld) + nav + body + foot + SPLASH + '</body>\n</html>\n'
 
 
 def hub_page(nav, foot):
@@ -355,7 +356,7 @@ def hub_page(nav, foot):
 
 {cta('Tell us your neighborhood.', 'Text a photo of what needs cleaning and your street address to 561.532.7120. We tell you half day or full day, up front.')}
     </main>'''
-    return path, head(title, desc, path, ld) + nav + body + foot + '</body>\n</html>\n'
+    return path, head(title, desc, path, ld) + nav + body + foot + SPLASH + '</body>\n</html>\n'
 
 
 DOMAINS = {d: f'/{t["slug"]}' for t in TOWNS for d in t['domains']}

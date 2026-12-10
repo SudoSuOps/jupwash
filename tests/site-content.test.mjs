@@ -10,6 +10,7 @@ const html = readFileSync(join(root, 'index.html'), 'utf8');
 const worker = readFileSync(join(root, 'worker/index.js'), 'utf8');
 const llms = readFileSync(join(root, 'llms.txt'), 'utf8');
 const css = readFileSync(join(root, 'css/site.css'), 'utf8');
+const splash = readFileSync(join(root, 'js/splash.js'), 'utf8');
 
 function section(id) {
   const match = html.match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`));
@@ -152,12 +153,13 @@ test('every page footer carries the operator and D-U-N-S; schema lists the paren
 test('page script hooks still exist', () => {
   for (const id of ['contactForm', 'formStatus', 'contactTurnstile', 'contact-photos', 'photoNote', 'chatbotToggle',
     'chatbotWindow', 'chatbotClose', 'chatMessages', 'chatInput', 'chatSend', 'navLinks']) {
-    assert.match(html, new RegExp(`id="${id}"`), id);
+    assert.match(html + splash, new RegExp(`id="${id}"`), id);
   }
-  for (const cls of ['mobile-menu-btn', 'quick-reply', 'referral-code']) assert.match(html, new RegExp(`class="${cls}`), cls);
+  for (const cls of ['mobile-menu-btn', 'quick-reply', 'referral-code']) assert.match(html + splash, new RegExp(`class="${cls}`), cls);
+  assert.match(html, /<script src="\/js\/splash\.js(\?v=[0-9a-f]+)?" defer><\/script>/);
   for (const id of ['services', 'pricing', 'work', 'solar', 'about', 'booking', 'contact', 'faq', 'testimonials']) section(id);
   assert.match(html, /\/api\/contact/);
-  assert.match(html, /\/api\/chat/);
+  assert.match(splash, /\/api\/chat/);
 });
 
 test('mobile car wash is quote-only; soap dishes, $25 and $99 stay gone', () => {
@@ -204,7 +206,7 @@ test('every local image referenced by the homepage exists', () => {
     for (const part of match[1].split(',')) {
       const url = part.trim().split(/\s+/)[0];
       if (!url || /^(https?:|data:|#|mailto:|tel:)/.test(url)) continue;
-      urls.add(url);
+      urls.add(url.split("?")[0]);
     }
   }
   assert.ok(urls.size > 20);
@@ -393,8 +395,8 @@ test('Clean Report engine: POST needs the crew key, GET returns only by exact id
 });
 
 test('chat is branded Ask Splash', () => {
-  assert.match(html, /<span class="chatbot-toggle-label">Ask Splash<\/span>/);
-  assert.match(html, /<h4>Ask Splash<\/h4>/);
+  assert.match(splash, /<span class="chatbot-toggle-label">Ask Splash<\/span>/);
+  assert.match(splash, /<h4>Ask Splash<\/h4>/);
 });
 
 test('neighborhood pages: generated, canonical, one H1, images labeled, disclaimer, sitemap, linked', () => {
@@ -425,7 +427,7 @@ test('neighborhood pages: generated, canonical, one H1, images labeled, disclaim
       assert.match(m[1], /<figcaption>[^<]*[Nn]ot a job photo\.<\/figcaption>/, `${f}: hero caption must say it is not a job photo`);
     }
     assert.doesNotMatch(page, /before (and|&amp;) after/i, `${f}: lifestyle photos are not before/after results`);
-    for (const m of page.matchAll(/(?:src|srcset)="(\/[^"\s]+)/g)) assert.equal(existsSync(join(root, m[1])), true, `${f}: ${m[1]}`);
+    for (const m of page.matchAll(/(?:src|srcset)="(\/[^"\s]+)/g)) assert.equal(existsSync(join(root, m[1].split("?")[0])), true, `${f}: ${m[1]}`);
     const ld = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     assert.ok(ld.some((b) => b['@type'] === 'BreadcrumbList'), f);
     const faq = ld.find((b) => b['@type'] === 'FAQPage');
