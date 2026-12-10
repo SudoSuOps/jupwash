@@ -22,7 +22,7 @@ Evidence used:
 | 3 | Crawlable server-rendered HTML | **TRUE** | Static HTML on Cloudflare Pages, no client rendering. Test: every indexable page has one H1 and 100+ words (town pages 300+) before any JavaScript. Fixed here: the homepage had no `<main>` landmark. |
 | 4 | LocalBusiness JSON-LD | **TRUE** | `LocalBusiness` + `HomeAndConstructionBusiness`, `@id` `/#business`, phone, address, geo, hours, areaServed, offers, priceRange, parent org with D-U-N-S. Town pages reference it via `provider`. `sameAs` stays empty until real profile URLs exist. No rating/review markup (test-enforced). |
 | 5 | Accurate service areas | **TRUE** (as published) | Schema, llms.txt, the chat bot and town pages agree on Jupiter, Jupiter Island, Jupiter Inlet Colony, Tequesta, Palm Beach Gardens, Juno Beach (+ Abacoa, Admiral's Cove inside Jupiter). Test-enforced. Fixed here: each town page's FAQ listed its own town twice ("Tequesta ... along with ... Tequesta"). See #14 for Hobe Sound / North Palm Beach. |
-| 6 | Name and phone "JUP Power Wash — 561-600-WASH" | **FALSE** | Site is consistent with itself (now test-enforced) but on **Jupiter Power Wash / 561.532.7120** everywhere: 19 pages, schema, llms.txt, chat bot, email, yard signs. Whether 561-600-WASH (561-600-9274) is live and owned: UNKNOWN. Needs a founder decision, see below. |
+| 6 | Name and phone "JUP Power Wash — 561-600-WASH" | **FALSE as written; resolved** | **Founder decision (2026-12-10): keep "Jupiter Power Wash / 561.532.7120".** The NAP test now locks that in. Site is consistent with itself (now test-enforced) but on **Jupiter Power Wash / 561.532.7120** everywhere: 19 pages, schema, llms.txt, chat bot, email, yard signs. Whether 561-600-WASH (561-600-9274) is live and owned: UNKNOWN. Needs a founder decision, see below. |
 | 7 | Canonical URLs | **TRUE** | Every indexable page has an absolute canonical on `https://jupiterpowerwash.com`, matching its sitemap entry (test). `*.pages.dev` hosts send `X-Robots-Tag: noindex`. www→apex and http→https redirects on the live host: UNKNOWN (not testable from here). |
 | 8 | Unique titles and descriptions | **TRUE** | Test: no duplicates among 16 indexable pages; titles ≤ 60 chars, descriptions ≤ 160. |
 | 9 | Genuine service-area landing pages | **UNKNOWN** | 7 pages, one per served place, each with its own local copy, honest images, linked from the homepage and `/neighborhoods/`, no microsites. But they are 336–414 words and share 64–75% of their text with each other, and carry no real local proof (completed jobs, reviews). Google decides "genuine" vs "thin"; it cannot be proven by a test. Fix path: add real, consented job notes per town from Clean Reports as jobs happen (no client names). Do not invent them. |
@@ -40,7 +40,7 @@ Evidence used:
 
 ## Decisions for the founder
 
-1. **Name and phone (NAP).** The ask says "JUP Power Wash — 561-600-WASH"; every surface says
+1. **Name and phone (NAP). DECIDED 2026-12-10: keep Jupiter Power Wash / 561.532.7120.** The ask said "JUP Power Wash — 561-600-WASH"; every surface says
    "Jupiter Power Wash — 561.532.7120". Recommendation: keep **Jupiter Power Wash** as the listed
    name (matches the domain, brand kit, signs and any Google profile); use "JUP" as a nickname in
    copy. Switch the phone only once 561-600-WASH rings through and is on the Google Business Profile,
