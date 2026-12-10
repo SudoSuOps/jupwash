@@ -1,0 +1,32 @@
+{
+  "note": "Each domain (apex and www) should 301, single hop, over HTTPS, to forward_to. Not configured by this repo.",
+  "site": "https://jupiterpowerwash.com",
+  "redirects": {
+    "TequestaPowerWash.com": "/tequesta",
+    "JupiterIslandPowerWash.com": "/jupiter-island",
+    "JupiterInletColonyPowerWash.com": "/jupiter-inlet-colony",
+    "InletColonyPowerWash.com": "/jupiter-inlet-colony",
+    "JunoBeachPowerWash.com": "/juno-beach",
+    "PalmBeachGardensPowerWash.com": "/palm-beach-gardens",
+    "AbacoaPowerWash.com": "/abacoa",
+    "AdmiralsCovePowerWash.com": "/admirals-cove",
+    "NorthPalmBeachPowerWash.com": "/neighborhoods/",
+    "HobeSoundPowerWash.com": "/neighborhoods/",
+    "JupiterSmartHome.com": "/#smart-home",
+    "JupiterSmartSensors.com": "/#smart-home"
+  },
+  "forward_to": {
+    "TequestaPowerWash.com": "https://jupiterpowerwash.com/tequesta?utm_source=tequestapowerwash&utm_medium=domain",
+    "JupiterIslandPowerWash.com": "https://jupiterpowerwash.com/jupiter-island?utm_source=jupiterislandpowerwash&utm_medium=domain",
+    "JupiterInletColonyPowerWash.com": "https://jupiterpowerwash.com/jupiter-inlet-colony?utm_source=jupiterinletcolonypowerwash&utm_medium=domain",
+    "InletColonyPowerWash.com": "https://jupiterpowerwash.com/jupiter-inlet-colony?utm_source=inletcolonypowerwash&utm_medium=domain",
+    "JunoBeachPowerWash.com": "https://jupiterpowerwash.com/juno-beach?utm_source=junobeachpowerwash&utm_medium=domain",
+    "PalmBeachGardensPowerWash.com": "https://jupiterpowerwash.com/palm-beach-gardens?utm_source=palmbeachgardenspowerwash&utm_medium=domain",
+    "AbacoaPowerWash.com": "https://jupiterpowerwash.com/abacoa?utm_source=abacoapowerwash&utm_medium=domain",
+    "AdmiralsCovePowerWash.com": "https://jupiterpowerwash.com/admirals-cove?utm_source=admiralscovepowerwash&utm_medium=domain",
+    "NorthPalmBeachPowerWash.com": "https://jupiterpowerwash.com/neighborhoods/?utm_source=northpalmbeachpowerwash&utm_medium=domain",
+    "HobeSoundPowerWash.com": "https://jupiterpowerwash.com/neighborhoods/?utm_source=hobesoundpowerwash&utm_medium=domain",
+    "JupiterSmartHome.com": "https://jupiterpowerwash.com/?utm_source=jupitersmarthome&utm_medium=domain#smart-home",
+    "JupiterSmartSensors.com": "https://jupiterpowerwash.com/?utm_source=jupitersmartsensors&utm_medium=domain#smart-home"
+  }
+}
