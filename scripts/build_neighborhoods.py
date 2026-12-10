@@ -16,6 +16,13 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://jupiterpowerwash.com'
 SPLASH = '    <script src="/js/splash.js" defer></script>\n'  # Ask Splash chat on every town page
+# js/track.js (conversion tracking) arrives with the footer copied from commercial.html.
+AREA = ['Jupiter', 'Jupiter Island', 'Jupiter Inlet Colony', 'Tequesta', 'Palm Beach Gardens', 'Juno Beach']
+
+
+def area_except(name):
+    others = [a for a in AREA if a != name]
+    return ', '.join(others[:-1]) + ' and ' + others[-1]
 TEL, SMS = 'tel:+15615327120', 'sms:+15615327120'
 
 IMG = {
@@ -207,7 +214,7 @@ def town_page(t, nav, foot):
     title = f'{t["name"]} Pressure Washing | Jupiter Power Wash'
     desc = f'Electric pressure washing in {t["name"]}, FL: driveways, pavers, pool decks and patios. $495 half day, $995 full day. Text a photo to 561.532.7120.'
     qs = [
-        (f'Do you serve {t["name"]}?', f'Yes. {t["name"]} is in our service area, along with Jupiter, Jupiter Island, Jupiter Inlet Colony, Tequesta, Palm Beach Gardens and Juno Beach.'),
+        (f'Do you serve {t["name"]}?', f'Yes. {t["name"]} is in our service area, along with {area_except(t["name"])}.'),
         (f'How much does pressure washing cost in {t["name"]}?', 'Two prices: $495 for a half day (up to 5 hours) and $995 for a full day (up to 10 hours), full service. Text a photo and the street address to 561.532.7120 and we tell you which one it is, up front.'),
         ('Is your equipment loud?', 'No. Our pressure washers are electric: much quieter than gas machines, with no exhaust fumes at your home. We plug into an outdoor outlet, or bring our own charged battery power stations.'),
     ]

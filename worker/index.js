@@ -3,6 +3,7 @@
  *
  *   POST /api/contact  -> emails the lead to NOTIFY_EMAIL and LEAD_ALERT_EMAIL via Resend
  *   POST /api/chat     -> "Splash" chat assistant on Workers AI
+ *   POST /api/event    -> conversion event (call/text/email click, lead sent), logged only
  *
  * Stateless: no database. Secrets: RESEND_API_KEY (wrangler secret put RESEND_API_KEY).
  *
@@ -153,6 +154,13 @@ export default {
       return handleChat(request, env, cors);
     }
 
+    if (request.method === 'POST' && url.pathname === '/api/event') {
+      if (!(await underLimit(env.CHAT_IP, request))) {
+        return new Response(null, { status: 429, headers: cors });
+      }
+      return handleEvent(request, cors);
+    }
+
     if (url.pathname === '/api/reports' || url.pathname.startsWith('/api/reports/')) {
       const limiter = request.method === 'POST' ? env.CONTACT_IP : env.CHAT_IP;
       if (!(await underLimit(limiter, request))) {
@@ -206,6 +214,24 @@ async function markTokenUsed(env, token) {
 }
 
 // Per-visitor rate limit. Fails open if the binding is unavailable.
+// Conversion events from js/track.js. Allow-listed names, path and source only:
+// no IP, no phone number, no cookie. Stored as a structured Worker log line
+// (observability is on), so counts come from the Workers logs dashboard.
+export const EVENT_NAMES = new Set(['call_click', 'text_click', 'email_click', 'lead_submit']);
+
+export async function handleEvent(request, cors) {
+  let ev = {};
+  try { ev = JSON.parse((await request.text()).slice(0, 1024)); } catch { ev = {}; }
+  const name = String(ev.event || '');
+  const page = String(ev.page || '');
+  const source = String(ev.source || '');
+  if (!EVENT_NAMES.has(name) || !/^\/[a-z0-9\/._-]{0,80}$/i.test(page) || !/^[a-z0-9_-]{0,40}$/.test(source)) {
+    return new Response(null, { status: 400, headers: cors });
+  }
+  console.log(JSON.stringify({ kind: 'conversion', event: name, page, source }));
+  return new Response(null, { status: 204, headers: cors });
+}
+
 async function underLimit(limiter, request) {
   if (!limiter) return true;
   try {

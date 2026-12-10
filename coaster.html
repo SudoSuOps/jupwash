@@ -518,6 +518,7 @@
                     document.getElementById('coasterCode').value = data.code || '';
                     var sourceInput = form.querySelector('input[name="source"]');
                     if (sourceInput) sourceInput.value = 'coaster';
+                    if (window.jpwTrack) window.jpwTrack('lead_submit');
                     showFormStatus('ok', "Thanks! Your quote request is in." + sentCode + " Need it faster? Call or text " + CALL_LINK + '.');
                 } else if (response.status === 403) {
                     showFormStatus('err', "The security check didn't go through. Please try again, or call or text " + CALL_LINK + '.');
@@ -538,5 +539,6 @@
             submitBtn.innerHTML = originalText;
         });
     </script>
+    <script src="/js/track.js?v=0b5e316001" defer></script>
 </body>
 </html>
