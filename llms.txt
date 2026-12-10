@@ -48,14 +48,14 @@
 
 ## The Clean Report (new, rolling out)
 
-- A one-page report on the customer's phone after a clean: surfaces cleaned with crew notes, time on site, the water and electricity used at the home when the job is metered, the power source (house outlet or our battery stations), cleaners used, and the recommended next clean.
+- A one-page report on the customer's phone after a clean: the property, before and after photos, time in and time out, and what we cleaned. Photos are of the customer's own property and stay private; they are never used on the site.
 - Sample: https://jupiterpowerwash.com/clean-report (sample data; the before/after images on the sample are illustrations).
 - Included with the clean; no extra charge.
 
 ## Smart Home Care (pilot)
 
-- A small pilot in Jupiter: leak sensors (water heater, sinks, laundry, AC drain pan, pool equipment), indoor temperature and humidity, indoor air quality, and a weather station at the home. Readings appear in the customer's Clean Report and stay private.
-- The founder's background is in cold-storage temperature monitoring and air quality.
+- A small pilot in Jupiter: on every visit the crew checks the outside of the home (AC condenser, hose bibs, gutters, stone and pavers, shutters, windows, fences, patio furniture) and soft-washes roofs on single-story homes only. Results appear in the customer's Clean Report and stay private.
+- Outdoor only. The crew never goes inside the home, and nothing about the inside of the home appears on a report.
 - No published prices yet. To join the pilot, text "Smart Home" to 561.532.7120.
 - Anything on the water line (such as an automatic shutoff valve) is installed by a licensed plumber.
 
