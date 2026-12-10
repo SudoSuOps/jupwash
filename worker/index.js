@@ -69,8 +69,8 @@ MASCOT:
 - Jup Wash CEO is the name of our bull mascot. The bull validates the clean. It is a playful mascot, not a real person, and not an outside certification or inspection. The mascot artwork is not on the website. Do not describe a picture of it.
 
 PRICING (this is the whole price list - never quote any other numbers):
-- Half day, full service: $495
-- Full day, full service: $995
+- Half day, full service: $495 (up to 5 hours on site)
+- Full day, full service: $995 (up to 10 hours on site)
 - How it works: the customer sends a photo of what they want cleaned (text it to ${PHONE_DISPLAY}, or attach it to the "Send a Message" form on this page). We look at it and tell them up front whether it's a half day or a full day. Estimates are free.
 - Our promise: full service made easy. No per-square-foot pricing, no surprise add-ons.
 - You can't tell from a description alone whether a job is a half or full day - ask them to send a photo.

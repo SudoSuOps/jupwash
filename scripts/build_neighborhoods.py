@@ -194,7 +194,7 @@ def town_page(t, nav, foot):
     desc = f'All-electric pressure and power washing in {t["name"]}, FL: driveways, pavers, pool decks and patios. $495 half day, $995 full day. Text a photo to 561.532.7120.'
     qs = [
         (f'Do you serve {t["name"]}?', f'Yes. {t["name"]} is in our service area, along with Jupiter, Jupiter Island, Jupiter Inlet Colony, Tequesta, Palm Beach Gardens and Juno Beach.'),
-        (f'How much does pressure washing cost in {t["name"]}?', 'Two prices: $495 for a half day and $995 for a full day, full service. Text a photo and the street address to 561.532.7120 and we tell you which one it is, up front.'),
+        (f'How much does pressure washing cost in {t["name"]}?', 'Two prices: $495 for a half day (up to 5 hours) and $995 for a full day (up to 10 hours), full service. Text a photo and the street address to 561.532.7120 and we tell you which one it is, up front.'),
         ('Is your equipment loud?', 'No. Our pressure washers are electric: much quieter than gas machines, with no exhaust fumes at your home. We plug into an outdoor outlet, or bring our own charged battery power stations.'),
     ]
     ld = [{
@@ -202,8 +202,8 @@ def town_page(t, nav, foot):
         'name': f'Pressure washing in {t["name"]}', 'serviceType': 'Pressure washing',
         'provider': {'@id': f'{SITE}/#business'}, 'url': SITE + path,
         'areaServed': [{'@type': 'Place', 'name': f'{t["name"]}, FL'}],
-        'offers': [{'@type': 'Offer', 'name': 'Half day, full service', 'price': '495', 'priceCurrency': 'USD'},
-                   {'@type': 'Offer', 'name': 'Full day, full service', 'price': '995', 'priceCurrency': 'USD'}],
+        'offers': [{'@type': 'Offer', 'name': 'Half day, full service', 'description': 'Up to 5 hours on site.', 'price': '495', 'priceCurrency': 'USD'},
+                   {'@type': 'Offer', 'name': 'Full day, full service', 'description': 'Up to 10 hours on site.', 'price': '995', 'priceCurrency': 'USD'}],
     }, faq_ld(qs), crumbs([('Home', '/'), ('Neighborhoods', '/neighborhoods/'), (t['name'], path)])]
     cards = '\n'.join(f'                <div class="why-card"><h3>{e(SV[k][0])}</h3><p>{e(SV[k][1])}</p></div>' for k in t['services'])
     notes = '\n'.join(f'                    <li>{CHECK}{e(n)}</li>' for n in t['notes'])
@@ -225,7 +225,7 @@ def town_page(t, nav, foot):
                 <p class="hood-tag">{e(t["tag"])}</p>
                 <h1>{e(t["name"])} power washing. <span class="highlight">All electric.</span></h1>
                 <p class="page-lead">{e(t["lead"])}</p>
-                <ul class="page-facts"><li>Half day $495</li><li>Full day $995</li><li>Quiet electric equipment</li></ul>
+                <ul class="page-facts"><li>Half day $495 &middot; up to 5 hrs</li><li>Full day $995 &middot; up to 10 hrs</li><li>Quiet electric equipment</li></ul>
                 <div class="hero-ctas">
                     {BTN_SMS}
                     {BTN_TEL}
@@ -304,7 +304,7 @@ def hub_page(nav, foot):
             <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Neighborhoods</span></nav>
             <h1>A tradition unlike <span class="highlight">any driveway.</span></h1>
             <p class="page-lead">From the Loxahatchee to the fairways of the Gardens, this stretch of coast keeps a high standard. So do we. <strong>Same crew, same two prices, quiet electric equipment</strong>, in every neighborhood we serve.</p>
-            <ul class="page-facts"><li>Half day $495</li><li>Full day $995</li><li>Mon&ndash;Sat 8am&ndash;6pm</li></ul>
+            <ul class="page-facts"><li>Half day $495 &middot; up to 5 hrs</li><li>Full day $995 &middot; up to 10 hrs</li><li>Mon&ndash;Sat 8am&ndash;6pm</li></ul>
             <div class="hero-ctas">
                 {BTN_SMS}
                 {BTN_TEL}

@@ -417,6 +417,12 @@ test('neighborhood pages: generated, canonical, one H1, illustrations, disclaime
     if (path !== '/neighborhoods/') assert.match(redirects, new RegExp(`^/neighborhoods${path} ${path} 301$`, 'm'), f);
   }
   assert.doesNotMatch(sitemap, /neighborhoods\/[a-z]/);
+  // Package lengths: half day up to 5 hours, full day up to 10 hours, stated everywhere prices are.
+  for (const f of ['index.html', 'llms.txt', 'worker/index.js', 'tequesta.html']) {
+    const t = readFileSync(join(root, f), 'utf8');
+    assert.match(t, /up to 5 h(ou)?rs/i, f);
+    assert.match(t, /up to 10 h(ou)?rs/i, f);
+  }
   // Only towns in the published service area get pages until they are added.
   assert.equal(existsSync(join(root, 'north-palm-beach.html')), false);
   assert.equal(existsSync(join(root, 'hobe-sound.html')), false);
