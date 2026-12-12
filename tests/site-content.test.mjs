@@ -59,7 +59,9 @@ test('the site uses the green JPW roundel brand, not the lighthouse kit', () => 
 test('hero is the all-electric fleet illustration (no truck, no trailer), with Palmetto Yellow accents and the Proudly Jupiter strip', () => {
   const hero = html.match(/<section class="hero">[\s\S]*?<\/section>/)[0];
   assert.match(hero, /<h1>Jupiter power washing\. <span class="highlight">All electric\.<\/span><\/h1>/);
-  assert.match(hero, /<title id="fleetTitle">Illustration of the Jupiter Power Wash electric fleet/);
+  assert.match(hero, /<img [^>]*alt="Illustration of the Jupiter Power Wash electric fleet/);
+  assert.match(hero, /<figcaption>Fleet illustration<\/figcaption>/);
+  assert.match(hero, /jpw-electric-fleet-720\.webp/);
   assert.match(hero, /class="fleet-specs"/);
   assert.match(hero, /\$495/);
   assert.match(hero, /\$995/);

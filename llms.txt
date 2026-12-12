@@ -26,7 +26,7 @@
 
 - The site does not show job photographs. Every image of homes, patios, pools and the owner is an illustration, not a photograph of one of our jobs. Never describe a photo of our work.
 - The work section shows illustrations of the owner waving in a white crew tee with the JPW roundel, and a clean Jupiter pool patio ready for entertaining. The Patios card shows a clean paver patio with a dining table. The Driveways and Pool Areas service cards show the owner running a surface cleaner on a driveway and pressure washing a screened pool cage.
-- The top hero image is an illustration of the electric fleet: an electric SUV and an electric pressure washer plugged into the home's outdoor outlet, cleaning a driveway. It is not a photograph. We do not use work trucks or trailers.
+- The top hero image is an illustration of the electric fleet: an electric SUV and an electric pressure washer on a Florida driveway. It is not a photograph. We do not use work trucks or trailers.
 - The sample Clean Report page uses before/after illustrations (the before is the same illustration darkened for the sample), not job photos.
 - A "Proudly Jupiter" section shows four illustrations of local scenes (the inlet jetty, a beach dune walkover, boats on the water, the Loxahatchee mangroves).
 - The service cards use illustrations of a single-story Florida home (driveway, patio, pool cage, walkway, pool deck). They are illustrations, not photographs of our jobs.
@@ -48,7 +48,7 @@
 
 ## The Clean Report (new, rolling out)
 
-- A one-page report on the customer's phone after a clean: the property, before and after photos, time in and time out, and what we cleaned. Photos are of the customer's own property and stay private; they are never used on the site.
+- The crew can send a report link covering surfaces cleaned, recorded visit times, notes and a suggested next visit. The real report is text only. Anyone with the link can view it.
 - Sample: https://jupiterpowerwash.com/clean-report (sample data; the before/after images on the sample are illustrations).
 - Included with the clean; no extra charge.
 

@@ -354,6 +354,7 @@
                 sitekey: '0x4AAAAAAF0PuyU9o4Qq5IGq',
                 action: 'contact',
                 theme: 'light',
+                size: window.innerWidth < 400 ? 'compact' : 'normal',
                 'response-field': false
             });
         };
@@ -385,7 +386,7 @@
         <div class="card">
             <h2>Request a quote</h2>
             <p>Jupiter, Jupiter Island, Jupiter Inlet Colony, Tequesta, Palm Beach Gardens, and Juno Beach. House washing is for single-story homes.</p>
-            <form id="coasterForm">
+            <form id="coasterForm" method="post" data-endpoint="https://jupwash-api.dm-6ab.workers.dev/api/contact">
                 <div class="form-group">
                     <label for="coaster-name">Your name</label>
                     <input type="text" id="coaster-name" name="name" autocomplete="name" maxlength="100" required>
@@ -404,7 +405,7 @@
                 </div>
                 <div class="form-group">
                     <label for="coaster-town">Town</label>
-                    <select id="coaster-town" name="town" required>
+                    <select id="coaster-town" name="town" autocomplete="address-level2" required>
                         <option value="">Choose your town</option>
                         <option>Jupiter</option>
                         <option>Jupiter Island</option>
@@ -417,7 +418,7 @@
                 </div>
                 <div class="form-group">
                     <label for="coaster-message">What should we wash?</label>
-                    <textarea id="coaster-message" name="message" maxlength="4000" required placeholder="Driveway, patio, pool deck, house..."></textarea>
+                    <textarea id="coaster-message" name="message" maxlength="3500" required placeholder="Driveway, patio, pool deck, house..."></textarea>
                 </div>
                 <p class="hint">Leave an email or a phone number so we can get back to you.</p>
                 <div class="sms-consent">
@@ -431,8 +432,9 @@
                 <input type="hidden" name="source" value="coaster">
                 <input type="hidden" name="code" id="coasterCode" value="">
                 <div id="coasterTurnstile" class="turnstile-box"></div>
-                <button type="submit" class="btn-primary">Request my quote</button>
-                <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+                <noscript>Call <a href="tel:+15615327120">561.532.7120</a> and mention your coaster.</noscript>
+                <button type="submit" disabled class="btn-primary">Request my quote</button>
+                <div class="form-status" id="formStatus" tabindex="-1" role="status" aria-live="polite"></div>
             </form>
             <p class="call-line">Prefer to talk? Call or text <a href="tel:+15615327120">561.532.7120</a>. Monday&ndash;Saturday 8am&ndash;6pm. Closed Sunday.</p>
         </div>
@@ -464,81 +466,11 @@
             }
         })();
 
-        const API_URL = 'https://jupwash-api.dm-6ab.workers.dev';
-        const form = document.getElementById('coasterForm');
-        const formStatus = document.getElementById('formStatus');
-        const CALL_LINK = '<a href="tel:+15615327120">561.532.7120</a>';
-
-        function escapeHtml(t) {
-            return String(t).replace(/[&<>"']/g, function (c) {
-                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-            });
-        }
-
-        function showFormStatus(kind, html) {
-            formStatus.className = 'form-status ' + kind;
-            formStatus.innerHTML = html;
-        }
-
-        form.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var submitBtn = form.querySelector('button[type="submit"]');
-            var originalText = submitBtn.innerHTML;
-            var data = Object.fromEntries(new FormData(form));
-
-            if (!String(data.email || '').trim() && !String(data.phone || '').trim()) {
-                showFormStatus('err', 'Please leave an email or a phone number so we can get back to you.');
-                return;
-            }
-
-            var tsToken = (window.turnstile && window.coasterTurnstileId !== null)
-                ? window.turnstile.getResponse(window.coasterTurnstileId) : '';
-            if (!tsToken) {
-                showFormStatus('err', "One second, we're finishing a quick security check. Try again in a moment, or call or text " + CALL_LINK + '.');
-                return;
-            }
-            data['cf-turnstile-response'] = tsToken;
-
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
-            formStatus.className = 'form-status';
-
-            try {
-                var response = await fetch(API_URL + '/api/contact', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data),
-                });
-                var result = {};
-                try { result = await response.json(); } catch (err) { result = {}; }
-
-                if (response.ok && result.success) {
-                    var sentCode = data.code ? ' Coaster code ' + escapeHtml(data.code) + ' is included.' : '';
-                    form.reset();
-                    document.getElementById('coasterCode').value = data.code || '';
-                    var sourceInput = form.querySelector('input[name="source"]');
-                    if (sourceInput) sourceInput.value = 'coaster';
-                    if (window.jpwTrack) window.jpwTrack('lead_submit');
-                    showFormStatus('ok', "Thanks! Your quote request is in." + sentCode + " Need it faster? Call or text " + CALL_LINK + '.');
-                } else if (response.status === 403) {
-                    showFormStatus('err', "The security check didn't go through. Please try again, or call or text " + CALL_LINK + '.');
-                } else {
-                    var msg = response.status === 400 && result.error
-                        ? escapeHtml(result.error) + ' Or call or text ' + CALL_LINK + '.'
-                        : "Sorry, your request didn't go through. Please call or text " + CALL_LINK + '.';
-                    showFormStatus('err', msg);
-                }
-            } catch (error) {
-                showFormStatus('err', "Sorry, we couldn't send that (connection problem). Please call or text " + CALL_LINK + '.');
-            }
-
-            if (window.turnstile && window.coasterTurnstileId !== null) {
-                window.turnstile.reset(window.coasterTurnstileId);
-            }
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalText;
+        document.getElementById('coasterForm').addEventListener('quote:accepted', () => {
+            if (window.jpwTrack) window.jpwTrack('lead_submit');
         });
     </script>
-    <script src="/js/track.js?v=0b5e316001" defer></script>
+    <script src="/js/quote.js?v=54d4c9fff8" defer></script>
+    <script src="/js/track.js?v=ad4c4c65dc" defer></script>
 </body>
 </html>
