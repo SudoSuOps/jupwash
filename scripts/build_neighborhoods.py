@@ -25,22 +25,17 @@ def area_except(name):
     return ', '.join(others[:-1]) + ' and ' + others[-1]
 TEL, SMS = 'tel:+15615327120', 'sms:+15615327120'
 
+# The same artwork serves the grid and town hero. Keys name the files in images/coastal.
 IMG = {
-    'jetty': ('/images/jupiter/jetty-480w', 480, 270, 'Illustration of a sportfishing boat heading out past the Jupiter Inlet jetty, with the lighthouse behind'),
-    'beach': ('/images/jupiter/beach-480w', 480, 270, 'Illustration of a wooden dune walkover leading to a sunny Jupiter beach'),
-    'harbor': ('/images/jupiter/harbor-480w', 480, 270, 'Illustration of boats on the Intracoastal past waterfront homes, with a pelican on a piling'),
-    'mangroves': ('/images/jupiter/mangroves-480w', 480, 270, 'Illustration of a heron in the mangroves and a manatee in clear river water'),
-    'home': ('/images/services/home-exterior-960w', 960, 540, 'Illustration of a single-story Florida home with a clean stucco exterior, tile roof and driveway'),
-    'pool': ('/images/services/pool-deck-960w', 960, 540, 'Illustration of a clean Jupiter pool patio: sparkling pool, clean stone deck and lounge chairs ready for entertaining'),
-    'patio': ('/images/services/patio-640w', 640, 360, 'Illustration of a clean paver patio with a table and umbrella outside a Florida home'),
-    'walk': ('/images/services/walkway-640w', 640, 360, 'Illustration of a clean stone walkway through a lawn to a Florida home entrance'),
-    # South Florida living photos (founder-supplied, Dec 2026). Not job photos: captioned as such.
-    'modern-drive': ('/images/homes/modern-drive-800w', 800, 450, 'Photo of a white South Florida home with a metal roof, glass entry, paver driveway and palms'),
-    'paver-drive': ('/images/homes/paver-drive-800w', 800, 450, 'Photo of a curved paver driveway leading to a white South Florida home'),
-    'pool-terrace': ('/images/homes/pool-terrace-800w', 800, 450, 'Photo of a pool with a spillway, travertine deck and a covered lanai among palms'),
-    'pool-deck': ('/images/homes/pool-deck-800w', 800, 450, 'Photo of a stone pool deck with lounge chairs and palms'),
-    'covered-lanai': ('/images/homes/covered-lanai-800w', 800, 450, 'Photo of a covered lanai with wicker patio furniture and a stone floor'),
-    'garden-lanai': ('/images/homes/garden-lanai-800w', 800, 450, 'Photo of a covered patio with outdoor seating facing a tropical garden'),
+    'beach': (840, 'a wooden walkover through the dunes to a Jupiter beach'),
+    'inlet': (960, 'a boat on turquoise water near the red Jupiter Inlet Lighthouse'),
+    'harbor': (840, 'a pelican on the Intracoastal beside a dock and boats'),
+    'modern-drive': (960, 'a white home with a metal roof, glass entry and paver driveway'),
+    'paver-drive': (960, 'a curved paver driveway framed by palms and flowering shrubs'),
+    'pool-terrace': (960, 'a pool with a spillway, travertine terrace and shaded lanai'),
+    'pool-deck': (960, 'a sunny courtyard pool deck with lounge chairs and palms'),
+    'covered-lanai': (960, 'a covered patio with a polished stone floor and wicker furniture'),
+    'garden-lanai': (960, 'a lanai overlooking a garden of orchids and palms'),
 }
 
 SV = {
@@ -70,7 +65,7 @@ TOWNS = [
          notes=['Oceanfront salt load is heavy: the fresh-water rinse matters as much as the clean.',
                 'Gate codes and access instructions are kept on file so every visit runs the same way.',
                 'Away from home? Your Clean Report shows what was done.']),
-    dict(slug='jupiter-inlet-colony', name='Jupiter Inlet Colony', domains=['JupiterInletColonyPowerWash.com', 'InletColonyPowerWash.com'], img='jetty', place='Jupiter Inlet Colony',
+    dict(slug='jupiter-inlet-colony', name='Jupiter Inlet Colony', domains=['JupiterInletColonyPowerWash.com', 'InletColonyPowerWash.com'], img='inlet', place='Jupiter Inlet Colony',
          tag='At the Jupiter Inlet',
          lead='A small oceanfront town at the inlet. Coastal homes, pavers and pool decks that take the salt spray first.',
          services=['house', 'pool', 'drive'],
@@ -161,17 +156,17 @@ def head(title, desc, path, ld):
 <body>'''
 
 
-def picture(key, cls='', lazy=True, sizes='(max-width: 920px) 92vw, 480px'):
-    base, w, h, alt = IMG[key]
-    load = ' loading="lazy" decoding="async"' if lazy else ''
-    return (f'<picture><source type="image/webp" srcset="{base}.webp">'
-            f'<img src="{base}.jpg" width="{w}" height="{h}" alt="{e(alt)}"{load}{cls}></picture>')
-
-
-def caption(key):
-    if IMG[key][3].startswith('Photo of '):
-        return 'South Florida living. Not a job photo.'
-    return 'Illustration, not a job photo.'
+def picture(key, lazy=True):
+    width, alt = IMG[key]
+    path = f'/images/coastal/{key}'
+    if lazy:
+        load = 'loading="lazy"'
+        sizes = 'auto, (max-width: 520px) 92vw, (max-width: 920px) 45vw, 270px'
+    else:
+        load = 'fetchpriority="high"'
+        sizes = '(max-width: 920px) 92vw, 440px'
+    return (f'<picture><img src="{path}-480.webp" srcset="{path}-480.webp 480w, {path}-{width}.webp {width}w" '
+            f'sizes="{sizes}" width="480" height="320" alt="Illustration of {e(alt)}" {load} decoding="async"></picture>')
 
 
 def crumbs(items):
@@ -256,7 +251,7 @@ def town_page(t, nav, foot):
                     {BTN_TEL}
                 </div>
             </div>
-            <figure class="hood-art">{picture(t["img"], lazy=False)}<figcaption>{caption(t["img"])}</figcaption></figure>
+            <figure class="hood-art">{picture(t["img"], lazy=False)}<figcaption>Illustration · Not a job photo.</figcaption></figure>
         </div>
     </section>
 
@@ -325,15 +320,18 @@ def hub_page(nav, foot):
     body = f'''
     <main id="main">
     <section class="page-hero">
-        <div class="section-container">
-            <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Neighborhoods</span></nav>
-            <h1>A tradition unlike <span class="highlight">any driveway.</span></h1>
-            <p class="page-lead">From the Loxahatchee to the fairways of the Gardens, this stretch of coast keeps a high standard. So do we. <strong>Same crew, same two prices, quiet electric equipment</strong>, in every neighborhood we serve.</p>
-            <ul class="page-facts"><li>Half day $495 &middot; up to 5 hrs</li><li>Full day $995 &middot; up to 10 hrs</li><li>Mon&ndash;Sat 8am&ndash;6pm</li></ul>
-            <div class="hero-ctas">
-                {BTN_SMS}
-                {BTN_TEL}
+        <div class="section-container hood-hero">
+            <div>
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Neighborhoods</span></nav>
+                <h1>A tradition unlike <span class="highlight">any driveway.</span></h1>
+                <p class="page-lead">From the Loxahatchee to the fairways of the Gardens, this stretch of coast keeps a high standard. So do we. <strong>Same crew, same two prices, quiet electric equipment</strong>, in every neighborhood we serve.</p>
+                <ul class="page-facts"><li>Half day $495 &middot; up to 5 hrs</li><li>Full day $995 &middot; up to 10 hrs</li><li>Mon&ndash;Sat 8am&ndash;6pm</li></ul>
+                <div class="hero-ctas">
+                    {BTN_SMS}
+                    {BTN_TEL}
+                </div>
             </div>
+            <figure class="hood-art">{picture("beach", lazy=False)}<figcaption>Illustration · Not a job photo.</figcaption></figure>
         </div>
     </section>
 
@@ -346,7 +344,7 @@ def hub_page(nav, foot):
             <div class="hood-grid">
 {tiles}
             </div>
-            <p class="hood-note">{e(DISCLAIMER)} Images are illustrations or South Florida lifestyle photos, not job photos.</p>
+            <p class="hood-note">{e(DISCLAIMER)} The scenes are illustrations of South Florida.</p>
         </div>
     </section>
 

@@ -24,11 +24,11 @@
 
 ## Images on the site
 
-- The site does not show job photographs. Every image of homes, patios, pools and the owner is an illustration, not a photograph of one of our jobs. Never describe a photo of our work.
-- The work section shows illustrations of the owner waving in a white crew tee with the JPW roundel, and a clean Jupiter pool patio ready for entertaining. The Patios card shows a clean paver patio with a dining table. The Driveways and Pool Areas service cards show the owner running a surface cleaner on a driveway and pressure washing a screened pool cage.
+- The About section has the owners’ beach portrait. The work gallery, service cards, community views and Smart Home Care scenes are illustrations. Never present them as customer jobs.
+- The owner waves in a white crew tee next to a separate pool patio illustration. The driveway card shows an electric washer. The pool card shows a screened enclosure.
 - The top hero image is an illustration of the electric fleet: an electric SUV and an electric pressure washer on a Florida driveway. It is not a photograph. We do not use work trucks or trailers.
-- The sample Clean Report page uses before/after illustrations (the before is the same illustration darkened for the sample), not job photos.
-- A "Proudly Jupiter" section shows four illustrations of local scenes (the inlet jetty, a beach dune walkover, boats on the water, the Loxahatchee mangroves).
+- The sample Clean Report uses separate illustrations to compare weathered and clean surfaces on a walkway and pool deck. No job photos are shown.
+- A "Proudly Jupiter" section shows four illustrations of local scenes (the inlet lighthouse, a beach dune walkover, boats on the water, the Loxahatchee mangroves).
 - The service cards use illustrations of a single-story Florida home (driveway, patio, pool cage, walkway, pool deck). They are illustrations, not photographs of our jobs.
 
 ## Solar panel cleaning
@@ -87,4 +87,4 @@
 - One page per town or neighborhood we serve, at the top level (/tequesta, /jupiter-island, ...), listed on /neighborhoods/. Same crew, same two prices everywhere.
 - Abacoa and Admiral's Cove are neighborhoods within Jupiter. Community names are descriptive: Jupiter Power Wash is not affiliated with or endorsed by any town, club or homeowners association.
 - We never name our clients.
-- Images on the neighborhood pages are illustrations or South Florida lifestyle photos, not job photos.
+- Neighborhood images are illustrations inspired by South Florida.

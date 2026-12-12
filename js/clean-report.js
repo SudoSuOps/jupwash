@@ -141,7 +141,7 @@
         ['before', 'after'].forEach(function (k) {
           if (!p[k]) return;
           var f = el('div', 'cr-shot');
-          var img = el('img', p[k].cls === 'grime' ? 'cr-grime' : null); img.src = p[k].src; img.alt = p[k].alt || ''; img.loading = 'lazy'; img.decoding = 'async';
+          var img = el('img'); img.src = p[k].src; img.alt = p[k].alt || ''; img.loading = 'lazy'; img.decoding = 'async';
           add(f, img, el('span', 'cr-shot-tag', k === 'before' ? 'Before' : 'After'));
           pair.appendChild(f);
         });
