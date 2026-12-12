@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/site.css?v=e953333265">
+    <link rel="stylesheet" href="/css/site.css?v=444fea2a0d">
     <link rel="stylesheet" href="/css/report.css?v=51ad370fc0">
 </head>
 <body>
@@ -39,7 +39,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 561.532.7120
             </a>
-            <a href="/#contact" class="nav-cta">Get a Quote</a>
+            <a href="/#contact" class="nav-cta">Free quote</a>
             <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
@@ -49,8 +49,9 @@
     <div class="cr-wrap">
         <div id="report" aria-live="polite"><p class="cr-status-msg">Loading your Clean Report&hellip;</p></div>
         <div class="cr-actions">
-            <button type="button" class="btn-secondary" id="printReport">Print or save as PDF</button>
-            <a href="sms:+15615327120" class="btn-primary">Text us to rebook</a>
+            <button type="button" class="btn-secondary" id="printReport" hidden>Print or save as PDF</button>
+            <a href="sms:+15615327120" class="btn-primary" id="rebook" hidden>Text us to rebook</a>
+            <a href="tel:+15615327120" class="btn-outline">Call 561.532.7120</a>
         </div>
     </div>
     </main>
@@ -104,30 +105,64 @@
             </div>
         </div>
     </footer>
-    <script>
-        (function () {
-            var links = document.getElementById('navLinks');
-            var btn = document.querySelector('.mobile-menu-btn');
-            btn.addEventListener('click', function () {
-                var open = links.classList.toggle('open');
-                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-            });
-        })();
-    </script>
-    <script src="/js/clean-report.js?v=c7228d308d"></script>
+    <script src="/js/navigation.js?v=9ea9e81ec8" defer></script>
+    <script src="/js/clean-report.js?v=c71e8810eb"></script>
     <script>
         (function () {
             var root = document.getElementById('report');
-            var id = (location.hash || '').slice(1);
-            function fail(msg) { root.textContent = ''; var p = document.createElement('p'); p.className = 'cr-status-msg'; p.textContent = msg; root.appendChild(p); }
-            document.getElementById('printReport').addEventListener('click', function () { window.print(); });
-            if (!/^[A-Za-z0-9_-]{22}$/.test(id)) { fail('This link is missing its report code. Open the link we texted or emailed you, or call 561.532.7120.'); return; }
-            fetch('https://jupwash-api.dm-6ab.workers.dev/api/reports/' + id, { referrerPolicy: 'no-referrer' })
-                .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-                .then(function (data) { window.renderCleanReport(data, root); document.title = 'Clean Report ' + (data.id || '') + ' | Jupiter Power Wash'; })
-                .catch(function () { fail('We could not find this report. Check the link, or call 561.532.7120 and we will resend it.'); });
+            const print = document.getElementById('printReport');
+            const rebook = document.getElementById('rebook');
+            print.addEventListener('click', () => window.print());
+            let current;
+            function notice(text, retry) {
+                const p = document.createElement('p');
+                p.className = 'cr-status-msg';
+                p.textContent = text;
+                root.replaceChildren(p);
+                if (retry) {
+                    const button = document.createElement('button');
+                    button.className = 'btn-outline';
+                    button.textContent = 'Try again';
+                    button.addEventListener('click', loadReport);
+                    root.append(button);
+                }
+            }
+            async function loadReport() {
+                if (current) current.abort();
+                current = null;
+                print.hidden = rebook.hidden = true;
+                document.title = 'Clean Report | Jupiter Power Wash';
+                const id = location.hash.slice(1);
+                if (!/^[A-Za-z0-9_-]{22}$/.test(id)) {
+                    notice('Open the complete report link we sent you, or call us for a new copy.');
+                    return;
+                }
+                notice('Loading your Clean Report…');
+                const request = new AbortController();
+                current = request;
+                const timer = setTimeout(() => request.abort(), 15000);
+                try {
+                    const response = await fetch('https://jupwash-api.dm-6ab.workers.dev/api/reports/' + id,
+                        { referrerPolicy: 'no-referrer', signal: request.signal });
+                    if (current !== request) return;
+                    if (response.status === 404) {
+                        notice('We couldn’t find this report. Check the link or call us for a new copy.');
+                        return;
+                    }
+                    if (!response.ok) throw new Error('Unavailable');
+                    const data = await response.json();
+                    if (current !== request) return;
+                    window.renderCleanReport(data, root);
+                    document.title = 'Clean Report ' + (data.id || '') + ' | Jupiter Power Wash';
+                    print.hidden = rebook.hidden = false;
+                } catch {
+                    if (current === request) notice('We couldn’t load your report. Check your connection and try again.', true);
+                } finally { clearTimeout(timer); }
+            }
+            window.addEventListener('hashchange', loadReport);
+            loadReport();
         })();
     </script>
-    <script src="/js/track.js?v=0b5e316001" defer></script>
+    <script src="/js/track.js?v=ad4c4c65dc" defer></script>
 </body>
 </html>

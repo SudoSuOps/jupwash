@@ -117,6 +117,7 @@ def e(s):
 def chrome():
     src = open(os.path.join(ROOT, 'commercial.html'), encoding='utf-8').read()
     nav = src[src.index('<body>') + len('<body>'):src.index('<main id="main">')]
+    nav = nav.replace('/?service=commercial#contact', '/#contact')
     nav = nav.replace(' aria-current="page"', '')
     foot = src[src.index('</main>') + len('</main>'):src.index('</body>')]
     foot = foot.replace('<li><a href="/careers">', '<li><a href="/neighborhoods/">Neighborhoods</a></li>\n                        <li><a href="/careers">', 1)
@@ -210,6 +211,8 @@ def cta(title, text):
 
 
 def town_page(t, nav, foot):
+    quote = f'/?area={t["slug"]}#contact'
+    nav = nav.replace('/#contact', quote)
     path = f'/{t["slug"]}'
     title = f'{t["name"]} Pressure Washing | Jupiter Power Wash'
     desc = f'Electric pressure washing in {t["name"]}, FL: driveways, pavers, pool decks and patios. $495 half day, $995 full day. Text a photo to 561.532.7120.'
@@ -249,6 +252,7 @@ def town_page(t, nav, foot):
                 <ul class="page-facts"><li>Half day $495 &middot; up to 5 hrs</li><li>Full day $995 &middot; up to 10 hrs</li><li>Quiet electric equipment</li></ul>
                 <div class="hero-ctas">
                     {BTN_SMS}
+                    <a href="{quote}" class="btn-secondary">Get a free quote</a>
                     {BTN_TEL}
                 </div>
             </div>

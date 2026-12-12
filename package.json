@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "test": "node --test",
-    "build": "node --check worker/index.js && node --test"
-  }
+    "build": "node --check worker/index.js && node --check js/quote.js && node --check js/navigation.js && node --check js/splash.js && node --test"
+  },
+  "type": "module"
 }

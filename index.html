@@ -343,7 +343,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/site.css?v=e953333265">
+    <link rel="stylesheet" href="/css/site.css?v=444fea2a0d">
     <script>
         window.contactTurnstileId = null;
         window.onTurnstileLoad = function () {
@@ -353,6 +353,7 @@
                 sitekey: '0x4AAAAAAF0PuyU9o4Qq5IGq',
                 action: 'contact',
                 theme: 'light',
+                size: window.innerWidth < 400 ? 'compact' : 'normal',
                 'response-field': false
             });
         };
@@ -364,7 +365,7 @@
     <!-- Navigation -->
     <nav aria-label="Main">
         <div class="nav-container">
-            <a href="#" class="logo" aria-label="Jupiter Power Wash home">
+            <a href="#main" class="logo" aria-label="Jupiter Power Wash home">
                 <img src="images/brand/jpw-lockup-horizontal.svg" alt="Jupiter Power Wash" class="logo-icon" width="564" height="160">
             </a>
             <ul class="nav-links" id="navLinks">
@@ -373,13 +374,13 @@
                 <li><a href="/solar-panel-cleaning">Solar</a></li>
                 <li><a href="/commercial">Commercial</a></li>
                 <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#faq">FAQ</a></li>
             </ul>
             <a href="tel:+15615327120" class="nav-phone" aria-label="Call 561.532.7120">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 561.532.7120
             </a>
-            <a href="#contact" class="nav-cta">Get a Quote</a>
+            <a href="#contact" class="nav-cta">Free quote</a>
             <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
@@ -391,127 +392,33 @@
     <section class="hero">
         <div class="hero-container">
             <div class="hero-content">
-                <div class="hero-badge"><span class="bolt" aria-hidden="true">&#9889;</span>All-electric fleet &middot; Jupiter &middot; Jupiter Island &middot; Jupiter Inlet Colony &middot; Tequesta</div>
+                <div class="hero-badge"><span aria-hidden="true"></span>Family-owned in Jupiter, FL</div>
                 <h1>Jupiter power washing. <span class="highlight">All electric.</span></h1>
-                <p class="hero-subtitle">No work truck. No trailer. No roaring gas engine in your driveway. We pull up in an <strong>electric SUV</strong> with quiet electric pressure washers and leave your stucco, driveway, patio and pool area spotless. Two prices. That's it.</p>
-                <div class="hero-prices" aria-label="Pricing">
-                    <div class="hero-price"><span>Half day</span><strong>$495</strong></div>
-                    <div class="hero-price"><span>Full day</span><strong>$995</strong></div>
+                <p class="hero-subtitle">Quiet, electric pressure washing for driveways, patios, pool decks and single-story homes in Jupiter and nearby communities.</p>
+                <div class="hero-prices" aria-label="Residential pricing">
+                    <a href="#pricing"><strong>$495</strong><span>Half day<small>Up to 5 hours</small></span></a>
+                    <a href="#pricing"><strong>$995</strong><span>Full day<small>Up to 10 hours</small></span></a>
                 </div>
                 <div class="hero-ctas">
-                    <a href="sms:+15615327120" class="btn-primary">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                        Text Us a Photo
-                    </a>
-                    <a href="tel:+15615327120" class="btn-secondary">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                        Call 561.532.7120
-                    </a>
+                    <a href="#contact" class="btn-primary">Get a free quote <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                    <a href="sms:+15615327120" class="btn-secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Text a photo</a>
                 </div>
-                <ul class="fleet-specs" aria-label="The electric fleet">
-                    <li><strong>Electric SUV</strong><span>No truck, no trailer</span></li>
-                    <li><strong>Kr&auml;nzle washers</strong><span>German-built, electric</span></li>
-                    <li><strong>No exhaust</strong><span>From our washers at your home</span></li>
-                </ul>
-                <p class="hero-tagline">Quiet Power. Premium Clean.</p>
+                <p class="hero-phone">Prefer a call? <a href="tel:+15615327120">561.532.7120</a></p>
             </div>
-            <div class="hero-visual">
-                <div class="hero-scene">
-                    <svg class="fleet-svg" viewBox="0 0 900 900" preserveAspectRatio="xMaxYMid slice" role="img" aria-labelledby="fleetTitle">
-                        <title id="fleetTitle">Illustration of the Jupiter Power Wash electric fleet: an electric SUV and an electric pressure washer plugged into the home's outdoor outlet, cleaning a driveway</title>
-                        <defs>
-                            <linearGradient id="fdrive" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E4A44"/><stop offset=".5" stop-color="#232B27"/><stop offset="1" stop-color="#05301F"/></linearGradient>
-                            <linearGradient id="fclean" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8EDE9"/><stop offset=".25" stop-color="#C9D2CD"/><stop offset=".6" stop-color="#5E6B65" stop-opacity=".6"/><stop offset="1" stop-color="#05301F" stop-opacity="0"/></linearGradient>
-                            <linearGradient id="fbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F3E8"/><stop offset=".55" stop-color="#D9DDD9"/><stop offset="1" stop-color="#9FA8A3"/></linearGradient>
-                            <linearGradient id="fglass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2A24"/><stop offset=".5" stop-color="#2F4A3F"/><stop offset="1" stop-color="#0E1714"/></linearGradient>
-                            <radialGradient id="fglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2C94C" stop-opacity=".55"/><stop offset="1" stop-color="#F2C94C" stop-opacity="0"/></radialGradient>
-                            <clipPath id="fcleanClip"><rect class="clean-swath" x="600" y="452" width="300" height="448"/></clipPath>
-                        </defs>
-                        <circle cx="540" cy="170" r="58" fill="#F2C94C" opacity=".9"/>
-                        <circle cx="540" cy="170" r="130" fill="url(#fglow)"/>
-                        <!-- palms -->
-                        <g fill="#05301F" opacity=".9">
-                            <path d="M150 455 C158 360 170 290 196 230 l8 3 C182 300 172 370 166 455z"/>
-                            <path d="M200 232 c-40-26-92-22-120 6 c40-10 80-6 120 -6z M200 232 c-20-40-64-62-104-56 c38 12 72 30 104 56z M200 232 c30-38 80-48 118-30 c-40 0-82 12-118 30z M200 232 c46-10 96 8 116 44 c-36-24-76-36-116-44z M200 232 c-8 40-34 74-70 92 c24-30 46-60 70-92z"/>
-                            <path d="M806 455 C800 380 792 320 772 270 l7-3 C800 318 810 380 818 455z"/>
-                            <path d="M775 270 c-34-22-78-18-102 6 c34-9 68-5 102-6z M775 270 c-16-34-54-52-88-48 c32 10 62 26 88 48z M775 270 c26-32 68-40 100-25 c-34 0-70 10-100 25z M775 270 c-6 34-28 62-58 78 c20-25 39-51 58-78z"/>
-                        </g>
-                        <!-- house wall + outlet -->
-                        <rect x="828" y="300" width="72" height="160" fill="#F7F3E8" opacity=".95"/>
-                        <rect x="828" y="300" width="72" height="10" fill="#E3B53A"/>
-                        <rect x="846" y="408" width="18" height="26" rx="3" fill="#fff" stroke="#9FA8A3" stroke-width="2"/>
-                        <circle cx="855" cy="416" r="2" fill="#46524D"/><circle cx="855" cy="426" r="2" fill="#46524D"/>
-                        <!-- driveway -->
-                        <path d="M0 452 H900 V900 H0z" fill="url(#fdrive)"/>
-                        <g clip-path="url(#fcleanClip)"><path d="M0 452 H900 V900 H0z" fill="url(#fclean)"/>
-                            <g stroke="#fff" stroke-opacity=".35" stroke-width="2"><path d="M600 500 H900 M600 556 H900 M660 452 V600 M740 452 V600 M820 452 V600"/></g>
-                        </g>
-                        <!-- power cord: outlet to washer -->
-                        <path class="cord" d="M855 434 C850 470 800 480 760 470 S716 448 712 438" fill="none" stroke="#14201B" stroke-width="5" stroke-linecap="round"/>
-                        <path class="cord-pulse" d="M855 434 C850 470 800 480 760 470 S716 448 712 438" fill="none" stroke="#F2C94C" stroke-width="3" stroke-linecap="round"/>
-                        <!-- electric pressure washer -->
-                        <g class="washer">
-                            <rect x="662" y="392" width="70" height="54" rx="10" fill="#0B5D3B" stroke="#F2C94C" stroke-width="3"/>
-                            <path d="M701 402 l-12 20 h10 l-6 16 16-24 h-10 l6-12z" fill="#F2C94C"/>
-                            <path d="M668 392 V370 h58 V392" fill="none" stroke="#14201B" stroke-width="5" stroke-linecap="round"/>
-                            <circle cx="676" cy="450" r="10" fill="#14201B"/><circle cx="718" cy="450" r="10" fill="#14201B"/>
-                            <circle cx="676" cy="450" r="4" fill="#9FA8A3"/><circle cx="718" cy="450" r="4" fill="#9FA8A3"/>
-                            <!-- hose + wand -->
-                            <path d="M700 446 C704 492 660 500 640 528" fill="none" stroke="#14201B" stroke-width="4" stroke-linecap="round"/>
-                            <path d="M640 528 L624 552" stroke="#9FA8A3" stroke-width="6" stroke-linecap="round"/>
-                        </g>
-                        <g class="spray" fill="#E6F5EC">
-                            <circle cx="618" cy="562" r="3"/><circle cx="608" cy="570" r="2.5"/><circle cx="626" cy="574" r="3"/><circle cx="600" cy="580" r="2"/><circle cx="616" cy="586" r="2.5"/><circle cx="634" cy="566" r="2"/>
-                        </g>
-                        <!-- electric SUV (generic, facing left) -->
-                        <g class="suv">
-                            <ellipse cx="350" cy="462" rx="250" ry="14" fill="#000" opacity=".35"/>
-                            <path d="M118 440 V404 Q120 378 152 370 L238 352 Q290 300 360 288 L500 284 Q556 284 586 322 L612 360 Q628 370 630 398 V440 Q630 448 620 448 H128 Q118 448 118 440z" fill="url(#fbody)"/>
-                            <path d="M262 352 Q304 310 362 302 L440 300 V352z" fill="url(#fglass)"/>
-                            <path d="M454 300 L506 299 Q546 302 568 352 H454z" fill="url(#fglass)"/>
-                            <path d="M446 300 V352" stroke="#9FA8A3" stroke-width="5"/>
-                            <path d="M130 384 Q160 372 196 370" stroke="#F2C94C" stroke-width="5" stroke-linecap="round" fill="none" class="headlight"/>
-                            <path d="M602 368 Q618 374 624 386" stroke="#C0392B" stroke-width="5" stroke-linecap="round" fill="none"/>
-                            <path d="M150 412 H604" stroke="#9FA8A3" stroke-width="2" opacity=".7"/>
-                            <rect x="376" y="370" width="26" height="4" rx="2" fill="#9FA8A3"/><rect x="494" y="370" width="26" height="4" rx="2" fill="#9FA8A3"/>
-                            <!-- charge-port bolt badge -->
-                            <circle cx="560" cy="392" r="15" fill="#0B5D3B" stroke="#F2C94C" stroke-width="2.5"/>
-                            <path d="M562 381 l-9 13 h7 l-4 11 12-15 h-7 l4-9z" fill="#F2C94C"/>
-                            <g class="wheel"><circle cx="232" cy="448" r="44" fill="#14201B"/><circle cx="232" cy="448" r="24" fill="#3E4A44" stroke="#9FA8A3" stroke-width="3"/><path d="M232 426 V470 M210 448 H254 M216 432 L248 464 M248 432 L216 464" stroke="#9FA8A3" stroke-width="3"/></g>
-                            <g class="wheel"><circle cx="520" cy="448" r="44" fill="#14201B"/><circle cx="520" cy="448" r="24" fill="#3E4A44" stroke="#9FA8A3" stroke-width="3"/><path d="M520 426 V470 M498 448 H542 M504 432 L536 464 M536 432 L504 464" stroke="#9FA8A3" stroke-width="3"/></g>
-                        </g>
-                        <!-- sparks -->
-                        <g class="sparks" fill="#F2C94C">
-                            <path d="M410 238 l-7 12 h6 l-4 10 11-14 h-6 l4-8z"/>
-                            <path d="M300 268 l-5 8 h4 l-3 7 8-10 h-4 l3-5z"/>
-                            <path d="M620 250 l-5 8 h4 l-3 7 8-10 h-4 l3-5z"/>
-                        </g>
-                    </svg>
-                    <span class="hero-image-tag"><span aria-hidden="true">&#9889;</span> 100% electric equipment &middot; Jupiter, FL</span>
-                </div>
+            <figure class="hero-visual">
+                <picture>
+                    <source media="(max-width: 720px)" srcset="/images/brand/jpw-electric-fleet-720.webp">
+                    <img src="/images/brand/jpw-electric-fleet.webp" width="1254" height="1254" alt="Illustration of the Jupiter Power Wash electric fleet on a sunlit driveway in Florida" fetchpriority="high">
+                </picture>
                 <img class="hero-roundel" src="images/brand/jpw-roundel.svg" width="512" height="512" alt="">
-            </div>
+                <figcaption>Fleet illustration</figcaption>
+            </figure>
         </div>
-    </section>
-
-    <!-- Call Banner -->
-    <section class="call-banner" aria-label="Free estimates">
-        <div class="call-banner-inner">
-            <p>Free estimates &mdash; text a photo or call:</p>
-            <a href="tel:+15615327120" class="call-banner-number">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                561.532.7120
-            </a>
-        </div>
-    </section>
-
-    <!-- Stats Bar -->
-    <section class="stats-bar" aria-label="At a glance">
-        <div class="stats-container">
-            <div class="stat-item"><div class="stat-number">200+</div><div class="stat-label">Happy Customers</div></div>
-            <div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">Satisfaction Rate</div></div>
-            <div class="stat-item"><div class="stat-number">24hr</div><div class="stat-label">Response Time</div></div>
-        </div>
+        <ul class="fleet-specs" aria-label="What to expect">
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg><div><strong>All-electric fleet</strong><span>Electric SUV and Kränzle washers</span></div></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="8" cy="9" r="1"/></svg><div><strong>Upfront pricing</strong><span>Confirm the scope before we start</span></div></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="19" rx="2"/><path d="M8 8h8m-8 6 3 3 5-6"/></svg><div><strong><a href="/clean-report">Clean Report included &rarr;</a></strong><span>See the work recorded by your crew</span></div></li>
+        </ul>
     </section>
 
     <!-- Services Section -->
@@ -520,7 +427,7 @@
             <div class="section-header">
                 <span class="section-label">Our Services</span>
                 <h2 class="section-title">What We Clean</h2>
-                <p class="section-subtitle">Full service, end to end: the stucco walls, windows, fence line, driveway, patio and pool area. One crew, one visit.</p>
+                <p class="section-subtitle">Full service, end to end. Choose a starting point or combine several areas in your request.</p>
             </div>
             <div class="services-grid">
                 <div class="service-card wide home">
@@ -529,38 +436,45 @@
                         <span class="specialty">Single-story homes</span>
                         <h3>Home Exteriors</h3>
                         <p>Stucco walls, hurricane shutters, windows and doors on single-story homes. We wash off the mildew, salt film and dirt so the whole house looks fresh again.</p>
+                    <a class="service-quote" href="#contact" data-service="house" aria-label="Request an estimate for home exteriors">Get a quote &rarr;</a>
                     </div>
                 </div>
                 <div class="service-card">
                     <picture class="service-art"><source type="image/webp" srcset="images/jobs/owner-driveway-hd-illustration-960w.webp"><img src="images/jobs/owner-driveway-hd-illustration-960w.jpg" width="960" height="540" alt="Illustration of the Jupiter Power Wash owner, in the JPW crew tee and cap, running a surface cleaner on a half-cleaned driveway" loading="lazy" decoding="async"></picture>
                     <h3>Driveways</h3>
-                    <p>Concrete or brick pavers: oil stains, tire marks, and years of Florida grime - gone. We'll make your driveway look like the day it was poured.</p>
+                    <p>We clean concrete and brick pavers, including tire marks and built-up grime. Send a photo of deep oil stains so we can set expectations.</p>
+                    <a class="service-quote" href="#contact" data-service="driveway" aria-label="Request an estimate for driveways">Get a quote &rarr;</a>
                 </div>
                 <div class="service-card">
                     <picture class="service-art"><source type="image/webp" srcset="images/services/patio-640w.webp 640w, images/services/patio-1080w.webp 1080w" sizes="(max-width: 640px) 92vw, (max-width: 920px) 46vw, 280px"><img src="images/services/patio-640w.jpg" srcset="images/services/patio-640w.jpg 640w, images/services/patio-1080w.jpg 1080w" sizes="(max-width: 640px) 92vw, (max-width: 920px) 46vw, 280px" width="640" height="640" alt="Illustration of a clean paver patio with a table and umbrella outside a Florida home" loading="lazy" decoding="async"></picture>
                     <h3>Patios</h3>
                     <p>Get your outdoor living space back. We lift away mold, mildew, and algae so you can enjoy your patio again.</p>
+                    <a class="service-quote" href="#contact" data-service="patio" aria-label="Request an estimate for patios">Get a quote &rarr;</a>
                 </div>
                 <div class="service-card">
                     <picture class="service-art"><source type="image/webp" srcset="images/jobs/owner-pool-cage-illustration-480w.webp"><img src="images/jobs/owner-pool-cage-illustration-480w.jpg" width="480" height="270" alt="Illustration of the Jupiter Power Wash owner, in the JPW crew tee, pressure washing a screened pool cage and its deck" loading="lazy" decoding="async"></picture>
                     <h3>Pool Areas</h3>
-                    <p>Pool decks and cages take a beating from the sun and standing water. We clear the algae and slip hazards safely.</p>
+                    <p>We wash algae and grime off pool decks and screened enclosures, including the shaded corners where moisture collects.</p>
+                    <a class="service-quote" href="#contact" data-service="pool" aria-label="Request an estimate for pool areas">Get a quote &rarr;</a>
                 </div>
                 <div class="service-card">
                     <picture class="service-art"><source type="image/webp" srcset="images/services/walkway-640w.webp 640w, images/services/walkway-1080w.webp 1080w" sizes="(max-width: 640px) 92vw, (max-width: 920px) 46vw, 280px"><img src="images/services/walkway-640w.jpg" srcset="images/services/walkway-640w.jpg 640w, images/services/walkway-1080w.jpg 1080w" sizes="(max-width: 640px) 92vw, (max-width: 920px) 46vw, 280px" width="640" height="640" alt="Illustration of a clean stone walkway through a lawn to a Florida home entrance" loading="lazy" decoding="async"></picture>
                     <h3>Sidewalks</h3>
                     <p>Safer footing and a cleaner curb appeal. We wash walkways front to back so the whole property looks cared for.</p>
+                    <a class="service-quote" href="#contact" data-service="walkway" aria-label="Request an estimate for sidewalks">Get a quote &rarr;</a>
                 </div>
                 <div class="service-card">
                     <div class="service-art service-art-draw"><svg class="service-art-svg" viewBox="0 0 640 480" role="img" aria-labelledby="fenceArt"><title id="fenceArt">Illustration of a white vinyl fence, half washed clean and half still green with algae</title><rect width="640" height="480" fill="#CDEBD9"/><circle cx="520" cy="96" r="44" fill="#F2C94C"/><rect y="372" width="640" height="108" fill="#2BB673"/><rect y="372" width="640" height="14" fill="#22995F"/><g><rect x="20" y="210" width="600" height="18" fill="#F7F3E8"/><rect x="20" y="300" width="600" height="18" fill="#F7F3E8"/><g fill="#FFFFFF" stroke="#DDE1E5" stroke-width="2"><path d="M40 392V170l26-28 26 28v222z"/><path d="M120 392V170l26-28 26 28v222z"/><path d="M200 392V170l26-28 26 28v222z"/><path d="M280 392V170l26-28 26 28v222z"/><path d="M360 392V170l26-28 26 28v222z"/><path d="M440 392V170l26-28 26 28v222z"/><path d="M520 392V170l26-28 26 28v222z"/></g></g><g fill="#6E8B3D" opacity=".55"><path d="M330 392V230q40-30 80 10t80-6 80 20 50-8v146z"/></g><g fill="#5B7A30" opacity=".5"><circle cx="372" cy="270" r="10"/><circle cx="452" cy="300" r="14"/><circle cx="540" cy="250" r="9"/><circle cx="600" cy="320" r="12"/></g><path d="M318 160v232" stroke="#0B5D3B" stroke-width="4" stroke-dasharray="10 8"/><g fill="#F2C94C"><path d="M150 120l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><path d="M250 96l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g></svg></div>
                     <h3>Fences</h3>
                     <p>Vinyl, wood and aluminum fences. We lift the green algae, mildew and dirt off the whole fence line so it looks new again.</p>
+                    <a class="service-quote" href="#contact" data-service="fence" aria-label="Request an estimate for fences">Get a quote &rarr;</a>
                 </div>
                 <div class="service-card">
                     <div class="service-art service-art-draw"><svg class="service-art-svg" viewBox="0 0 640 480" role="img" aria-labelledby="windowArt"><title id="windowArt">Illustration of a sparkling clean window on a cream stucco wall with white hurricane shutters</title><rect width="640" height="480" fill="#F7F3E8"/><g fill="#EDE6D3"><circle cx="80" cy="60" r="3"/><circle cx="560" cy="120" r="3"/><circle cx="120" cy="400" r="3"/><circle cx="540" cy="420" r="3"/><circle cx="300" cy="440" r="3"/></g><rect x="70" y="92" width="96" height="276" rx="4" fill="#0B5D3B"/><rect x="474" y="92" width="96" height="276" rx="4" fill="#0B5D3B"/><g stroke="#08472D" stroke-width="4"><path d="M80 122h76M80 152h76M80 182h76M80 212h76M80 242h76M80 272h76M80 302h76M80 332h76M484 122h76M484 152h76M484 182h76M484 212h76M484 242h76M484 272h76M484 302h76M484 332h76"/></g><rect x="186" y="80" width="268" height="300" rx="6" fill="#FFFFFF"/><rect x="202" y="96" width="236" height="268" fill="#9FD8F0"/><path d="M202 96h236v120L202 330z" fill="#BFE7F7"/><path d="M320 96v268M202 230h236" stroke="#FFFFFF" stroke-width="12"/><path d="M230 120l60 0-90 90z" fill="#FFFFFF" opacity=".5"/><rect x="176" y="380" width="288" height="18" rx="4" fill="#DDE1E5"/><g fill="#F2C94C"><path d="M396 124l7 17 17 7-17 7-7 17-7-17-17-7 17-7z"/><path d="M252 280l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M420 300l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g></svg></div>
                     <span class="specialty">Single-story homes</span>
                     <h3>Windows</h3>
                     <p>Exterior glass, frames, sills and screens. We wash away the salt film, pollen and water spots so the light comes back in.</p>
+                    <a class="service-quote" href="#contact" data-service="windows" aria-label="Request an estimate for windows">Get a quote &rarr;</a>
                 </div>
             </div>
             <div class="services-more">
@@ -594,25 +508,28 @@
         <div class="section-container">
             <div class="section-header">
                 <span class="section-label">Simple Pricing</span>
-                <h2 class="section-title">Two Prices. That's It.</h2>
-                <p class="section-subtitle">Full-service cleaning, priced by the time it takes. No per-square-foot math, no surprise add-ons.</p>
+                <h2 class="section-title">Choose your visit.</h2>
+                <p class="section-subtitle">Residential power washing is priced by time. Send a photo if you’d like help choosing. Solar, commercial and car cleaning are quoted separately.</p>
             </div>
             <div class="pricing-grid">
                 <div class="price-card">
                     <h3>Half Day</h3>
                     <div class="price-amount">$495</div>
-                    <p class="price-sub">Full service, up to 5 hours on your property</p>
+                    <p class="price-sub">Up to 5 hours on your property</p>
+                    <a class="service-quote" data-plan="half" href="#contact">Request a half day &rarr;</a>
                 </div>
                 <div class="price-card featured">
-                    <span class="price-tag">Most Popular</span>
+                    <span class="price-tag">Up to 10 hours</span>
                     <h3>Full Day</h3>
                     <div class="price-amount">$995</div>
-                    <p class="price-sub">Full service, up to 10 hours on your property</p>
+                    <p class="price-sub">Up to 10 hours on your property</p>
+                    <a class="service-quote" data-plan="full" href="#contact">Request a full day &rarr;</a>
                 </div>
                 <div class="price-card price-plan">
                     <div>
                         <h3>Yearly Plan</h3>
-                        <p class="price-sub">Two full-day cleans a year, about every six months, before the mildew comes back. Save $495 over booking them one at a time.</p>
+                        <p class="price-sub">Two full-day cleans a year, about every six months, with a $495 saving over two separate full days.</p>
+                        <a class="service-quote" data-plan="year" href="#contact">Ask about the yearly plan &rarr;</a>
                     </div>
                     <div class="price-amount">$1,495<small>/yr</small></div>
                 </div>
@@ -653,6 +570,200 @@
         </div>
     </section>
 
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="section-container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-label">Free estimate</span>
+                    <h2>Plan your wash.</h2>
+                    <p>Choose the areas that need attention. We’ll review your request and confirm a price with you before scheduling. No payment is due here.</p>
+                    <a class="text-direct" href="sms:+15615327120">Text a photo instead &rarr;</a>
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="contact-method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                            <div class="contact-method-text"><h4>Phone</h4><a href="tel:+15615327120">561.532.7120</a></div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                            <div class="contact-method-text"><h4>Email</h4><a href="mailto:cleanit@jupiterpowerwash.com">cleanit@jupiterpowerwash.com</a></div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                            <div class="contact-method-text"><h4>Service Area</h4><p>Jupiter, Jupiter Island, Jupiter Inlet Colony, Tequesta, Palm Beach Gardens &amp; Juno Beach</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-card" id="quote">
+                    <h3>Request a free quote</h3>
+                    <p class="quote-lede">Tell us about the job, then add your contact details.</p>
+                    <form class="contact-form" id="contactForm" method="post" data-endpoint="https://jupwash-api.dm-6ab.workers.dev/api/contact">
+                        <fieldset class="quote-services">
+                            <legend>What needs cleaning?</legend>
+                            <div class="wash-options">
+                                <label><input type="checkbox" value="driveway" data-wash><span>Driveway</span></label>
+                                <label><input type="checkbox" value="patio" data-wash><span>Patio</span></label>
+                                <label><input type="checkbox" value="pool" data-wash><span>Pool area</span></label>
+                                <label><input type="checkbox" value="house" data-wash><span>House exterior</span></label>
+                                <label><input type="checkbox" value="windows" data-wash><span>Windows</span></label>
+                                <label><input type="checkbox" value="walkway" data-wash><span>Sidewalks</span></label>
+                                <label><input type="checkbox" value="fence" data-wash><span>Fence</span></label>
+                                <label><input type="checkbox" value="residential" data-wash><span>Other areas</span></label>
+                                <label><input type="checkbox" value="solar" data-wash><span>Solar panels</span></label>
+                                <label><input type="checkbox" value="commercial" data-wash><span>Commercial</span></label>
+                                <label><input type="checkbox" value="car" data-wash><span>Car wash</span></label>
+                            </div>
+                            <p class="photo-note" id="scopeNote" aria-live="polite">Select one or more areas or describe the job below.</p>
+                        </fieldset>
+                        <div class="form-group" id="visitGroup">
+                            <label for="visit">Residential visit <span class="opt">(optional)</span></label>
+                            <select id="visit">
+                                <option value="">Help me choose</option>
+                                <option value="half">Half day · up to 5 hours · $495</option>
+                                <option value="full">Full day · up to 10 hours · $995</option>
+                                <option value="year">Yearly plan · two full days · $1,495</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Job details <span class="opt">(optional with a selection)</span></label>
+                            <textarea id="contact-message" name="message" placeholder="e.g. Mildew on the shaded side of our patio" maxlength="3500"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-photos">Add photos <span class="opt">(optional, up to 5)</span></label>
+                            <div class="photo-picker">
+                                <span aria-hidden="true">+ Choose photos</span>
+                                <input type="file" id="contact-photos" accept="image/*" multiple aria-describedby="photoNote">
+                            </div>
+                            <p class="photo-note" id="photoNote" role="status">One wide view and a close-up of any stains are helpful.</p>
+                            <div id="photoList"></div>
+                        </div>
+                        <h4 class="field-heading">Where is the job?</h4>
+                        <div class="quote-row">
+                            <div class="form-group">
+                            <label for="contact-street">Street address</label>
+                            <input type="text" id="contact-street" name="street" placeholder="123 Ocean Way" autocomplete="street-address" maxlength="150" required>
+                        </div>
+                            <div class="form-group">
+                            <label for="contact-town">Town</label>
+                            <select id="contact-town" name="town" autocomplete="address-level2" required>
+                                <option value="">Choose your town</option>
+                                <option>Jupiter</option>
+                                <option>Jupiter Island</option>
+                                <option>Jupiter Inlet Colony</option>
+                                <option>Tequesta</option>
+                                <option>Palm Beach Gardens</option>
+                                <option>Juno Beach</option>
+                                <option value="Other">Somewhere else</option>
+                            </select>
+                        </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-outlet">Outdoor electrical outlet? <span class="opt">(we can bring battery power)</span></label>
+                            <select id="contact-outlet" name="outlet">
+                                <option value="">Not sure</option>
+                                <option value="yes">Yes, there's an outdoor outlet</option>
+                                <option value="no">No outdoor outlet</option>
+                            </select>
+                        </div>
+                        <h4 class="field-heading">How can we reach you?</h4>
+                        <div class="form-group">
+                            <label for="contact-name">Your name</label>
+                            <input type="text" id="contact-name" name="name" placeholder="John Smith" autocomplete="name" maxlength="100" required>
+                        </div>
+                        <p class="form-hint" id="replyHint">Enter a phone number or an email address. One is enough.</p>
+                        <div class="quote-row">
+                            <div class="form-group">
+                            <label for="contact-phone">Phone</label>
+                            <input type="tel" id="contact-phone" name="phone" placeholder="(561) 555-0123" autocomplete="tel" maxlength="40" aria-describedby="replyHint">
+                        </div>
+                            <div class="form-group">
+                            <label for="contact-email">Email</label>
+                            <input type="email" id="contact-email" name="email" placeholder="john@example.com" autocomplete="email" maxlength="200" aria-describedby="replyHint">
+                        </div>
+                        </div>
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="contact-website">Website</label>
+                            <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+                        <div class="sms-consent">
+                            <input type="checkbox" id="contact-sms-consent" name="sms_consent" value="yes">
+                            <label for="contact-sms-consent">I agree to receive appointment and service texts from Jupiter Power Wash at the number provided. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">SMS Terms</a>.</label>
+                        </div>
+                        <div id="contactTurnstile" class="turnstile-box"></div>
+                        <noscript>Please call <a href="tel:+15615327120">561.532.7120</a> or <a href="sms:+15615327120">text a photo</a> to request an estimate.</noscript>
+                        <button type="submit" disabled class="btn-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            Request my free quote
+                        </button>
+                        <div class="form-status" id="formStatus" tabindex="-1" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Questions</span>
+                <h2 class="section-title">Power Washing FAQ</h2>
+                <p class="section-subtitle">Straight answers about pricing, solar panels and how we work in Jupiter, Jupiter Island, Jupiter Inlet Colony, Tequesta, Palm Beach Gardens and Juno Beach.</p>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary><h3>How much does power washing cost in Jupiter, FL?</h3></summary>
+                    <p>Two prices: $495 for a half day (up to 5 hours) or $995 for a full day (up to 10 hours) of full-service power washing. Text us a photo of what you want cleaned and we'll tell you up front which one it is. No surprise add-ons.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>Is pressure washing the same as power washing?</h3></summary>
+                    <p>Most people use the two names for the same job: cleaning outdoor surfaces with high-pressure water. We do both under the same two prices, $495 for a half day or $995 for a full day. We use quiet electric pressure washers with Simple Green cleaners, and if stubborn black mildew needs a gentler, diluted soft-wash treatment, we tell you first.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>How do I get a free estimate?</h3></summary>
+                    <p>Text a photo of what needs cleaning, plus your street address, to 561.532.7120 &mdash; or use the contact form on this page. We'll reply with half day or full day. Estimates are free.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>What areas do you serve?</h3></summary>
+                    <p>Jupiter, Jupiter Island, Jupiter Inlet Colony, Tequesta, Palm Beach Gardens and Juno Beach, Florida.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>What do you clean?</h3></summary>
+                    <p>Single-story home exteriors (stucco walls, hurricane shutters, windows and doors), concrete and brick-paver driveways, patios, pool areas and pool decks, sidewalks, fences, exterior window cleaning (single-story homes), and solar panels on single-story homes. For businesses: retail walkways, storefronts and office sidewalks. We also bring a mobile car wash to homes and businesses: power washed on site and hand dried.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>What cleaners do you use?</h3></summary>
+                    <p>Best-in-class Simple Green cleaners picked for Florida: Simple Green Oxy Solve House &amp; Siding (EPA Safer Choice certified, biodegradable) for stucco, shutters, windows and doors; Simple Green Oxy Solve Concrete &amp; Driveway for driveways, pavers and pool decks; and a full fresh-water rinse to take off salt film near the coast. We use Simple Green on every job. We soak your plants before and rinse them after. Really stubborn black mildew sometimes needs a stronger, diluted soft-wash treatment; we'll tell you first. <a href="#cleaners">More about our cleaners</a>.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>How much does solar panel cleaning cost?</h3></summary>
+                    <p>$995 flat for a one-time clean &mdash; a full day with a two-person crew and full top coverage. Our yearly plan is $1,795 for two cleanings a year, which saves $195. Solar cleaning is done on Saturdays. We're closed Sundays.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>How do you clean solar panels?</h3></summary>
+                    <p>By hand, in four steps: we pre-soak the panels, hand wash them, hand wipe and clean each panel, then finish with an after-clean treatment.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>Do you work on two-story homes?</h3></summary>
+                    <p>No. House washing and solar panel cleaning are for single-story homes only. Solar is done on metal or shingle roofs.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>How often should solar panels be cleaned in Florida?</h3></summary>
+                    <p>Every 6 to 12 months. Dust, pollen, salt air and bird droppings build up into a film that blocks sunlight, and rain doesn't wash it off.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>Do you need power at my house?</h3></summary>
+                    <p>Our pressure washers are electric, so we use an outdoor electrical outlet. No outlet, or a spot the cord can't reach? We bring our own charged battery power stations. Silent, no gas.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>How do I pay?</h3></summary>
+                    <p>Payment is collected on the day of the job &mdash; cash, check or card. No online prepayment.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work illustrations -->
     <section id="work" class="work" aria-labelledby="workHeading">
         <div class="section-container">
             <div class="section-header">
@@ -679,17 +790,17 @@
         </div>
     </section>
 
-    <!-- Solar Panel Cleaning -->
+    <!-- Clean Report -->
     <section id="clean-report" class="cr-promo" aria-labelledby="crHeading">
         <div class="section-container cr-promo-grid">
             <div>
                 <span class="section-label">New &middot; The Clean Report</span>
                 <h2 class="section-title" id="crHeading">Your clean, documented.</h2>
-                <p class="section-subtitle">We're rolling out the Clean Report: one page on your phone with your property, before and after photos, time in and time out, and what we cleaned.</p>
+                <p class="section-subtitle">See a sample of the one-page visit summary. The sample images are illustrations. Your report lists the work completed and the crew’s notes.</p>
                 <ul class="price-list">
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Time in, time out, and what we cleaned</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Before and after photos of your property</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>When to rebook, before the mildew comes back</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>What we cleaned and the times recorded by the crew</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Crew notes on the areas treated</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>A suggested month for your next visit</li>
                 </ul>
                 <div class="hero-ctas cr-promo-ctas"><a href="/clean-report" class="btn-primary">See a sample report</a></div>
             </div>
@@ -874,7 +985,7 @@
                     <img src="images/jupwash-owners.jpg" width="1000" height="946" alt="The Jupiter Power Wash owners on the beach in Jupiter, FL" loading="lazy" decoding="async">
                     <div class="about-badge">
                         <span class="about-badge-number">100%</span>
-                        <span class="about-badge-text">Satisfaction<br>Guaranteed</span>
+                        <span class="about-badge-text">Electric<br>equipment</span>
                     </div>
                 </div>
                 <div class="about-content">
@@ -942,7 +1053,7 @@
             <div class="section-header">
                 <span class="section-label">Free Estimates</span>
                 <h2 class="section-title">Ready for a Free Estimate?</h2>
-                <p class="section-subtitle">No calendars, no online booking - just give us a call and we'll take care of the rest.</p>
+                <p class="section-subtitle">Call us to discuss your property. We’ll confirm the scope and arrange your visit together.</p>
             </div>
             <div class="booking-card">
                 <a href="tel:+15615327120" class="call-cta-number">
@@ -950,99 +1061,6 @@
                     561.532.7120
                 </a>
                 <p class="call-cta-sub">Call, or text a photo of what needs cleaning &mdash; we'll tell you half day ($495) or full day ($995).</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="section-container">
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <span class="section-label">Get in Touch</span>
-                    <h2>Contact Us</h2>
-                    <p>Have questions? Need a custom quote? We're here to help. Reach out and let's talk about how we can make your property shine.</p>
-                    <div class="contact-methods">
-                        <div class="contact-method">
-                            <div class="contact-method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-                            <div class="contact-method-text"><h4>Phone</h4><a href="tel:+15615327120">561.532.7120</a></div>
-                        </div>
-                        <div class="contact-method">
-                            <div class="contact-method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-                            <div class="contact-method-text"><h4>Email</h4><a href="mailto:cleanit@jupiterpowerwash.com">cleanit@jupiterpowerwash.com</a></div>
-                        </div>
-                        <div class="contact-method">
-                            <div class="contact-method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-                            <div class="contact-method-text"><h4>Service Area</h4><p>Jupiter, Jupiter Island, Jupiter Inlet Colony, Tequesta, Palm Beach Gardens &amp; Juno Beach</p></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-form-card">
-                    <h3>Send Us a Message</h3>
-                    <form class="contact-form" id="contactForm">
-                        <div class="form-group">
-                            <label for="contact-name">Your Name</label>
-                            <input type="text" id="contact-name" name="name" placeholder="John Smith" autocomplete="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="contact-email">Email Address</label>
-                            <input type="email" id="contact-email" name="email" placeholder="john@example.com" autocomplete="email">
-                        </div>
-                        <div class="form-group">
-                            <label for="contact-phone">Phone Number <span class="opt">(fastest way to reach you)</span></label>
-                            <input type="tel" id="contact-phone" name="phone" placeholder="(561) 555-0123" autocomplete="tel">
-                        </div>
-                        <div class="form-group">
-                            <label for="contact-street">Street address <span class="opt">(where the job is)</span></label>
-                            <input type="text" id="contact-street" name="street" placeholder="123 Ocean Way" autocomplete="street-address" maxlength="150" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="contact-town">Town</label>
-                            <select id="contact-town" name="town" required>
-                                <option value="">Choose your town</option>
-                                <option>Jupiter</option>
-                                <option>Jupiter Island</option>
-                                <option>Jupiter Inlet Colony</option>
-                                <option>Tequesta</option>
-                                <option>Palm Beach Gardens</option>
-                                <option>Juno Beach</option>
-                                <option value="Other">Somewhere else</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="contact-outlet">Outdoor electrical outlet? <span class="opt">(our washers are electric)</span></label>
-                            <select id="contact-outlet" name="outlet">
-                                <option value="">Not sure</option>
-                                <option value="yes">Yes, there's an outdoor outlet</option>
-                                <option value="no">No outdoor outlet</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="contact-photos">Photos <span class="opt">(optional, up to 5)</span></label>
-                            <input type="file" id="contact-photos" accept="image/*" multiple>
-                            <p class="photo-note" id="photoNote">A photo of what needs cleaning lets us tell you half day or full day.</p>
-                        </div>
-                        <div class="hp-field" aria-hidden="true">
-                            <label for="contact-website">Website</label>
-                            <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
-                        </div>
-                        <p class="form-hint">Leave an email or a phone number so we can get back to you.</p>
-                        <div class="form-group">
-                            <label for="contact-message">Message</label>
-                            <textarea id="contact-message" name="message" placeholder="What would you like cleaned? (driveway, patio, pool deck...)" maxlength="4000" required></textarea>
-                        </div>
-                        <div class="sms-consent">
-                            <input type="checkbox" id="contact-sms-consent" name="sms_consent" value="yes">
-                            <label for="contact-sms-consent">I agree to receive appointment and service texts from Jupiter Power Wash at the number provided. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">SMS Terms</a>.</label>
-                        </div>
-                        <div id="contactTurnstile" class="turnstile-box"></div>
-                        <button type="submit" class="btn-primary">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                            Send Message
-                        </button>
-                        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-                    </form>
-                </div>
             </div>
         </div>
     </section>
@@ -1066,7 +1084,7 @@
         <div class="container">
             <span class="section-label">Reviews</span>
             <h2 class="section-title">What Our Customers Say</h2>
-            <p class="section-subtitle">Real reviews from our Jupiter neighbors</p>
+            <p class="section-subtitle">What neighbors shared about their visits</p>
             <div class="testimonial-grid">
                 <div class="testimonial-card">
                     <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
@@ -1083,67 +1101,6 @@
                     <p class="testimonial-text">"We've used several pressure washing services over the years, but Jupiter Power Wash is hands down the best. They cleaned our house exterior and it looks like we just repainted. Professional, punctual, and great attention to detail."</p>
                     <div class="testimonial-author"><span class="author-name">Jennifer M.</span><span class="author-location">Tequesta, FL</span></div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="faq">
-        <div class="section-container">
-            <div class="section-header">
-                <span class="section-label">Questions</span>
-                <h2 class="section-title">Power Washing FAQ</h2>
-                <p class="section-subtitle">Straight answers about pricing, solar panels and how we work in Jupiter, Jupiter Island, Jupiter Inlet Colony, Tequesta, Palm Beach Gardens and Juno Beach.</p>
-            </div>
-            <div class="faq-list">
-                <details class="faq-item">
-                    <summary><h3>How much does power washing cost in Jupiter, FL?</h3></summary>
-                    <p>Two prices: $495 for a half day (up to 5 hours) or $995 for a full day (up to 10 hours) of full-service power washing. Text us a photo of what you want cleaned and we'll tell you up front which one it is. No surprise add-ons.</p>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>Is pressure washing the same as power washing?</h3></summary>
-                    <p>Most people use the two names for the same job: cleaning outdoor surfaces with high-pressure water. We do both under the same two prices, $495 for a half day or $995 for a full day. We use quiet electric pressure washers with Simple Green cleaners, and if stubborn black mildew needs a gentler, diluted soft-wash treatment, we tell you first.</p>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>How do I get a free estimate?</h3></summary>
-                    <p>Text a photo of what needs cleaning, plus your street address, to 561.532.7120 &mdash; or use the contact form on this page. We'll reply with half day or full day. Estimates are free.</p>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>What areas do you serve?</h3></summary>
-                    <p>Jupiter, Jupiter Island, Jupiter Inlet Colony, Tequesta, Palm Beach Gardens and Juno Beach, Florida.</p>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>What do you clean?</h3></summary>
-                    <p>Single-story home exteriors (stucco walls, hurricane shutters, windows and doors), concrete and brick-paver driveways, patios, pool areas and pool decks, sidewalks, fences, exterior window cleaning (single-story homes), and solar panels on single-story homes. For businesses: retail walkways, storefronts and office sidewalks. We also bring a mobile car wash to homes and businesses: power washed on site and hand dried.</p>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>What cleaners do you use?</h3></summary>
-                    <p>Best-in-class Simple Green cleaners picked for Florida: Simple Green Oxy Solve House &amp; Siding (EPA Safer Choice certified, biodegradable) for stucco, shutters, windows and doors; Simple Green Oxy Solve Concrete &amp; Driveway for driveways, pavers and pool decks; and a full fresh-water rinse to take off salt film near the coast. We use Simple Green on every job. We soak your plants before and rinse them after. Really stubborn black mildew sometimes needs a stronger, diluted soft-wash treatment; we'll tell you first. <a href="#cleaners">More about our cleaners</a>.</p>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>How much does solar panel cleaning cost?</h3></summary>
-                    <p>$995 flat for a one-time clean &mdash; a full day with a two-person crew and full top coverage. Our yearly plan is $1,795 for two cleanings a year, which saves $195. Solar cleaning is done on Saturdays. We're closed Sundays.</p>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>How do you clean solar panels?</h3></summary>
-                    <p>By hand, in four steps: we pre-soak the panels, hand wash them, hand wipe and clean each panel, then finish with an after-clean treatment.</p>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>Do you work on two-story homes?</h3></summary>
-                    <p>No. House washing and solar panel cleaning are for single-story homes only. Solar is done on metal or shingle roofs.</p>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>How often should solar panels be cleaned in Florida?</h3></summary>
-                    <p>Every 6 to 12 months. Dust, pollen, salt air and bird droppings build up into a film that blocks sunlight, and rain doesn't wash it off.</p>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>Do you need power at my house?</h3></summary>
-                    <p>Our pressure washers are electric, so we use an outdoor electrical outlet. No outlet, or a spot the cord can't reach? We bring our own charged battery power stations. Silent, no gas.</p>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>How do I pay?</h3></summary>
-                    <p>Payment is collected on the day of the job &mdash; cash, check or card. No online prepayment.</p>
-                </details>
             </div>
         </div>
     </section>
@@ -1172,7 +1129,7 @@
         <div class="footer-container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="#" class="logo" aria-label="Jupiter Power Wash home">
+                    <a href="#main" class="logo" aria-label="Jupiter Power Wash home">
                         <img src="images/brand/jpw-lockup-horizontal-reversed.svg" alt="Jupiter Power Wash" class="logo-icon-footer" width="564" height="160" loading="lazy">
                     </a>
                     <p><em>"Powering Clean, One Wash at a Time &ndash; Your Property, Our Priority"</em></p>
@@ -1220,168 +1177,25 @@
         </div>
     </footer>
 
-    <script src="/js/splash.js?v=2162699526" defer></script>
+    <script src="/js/splash.js?v=58867b6117" defer></script>
 
+    <script src="/js/navigation.js?v=9ea9e81ec8" defer></script>
+    <script src="/js/quote.js?v=54d4c9fff8" defer></script>
     <script>
-        // Referral Code Copy
-        function copyReferral() {
-            if (navigator.clipboard) navigator.clipboard.writeText('JUPFRIEND50').catch(() => {});
+        document.getElementById('contactForm').addEventListener('quote:accepted', () => {
+            if (window.jpwTrack) window.jpwTrack('lead_submit');
+        });
+        async function copyReferral() {
             const btn = document.querySelector('.referral-code button');
-            btn.textContent = 'Copied!';
-            setTimeout(() => btn.textContent = 'Copy', 2000);
-        }
-
-        // Form Submissions
-        // API endpoint for form submissions
-        const API_URL = 'https://jupwash-api.dm-6ab.workers.dev';
-
-        const contactForm = document.getElementById('contactForm');
-        const formStatus = document.getElementById('formStatus');
-        const CALL_LINK = '<a href="tel:+15615327120">561.532.7120</a>';
-
-        function escapeHtml(t) {
-            return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        }
-
-        function showFormStatus(kind, html) {
-            formStatus.className = 'form-status ' + kind;
-            formStatus.innerHTML = html;
-        }
-
-        const photoInput = document.getElementById('contact-photos');
-        const photoNote = document.getElementById('photoNote');
-        const MAX_PHOTOS = 5;
-
-        photoInput.addEventListener('change', () => {
-            const n = photoInput.files.length;
-            if (n > MAX_PHOTOS) {
-                photoNote.textContent = `Up to ${MAX_PHOTOS} photos please - the first ${MAX_PHOTOS} will be sent.`;
-            } else if (n) {
-                photoNote.textContent = `${n} photo${n > 1 ? 's' : ''} ready to send.`;
-            } else {
-                photoNote.textContent = 'A photo of what needs cleaning lets us tell you half day or full day.';
-            }
-        });
-
-        // Shrink each photo in the browser (max 1600px JPEG) so uploads are fast on cell data.
-        function shrinkPhoto(file) {
-            return new Promise((resolve, reject) => {
-                const url = URL.createObjectURL(file);
-                const img = new Image();
-                img.onload = () => {
-                    const scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
-                    const canvas = document.createElement('canvas');
-                    canvas.width = Math.round(img.naturalWidth * scale);
-                    canvas.height = Math.round(img.naturalHeight * scale);
-                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                    URL.revokeObjectURL(url);
-                    const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
-                    const base = (file.name || 'photo').replace(/\.[^.]+$/, '').replace(/[^\w.-]+/g, '_').slice(0, 60) || 'photo';
-                    resolve({ filename: base + '.jpg', content: dataUrl.split(',')[1] });
-                };
-                img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('unreadable image')); };
-                img.src = url;
-            });
-        }
-
-        async function collectPhotos() {
-            const files = Array.from(photoInput.files).slice(0, MAX_PHOTOS);
-            const photos = [];
-            let skipped = 0;
-            for (const f of files) {
-                try { photos.push(await shrinkPhoto(f)); } catch (_) { skipped++; }
-            }
-            return { photos, skipped };
-        }
-
-        contactForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const form = e.target;
-            const submitBtn = form.querySelector('button[type="submit"]');
-            const originalText = submitBtn.innerHTML;
-            const data = Object.fromEntries(new FormData(form));
-
-            if (!data.email.trim() && !data.phone.trim()) {
-                showFormStatus('err', 'Please leave an email or a phone number so we can get back to you.');
-                return;
-            }
-
-            const tsToken = (window.turnstile && window.contactTurnstileId !== null)
-                ? window.turnstile.getResponse(window.contactTurnstileId) : '';
-            if (!tsToken) {
-                showFormStatus('err', "One second, we're finishing a quick security check. Try again in a moment, or call or text " + CALL_LINK + '.');
-                return;
-            }
-            data['cf-turnstile-response'] = tsToken;
-
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<svg class="spinner" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 70" style="animation: spin 1s linear infinite;"/></svg> Sending...';
-            formStatus.className = 'form-status';
-
             try {
-                const { photos, skipped } = await collectPhotos();
-                data.photos = photos;
-                if (skipped) data.message += `\n\n(${skipped} photo(s) couldn't be read by the browser and weren't attached.)`;
-                const response = await fetch(`${API_URL}/api/contact`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data),
-                });
-                let result = {};
-                try { result = await response.json(); } catch (_) {}
-
-                if (response.ok && result.success) {
-                    form.reset();
-                    photoInput.dispatchEvent(new Event('change'));
-                    if (window.jpwTrack) window.jpwTrack('lead_submit');
-                    showFormStatus('ok', "Thanks! Your message is in. We'll get back to you soon. Need it faster? Call or text " + CALL_LINK + '.');
-                } else if (response.status === 403) {
-                    showFormStatus('err', "The security check didn't go through. Please try again, or call or text " + CALL_LINK + '.');
-                } else {
-                    const msg = response.status === 400 && result.error
-                        ? escapeHtml(result.error) + ' Or call or text ' + CALL_LINK + '.'
-                        : "Sorry, your message didn't go through. Please call or text " + CALL_LINK + ' and we\'ll take care of you.';
-                    showFormStatus('err', msg);
-                }
-            } catch (error) {
-                showFormStatus('err', "Sorry, we couldn't send that (connection problem). Please call or text " + CALL_LINK + '.');
+                await navigator.clipboard.writeText('JUPFRIEND50');
+                btn.textContent = 'Copied!';
+            } catch {
+                btn.textContent = 'Select the code to copy';
             }
-
-            // Turnstile tokens are single-use: get a fresh one before any retry.
-            if (window.turnstile && window.contactTurnstileId !== null) {
-                window.turnstile.reset(window.contactTurnstileId);
-            }
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalText;
-        });
-
-        // Mobile menu
-        const navLinks = document.getElementById('navLinks');
-        const menuBtn = document.querySelector('.mobile-menu-btn');
-        menuBtn.addEventListener('click', () => {
-            const open = navLinks.classList.toggle('open');
-            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-
-        // Smooth scroll for navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const href = this.getAttribute('href');
-                e.preventDefault();
-                navLinks.classList.remove('open');
-                menuBtn.setAttribute('aria-expanded', 'false');
-                if (href === '#') {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                    return;
-                }
-                const target = document.querySelector(href);
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-
+            setTimeout(() => btn.textContent = 'Copy', 3000);
+        }
     </script>
-    <script src="/js/track.js?v=0b5e316001" defer></script>
+    <script src="/js/track.js?v=ad4c4c65dc" defer></script>
 </body>
 </html>

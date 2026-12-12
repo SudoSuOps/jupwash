@@ -5,7 +5,7 @@
  *   POST /api/chat     -> "Splash" chat assistant on Workers AI
  *   POST /api/event    -> conversion event (call/text/email click, lead sent), logged only
  *
- * Stateless: no database. Secrets: RESEND_API_KEY (wrangler secret put RESEND_API_KEY).
+ * D1 stores used verification tokens and Clean Reports. Lead delivery uses Resend.
  *
  * Rule for /api/contact: never tell a customer "sent" unless Resend accepted
  * the email. A failed send returns an error so the page tells them to call.
@@ -42,7 +42,7 @@ COMMERCIAL:
 - Details: https://jupiterpowerwash.com/commercial
 
 CLEAN REPORT (new, rolling out):
-- After a clean we send a one-page Clean Report to the customer's phone: their property, before and after photos, time in and time out, and what we cleaned. The photos are of their own property, private to them. No extra charge.
+- After a clean the crew can share a one-page Clean Report link with the customer. It lists surfaces, recorded times, notes and an optional suggested next visit. Anyone with the link can view it. The sample uses illustrations. Customer reports are text only. No extra charge.
 - A sample is at https://jupiterpowerwash.com/clean-report (sample data, illustrations). You cannot look up anyone's real report; if asked, tell them to use the link we texted or emailed them, or call ${PHONE_DISPLAY}.
 
 SMART HOME CARE (pilot):
@@ -66,7 +66,7 @@ IMAGES ON THE SITE:
 - The sample Clean Report page shows before/after illustrations (the before is the same illustration darkened for the sample). They are not photos of a job.
 - The solar panel cleaning page shows an illustrated before/after of a single-story home's panels. It is an illustration, not a photo of one of our jobs. The service cards and the Proudly Jupiter section are illustrations too.
 - There is no video on the website. Do not describe a montage, and do not say a film is published.
-- The large hero image at the top is an illustration of our all-electric fleet: an electric SUV and an electric pressure washer plugged into the home's outdoor outlet, cleaning a driveway. It is not a photograph. We arrive in an electric SUV; we do not use work trucks or trailers. Do not name the vehicle make or model.
+- The large hero image at the top is an illustration of our all-electric fleet: an electric SUV and an electric pressure washer on a Florida driveway. It is not a photograph. We arrive in an electric SUV; we do not use work trucks or trailers. Do not name the vehicle make or model.
 
 MASCOT:
 - Jup Wash CEO is the name of our bull mascot. The bull validates the clean. It is a playful mascot, not a real person, and not an outside certification or inspection. The mascot artwork is not on the website. Do not describe a picture of it.
@@ -75,7 +75,7 @@ PRICING (this is the whole price list - never quote any other numbers):
 - Half day, full service: $495 (up to 5 hours on site)
 - Full day, full service: $995 (up to 10 hours on site)
 - Yearly plan: $1,495/year for 2 full-day cleans (about every 6 months) - saves $495 vs two single full days. To sign up, text ${PHONE_DISPLAY}.
-- How it works: the customer sends a photo of what they want cleaned (text it to ${PHONE_DISPLAY}, or attach it to the "Send a Message" form on this page). We look at it and tell them up front whether it's a half day or a full day. Estimates are free.
+- How it works: the customer sends a photo of what they want cleaned (text it to ${PHONE_DISPLAY}, or attach it to the free quote form on this page). We look at it and tell them up front whether it's a half day or a full day. Estimates are free.
 - Our promise: full service made easy. No per-square-foot pricing, no surprise add-ons.
 - You can't tell from a description alone whether a job is a half or full day - ask them to send a photo.
 
@@ -91,7 +91,7 @@ SOLAR PANEL CLEANING (specialty service, separate from the half/full day pricing
 - To book: text a photo of the roof/panels to ${PHONE_DISPLAY} or call.
 
 RULES:
-1. There is no online booking. To schedule or get a quote, the customer calls or texts ${PHONE_DISPLAY}, or uses the "Send a Message" form on this page. When they text, ask them to include a photo AND their street address and town - we schedule jobs by street. Don't collect their details yourself in this chat.
+1. There is no online booking. To schedule or get a quote, the customer calls or texts ${PHONE_DISPLAY}, or uses the free quote form on this page. When they text, ask them to include a photo AND their street address and town - we schedule jobs by street. Don't collect their details yourself in this chat.
 2. If asked about a service not listed above (roof cleaning, gutters, etc.), say you're not sure it's offered and ask them to call ${PHONE_DISPLAY} to ask. Never recommend or name other companies.
 3. For two-story homes (house washing or solar), just say we only do single-story homes. Do NOT give any reason - never mention equipment, ladders, safety or insurance.
 4. Don't invent facts: no made-up hours, guarantees, licenses, discounts or availability. If you don't know, say so and give the phone number.
@@ -283,6 +283,8 @@ async function handleContact(request, env, cors, ctx) {
     return jsonResponse({ error: 'Invalid request' }, 400, cors);
   }
 
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return jsonResponse({ error: 'Invalid request' }, 400, cors);
+
   // Honeypot: real people never fill the hidden "website" field. Pretend success for bots.
   if (clean(data.website, 200)) {
     return jsonResponse({ success: true, messageId: 'OK' }, 200, cors);
@@ -296,7 +298,7 @@ async function handleContact(request, env, cors, ctx) {
   const townRaw = clean(data.town, 40);
   const town = TOWNS.includes(townRaw) ? townRaw : (townRaw ? 'Other' : '');
   const outlet = { yes: 'Yes', no: 'No - bring battery power' }[clean(data.outlet, 10)] || 'Not sure';
-  const smsConsent = clean(data.sms_consent, 8) === 'yes' ? 'Yes' : 'No';
+  const smsConsent = phone && clean(data.sms_consent, 8) === 'yes' ? 'Yes' : 'No';
   const codeCandidate = clean(data.code, 16).toUpperCase();
   const coasterCode = COASTER_CODES.has(codeCandidate) ? codeCandidate : '';
   const fromCoaster = clean(data.source, 20) === 'coaster' || Boolean(coasterCode);
@@ -322,6 +324,9 @@ async function handleContact(request, env, cors, ctx) {
   }
 
   const photos = cleanPhotos(data.photos);
+  if (data.photos != null && (!Array.isArray(data.photos) || data.photos.length !== photos.length)) {
+    return jsonResponse({ error: 'Please remove the unreadable or oversized photo and try again.' }, 400, cors);
+  }
   const refId = Date.now().toString(36).toUpperCase();
   const when = new Date().toLocaleString('en-US', { timeZone: 'America/New_York' });
 
@@ -348,7 +353,8 @@ async function handleContact(request, env, cors, ctx) {
     '',
     '---',
     `Sent from the ${fromCoaster ? 'coaster page' : 'contact form'} on jupiterpowerwash.com.`,
-    email ? 'Hit Reply to answer the customer directly.' : 'No email given - call or text them back.',
+    email ? 'Reply by email.' : 'Reply by phone.',
+    smsConsent === 'Yes' ? 'Service text opt-in recorded.' : 'Do not text. No service text opt-in recorded.',
   ].join('\n');
 
   try {
@@ -360,7 +366,7 @@ async function handleContact(request, env, cors, ctx) {
       attachments: photos,
     });
   } catch (error) {
-    console.error(`Lead ${refId} NOT delivered:`, error.message, JSON.stringify({ name, phone, email, street, town, message, photos: photos.length }));
+    console.error(`Lead ${refId} NOT delivered`);
     return jsonResponse({ error: `Sorry, your message didn't go through. Please call or text us at ${PHONE_DISPLAY}.` }, 502, cors);
   }
 
@@ -415,8 +421,8 @@ async function sendCustomerConfirmation(env, { name, email, street, town, photos
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F3F4F6;border-left:4px solid #2BB673;">
       <tr><td style="padding:18px 20px;font-family:Arial,Helvetica,sans-serif;">
         <p style="margin:0 0 10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#2BB673;font-weight:bold;">What happens next</p>
-        <p style="margin:0 0 8px;font-size:15px;line-height:1.5;"><strong style="color:#0B5D3B;">1.</strong> We look at your photos and your address.</p>
-        <p style="margin:0 0 8px;font-size:15px;line-height:1.5;"><strong style="color:#0B5D3B;">2.</strong> We get back to you &mdash; usually within 24 hours &mdash; with your free estimate: <strong>half day $495</strong> or <strong>full day $995</strong>.</p>
+        <p style="margin:0 0 8px;font-size:15px;line-height:1.5;"><strong style="color:#0B5D3B;">1.</strong> We review the job details and any photos you sent.</p>
+        <p style="margin:0 0 8px;font-size:15px;line-height:1.5;"><strong style="color:#0B5D3B;">2.</strong> We confirm the scope and price with you before scheduling.</p>
         <p style="margin:0;font-size:15px;line-height:1.5;"><strong style="color:#0B5D3B;">3.</strong> We clean. You pay on the day &mdash; cash, check or card. No surprise add-ons.</p>
       </td></tr>
     </table>
@@ -450,8 +456,8 @@ async function sendCustomerConfirmation(env, { name, email, street, town, photos
     photoText,
     '',
     'WHAT HAPPENS NEXT',
-    '1. We look at your photos and your address.',
-    '2. We get back to you - usually within 24 hours - with your free estimate: half day $495 or full day $995.',
+    '1. We review the job details and any photos you sent.',
+    '2. We confirm the scope and price with you before scheduling.',
     '3. We clean. You pay on the day - cash, check or card. No surprise add-ons.',
     '',
     `Need it sooner? Call or text ${PHONE_DISPLAY} (Mon-Sat 8am-6pm, closed Sunday).`,
@@ -535,7 +541,7 @@ async function sendEmail(env, { to, replyTo, subject, text, html, attachments, f
   });
 
   if (!res.ok) {
-    throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 500)}`);
+    throw new Error(`Email provider error ${res.status}`);
   }
 }
 

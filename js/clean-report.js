@@ -87,7 +87,7 @@
     var brand = el('div', 'cr-brand');
     var logo = el('img'); logo.src = '/images/brand/jpw-roundel.svg'; logo.alt = ''; logo.width = 64; logo.height = 64;
     var bt = el('div');
-    add(bt, el('div', 'cr-kicker', 'Jupiter Power Wash'), el('h1', 'cr-title', 'Clean Report'));
+    add(bt, el('div', 'cr-kicker', 'Jupiter Power Wash'), el(data.sample ? 'h2' : 'h1', 'cr-title', 'Clean Report'));
     add(brand, logo, bt);
     var meta = el('div', 'cr-head-meta');
     if (data.sample) meta.appendChild(el('span', 'cr-badge', 'Sample report'));

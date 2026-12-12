@@ -10,7 +10,7 @@
   function source() {
     try {
       var s = new URLSearchParams(location.search).get('utm_source');
-      if (s && /^[a-z0-9_-]{1,40}$/i.test(s)) sessionStorage.setItem(KEY, s.toLowerCase());
+      if (!sessionStorage.getItem(KEY) && s && /^[a-z0-9_-]{1,40}$/i.test(s)) sessionStorage.setItem(KEY, s.toLowerCase());
       return sessionStorage.getItem(KEY) || '';
     } catch (_) { return ''; }
   }

@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/site.css?v=e953333265">
+    <link rel="stylesheet" href="/css/site.css?v=444fea2a0d">
     <link rel="stylesheet" href="/css/report.css?v=51ad370fc0">
 </head>
 <body>
@@ -39,7 +39,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 561.532.7120
             </a>
-            <a href="/#contact" class="nav-cta">Get a Quote</a>
+            <a href="/#contact" class="nav-cta">Free quote</a>
             <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
@@ -90,7 +90,7 @@
                 </div>
                 <p id="crewMsg" class="crew-msg" role="status"></p>
                 <div id="crewDone" class="crew-done" hidden>
-                    <p><strong>Report saved.</strong> Send this private link to the customer:</p>
+                    <p><strong>Report saved.</strong> Anyone with this link can read the report. Check the recipient before sharing.</p>
                     <input type="text" id="reportLink" readonly>
                     <div class="crew-actions"><button type="button" class="btn-secondary" id="copyBtn">Copy link</button><a class="btn-primary" id="smsBtn" href="#">Text it</a></div>
                 </div>
@@ -149,17 +149,8 @@
             </div>
         </div>
     </footer>
-    <script>
-        (function () {
-            var links = document.getElementById('navLinks');
-            var btn = document.querySelector('.mobile-menu-btn');
-            btn.addEventListener('click', function () {
-                var open = links.classList.toggle('open');
-                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-            });
-        })();
-    </script>
-    <script src="/js/clean-report.js?v=c7228d308d"></script>
+    <script src="/js/navigation.js?v=9ea9e81ec8" defer></script>
+    <script src="/js/clean-report.js?v=c71e8810eb"></script>
     <script>
         (function () {
             var API = 'https://jupwash-api.dm-6ab.workers.dev/api/reports';
@@ -192,15 +183,25 @@
                 if (!r.home) return msg('Enter the home (first name or street).');
                 if (!r.surfaces.length) return msg('Tick at least one surface.');
                 try { if ($('rememberKey').checked) localStorage.setItem(KEY, key); else localStorage.removeItem(KEY); } catch (err) {}
+                $('crewDone').hidden = true;
                 $('saveBtn').disabled = true; msg('Saving…');
+                var snapshot = JSON.stringify(r);
                 fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key }, body: JSON.stringify(r) })
                     .then(function (res) { return res.json().then(function (b) { if (!res.ok) throw new Error(b.error || res.status); return b; }); })
                     .then(function (b) {
+                        if (JSON.stringify(collect()) !== snapshot) {
+                            msg('The previous version was saved. Review your changes and save again for a new link.');
+                            return;
+                        }
                         msg(''); $('crewDone').hidden = false; $('reportLink').value = b.url;
                         $('smsBtn').href = 'sms:?&body=' + encodeURIComponent('Your Jupiter Power Wash Clean Report: ' + b.url);
                     })
                     .catch(function (err) { msg('Not saved: ' + err.message); })
                     .then(function () { $('saveBtn').disabled = false; });
+            });
+            $('crewForm').addEventListener('input', function () {
+                $('crewDone').hidden = true;
+                $('previewWrap').hidden = true;
             });
             $('copyBtn').addEventListener('click', function () {
                 $('reportLink').select();
@@ -208,6 +209,6 @@
             });
         })();
     </script>
-    <script src="/js/track.js?v=0b5e316001" defer></script>
+    <script src="/js/track.js?v=ad4c4c65dc" defer></script>
 </body>
 </html>
