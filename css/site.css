@@ -254,27 +254,21 @@ a.service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg)
 .service-card.wide.home { background: var(--deep); border-color: var(--deep); color: #fff; }
 .service-card.wide.home h3 { color: #fff; }
 .service-card.wide.home p { color: #CFE5D8; }
-.service-card.wide.home .service-icon { background: rgba(43, 182, 115, .18); color: var(--bright); }
 .service-card { overflow: hidden; }
-.service-art { display: block; margin: -28px -28px 10px; background: var(--grey); }
-.service-art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s ease; }
-.service-art-svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; transition: transform .5s ease; }
-.service-card:hover .service-art-svg { transform: scale(1.04); }
+.service-art { display: block; flex-shrink: 0; overflow: hidden; margin: -28px -28px 10px; background: var(--grey); }
+.service-art img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .5s ease; }
 .service-card:hover .service-art img { transform: scale(1.04); }
 .service-card.wide.home { padding: 0; gap: 0; align-items: stretch; }
 .service-card.wide.home > div { padding: 32px 36px; align-self: center; }
 .service-art-wide { flex: 0 0 46%; margin: 0; }
 .service-art-wide img { height: 100%; aspect-ratio: 16 / 10; }
-.service-icon {
-    flex: none; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
-    background: var(--mint); color: var(--deep);
-}
-.service-icon svg { width: 28px; height: 28px; }
+.art-credit { margin: 18px 0 0; color: var(--ink-3); font-size: .87rem; text-align: center; }
 .specialty {
     display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
     color: var(--bright-2); margin-bottom: .2rem;
 }
-.service-card.wide.home .specialty { color: var(--bright); }
+.service-card.wide.home .specialty { color: var(--palmetto); }
+.services-more .specialty { color: var(--deep); }
 
 /* ===== Work photos ===== */
 .work { padding: var(--section) 0; background: #fff; }
@@ -445,8 +439,10 @@ a.service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg)
 /* ===== Booking ===== */
 .booking {
     padding: var(--section) 0; color: #fff;
-    background: linear-gradient(180deg, rgba(5, 48, 31, .78), rgba(5, 48, 31, .62)), url('../images/services/pool-deck-1920w.jpg') center 60% / cover no-repeat;
+    isolation: isolate; background: var(--deep-3);
 }
+.booking-scene { position: absolute; inset: 0; z-index: -1; opacity: .24; }
+.booking-scene img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
 .booking .section-title { color: #fff; }
 .booking .section-subtitle { color: #E2F1E8; }
 .booking .section-label { color: var(--palmetto); }
@@ -550,7 +546,7 @@ a.service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg)
 .gear-inner { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
 .gear-copy p { color: var(--ink-2); max-width: 480px; }
 .gear-art { border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-lg); background: var(--grey); }
-.gear-art img { width: 100%; aspect-ratio: 16 / 17; object-fit: cover; }
+.gear-art img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .gear-copy .btn-primary { margin-top: .6rem; }
 
 /* ===== Footer ===== */
@@ -719,23 +715,27 @@ footer a:hover { color: var(--palmetto); }
 .solar-more a { color: var(--palmetto); font-family: var(--display); font-weight: 700; }
 @media (max-width: 920px) {
     .process { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .comm-grid, .services-more { grid-template-columns: minmax(0, 1fr); }
+    .comm-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (640px < width <= 920px) {
+    .services-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .services-more .service-card:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 48% 1fr; column-gap: 25px; }
+    .services-more .service-card:last-child picture { grid-row: 1 / 5; margin: -28px 0 -28px -28px; }
+    .services-more .service-card:last-child img { height: 100%; }
 }
 @media (max-width: 640px) {
+    .services-more { grid-template-columns: minmax(0, 1fr); }
     .ba-pair, .process, .process.three { grid-template-columns: minmax(0, 1fr); }
-    .car-wash { grid-template-columns: minmax(0, 1fr); }
     .page-hero .hero-ctas > a, .page-cta .hero-ctas > a { flex: 1 1 100%; }
 }
 
-.callout.has-art { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 24px; align-items: center; }
-.callout figure, .car-wash-art { margin: 0; }
-.callout figure img, .car-wash-art img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-sm); }
-.callout figcaption { margin-top: 6px; font-size: .8rem; color: #A9D8BD; }
+.car-wash-art { margin: 0; }
+.car-wash-art img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .car-wash { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); }
 .car-wash-art img { border-radius: var(--radius); box-shadow: var(--shadow-lg); }
 .car-wash-art figcaption { margin-top: 8px; font-size: .85rem; color: var(--ink-3); }
 @media (max-width: 920px) { .work-gallery { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 640px) { .callout.has-art, .car-wash { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .car-wash { grid-template-columns: minmax(0, 1fr); } }
 
 /* Work section: two images, same height */
 .work-duo { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: stretch; }
@@ -820,9 +820,19 @@ footer a:hover { color: var(--palmetto); }
 .page-hero h1 .highlight { color: var(--palmetto); }
 .hood-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(24px, 4vw, 56px); align-items: center; }
 .hood-tag { margin: 0 0 .8rem; font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--palmetto); }
-.hood-art { margin: 0; }
-.hood-art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
-.hood-art figcaption { margin-top: 8px; font-size: .85rem; color: #A9D8BD; }
+.hood-art { position: relative; margin: 0; }
+.hood-art picture {
+    display: block; overflow: hidden;
+    border-radius: 50% 50% var(--radius) var(--radius) / 33% 33% var(--radius) var(--radius);
+    box-shadow: var(--shadow-lg);
+}
+.hood-art::before {
+    content: ''; position: absolute; inset: -7px 8px 7px -8px; pointer-events: none;
+    border: 1px solid #ffda6ebd; border-right: 0; border-bottom: 0;
+    border-radius: 50% 50% var(--radius) var(--radius) / 31% 31% var(--radius) var(--radius);
+}
+.hood-art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.hood-art figcaption { position: absolute; right: 12px; bottom: 10px; color: white; background: #002b1cce; padding: 3px 8px; border-radius: 6px; font-size: .74rem; }
 .hood-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 a.hood-tile { display: block; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
 a.hood-tile:hover, a.hood-tile:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-lg); }

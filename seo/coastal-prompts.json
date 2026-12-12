@@ -1,0 +1,351 @@
+{
+  "reference": "images/brand/jpw-electric-fleet-720.webp",
+  "sharedPrompts": {
+    "property": "Use case: style-transfer, upscale architectural illustration for Jupiter Power Wash.\nUse image 1 as the art direction and the same Florida property. Recompose completely as a new wide landscape shot (3:2 aspect ratio), one edge-to-edge scene, no borders, text, branding or watermarks. Match the polished naturalistic, sunlit South Florida commercial render of the reference, life-like photographic materials with a hint of painterly detail. Clear tropical cyan sky, crisp warm midmorning sun through palms, luminous whites, sparkling reflections, deep emerald greens and just a few pink bougainvillea accents. Clean restrained high-end residential editorial composition. Natural undistorted perspective, real details. Main subject legible in the center 75% for small web cards. No people or pets. Remove the SUV, washer, hoses, logos and droplet from the reference scene unless specifically requested. ",
+    "coast": "Use case: style transfer. Create one edge-to-edge wide horizontal 3:2 coastal landscape illustration of Jupiter, Florida, to run in a series with image 1. Use image 1 as a rendering style, sunlight and color grading reference only. Fresh landscape composition with NO villa, no SUV or equipment, no logos, words, borders, people or graphics. Clear cyan sky with a few white clouds, crisp warm morning sun, natural detail and subtle painterly finish with realistic textures, sparkling tropical turquoise water, lush emerald vegetation. Clean, premium travel editorial style. Top framing palm fronds at one corner. Keep the horizon level and the main subject in the central area for a 16:9 web card crop. ",
+    "neighborhood": "Use case: style transfer. Redraw IMAGE 2 as an upscale, ultra-detailed South Florida residential lifestyle illustration in the same style as IMAGE 1 (sunny Jupiter Power Wash campaign reference). Image 1 is a reference for the light, rendering finish, brand color palette, and meticulous detail ONLY. Use the composition, building type, architecture, viewpoint and subject matter of image 2. Warm white, deep emerald green accents, lush tropical foliage, a little pink bougainvillea and almost photographic surface textures, realistically sharp dappled palm tree shadows and clear cyan sky in late morning sunshine. One clean wide 3:2 landscape scene, suitable for a center 4:3 crop. No vehicles, logos, drops, graphics, people, letters, hoses, pressure washer or text. ",
+    "comparison": "Use case: precise-object-edit, sample service illustration. Image 1 is the exact edit target. Output one landscape 3:2 image, no collage, captions, people or words. Lock lens, framing, colors, architecture, plants, highlights, sun and shadows to the exact original. This is an editorial before illustration, preserve everything other than the specified surface. Change ONLY the following: "
+  },
+  "scenes": {
+    "exterior": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "property",
+      "prompt": "Our HOME EXTERIORS feature. Pull back across the front lawn, slightly three-quarter architectural elevation of the whole cream single-story villa from the reference with terracotta barrel tile roof, arched forest green door, forest green shutters and glass panes. Glossy green ceramic pots, champagne stone steps and neatly trimmed landscaping. Palm fronds entering from top. Elegant uncluttered architecture fills the majority of the picture, no driveway dominating. Strong sunlight, subtle leaf shadows across clean stucco.",
+      "outputs": []
+    },
+    "villa": {
+      "references": [
+        "exterior"
+      ],
+      "prompt": "Precise-object-edit, landscape architectural illustration. Use the reference image, maintaining exactly the sunlit late morning Florida light, terracotta tiles, ivory walls, immaculate landscaping, emerald green shutters and central composition of the upper two thirds of this illustration. Change ONLY the foreground landscape to make the architecture functional. A beautiful broad, pale honey stone paver driveway must extend from the white garage at the left all the way to the bottom left edge. A broad, neat warm stone path must lead from the front steps to join the driveway. Ensure the door has a continuous walkway to driveway, no grass blocking pedestrians or cars, keep a partial bright green lawn at bottom right. No vehicles or people or lettering. 3:2 landscape shot.",
+      "outputs": [
+        "images/coastal/villa-660.webp",
+        "images/coastal/villa-1200.webp"
+      ]
+    },
+    "driveway": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "property",
+      "prompt": "DRIVEWAY is the focus. Close, lower camera aimed diagonally down across the freshly rinsed wet, pale caramel and sand-colored rectangular interlocking pavers in a neat herringbone pattern, broad driveway stretching up to an ivory garage in upper background. Real shallow water catches a broken mirror reflection of the palms, crisp sun and blue sky. Include the reference's matching compact green-and-yellow electric pressure washer neatly parked on the right third with a neat coil of black hose on the ground beside it, no wand or vehicle or lettering. Emphasize precise joints, sunlit wet clean stone texture and the satisfying shine.",
+      "outputs": [
+        "images/coastal/driveway-540.webp",
+        "images/coastal/driveway-960.webp"
+      ]
+    },
+    "patio": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "property",
+      "prompt": "PATIO is the focus. A welcoming outdoor living terrace just behind this same home, seen from the garden looking into a shaded open-sided lanai with French doors, exposed natural wood on the ceiling, white columns. Honey wicker armchairs with cream cushions, forest-green throw pillows and a rounded low coffee table with a tiny vase of yellow flowers, no clutter. Broad sparkling clean light warm shell-stone tiled patio floor fills the lower half, sunlight and broken palm shadows dance across the stone, lush tropical planting at the edges. No pool or driveway.",
+      "outputs": [
+        "images/coastal/patio-540.webp",
+        "images/coastal/patio-960.webp"
+      ]
+    },
+    "cage": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "property",
+      "prompt": "SCREENED POOL DECK, looking AWAY from the house through a Florida pool screen enclosure toward palm trees and hedges. Angled poolside view of spotless cream travertine coping and aqua water at the right, stone deck at left. Slim dark bronze beams tastefully outline the spacious screened lanai, mesh barely visible in sunlight. One white sun lounger with a folded green towel and a ceramic planter of yellow hibiscus at the left edge. Clean spacious landscape with clear palm frond shadows across the bright deck. No buildings or villa facade at all, only the landscaped view through the screens.",
+      "outputs": [
+        "images/coastal/cage-540.webp",
+        "images/coastal/cage-960.webp"
+      ]
+    },
+    "sidewalk": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "property",
+      "prompt": "SIDEWALK in a residential neighborhood of Jupiter Florida. Slightly downward angle emphasizing a broad clean bright concrete sidewalk with neatly spaced expansion joints running out ahead of the viewer past manicured gardens and converging on one vanishing point. Simple grassy parkway with a distinct row of tall slender palm trees at left, green hedge and a few colorful flowers on the right. A quiet residential street to one side. Palm shadows sweep across clean concrete. No gates, no vehicles and no front door in the shot. Frame the scene low enough to focus on the pavement.",
+      "outputs": [
+        "images/coastal/sidewalk-540.webp",
+        "images/coastal/sidewalk-960.webp"
+      ]
+    },
+    "fence": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "property",
+      "prompt": "FENCE is the subject. Medium close view of a freshly washed pristine white Florida vinyl privacy fence with solid closely fitted vertical panels and square capped posts receding to the right in perspective, a side gate with small black fittings. Emerald grasses and a few yellow flowers below, towering palm crowns overhead cast delicate green-tinted leaf shadows across the white vinyl. A little fuchsia bougainvillea spilling over at one end. No garden path or houses, no text. The fence is luminous and bright.",
+      "outputs": [
+        "images/coastal/fence-540.webp",
+        "images/coastal/fence-960.webp"
+      ]
+    },
+    "windows": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "property",
+      "prompt": "WINDOWS. A clean detail shot in a new camera position almost straight-on at a single generous sunlit villa window with deep green louvered open shutters and matching muntins on a warm cream stucco wall. Crisp palm tree and blue sky reflections in the polished, crystal clear glass are the focus. Elegant cream sill. One sparse pink bougainvillea branch over the top left and a bit of glossy green tropical foliage at the bottom frame the window. Quiet and very simple.",
+      "outputs": [
+        "images/coastal/windows-540.webp",
+        "images/coastal/windows-960.webp"
+      ]
+    },
+    "solar-after": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "property",
+      "prompt": "SOLAR PANELS. Architectural photograph-like illustration of a neighboring single-story Jupiter villa, warm ivory stucco, deep green accents. Main subject a pristine navy-black photovoltaic panel array with a neat regular grid mounted flush on a light silver standing-seam METAL roof instead of tile. Camera just above eave level, oblique view along the roofline. Clearly show one array of 8 identical panels two rows of four, fully visible, horizon level, clean shiny reflecting a small amount of sky. Array is large and fills middle half of picture. Small portion of house visible below with shutters. Palms and blue sky in background. No equipment, people or products.",
+      "outputs": [
+        "images/coastal/solar-after-540.webp",
+        "images/coastal/solar-after-1080.webp"
+      ]
+    },
+    "commercial": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "property",
+      "prompt": "COMMERCIAL STOREFRONTS. Transfer the house palette to a luxurious local Florida open-air shopping promenade, no house. Ground-level perspective angled toward a row of elegant boutique storefronts with repeated forest green canvas awnings, warm white stucco columns, simple tall glass windows with palm reflections, a pair of ceramic pots with lush tropical plants. Center the wide, freshly cleaned, sunlit pedestrian sidewalk in the lower half. No writing, shop names, posters or signage, no vehicles.",
+      "outputs": [
+        "images/coastal/commercial-540.webp",
+        "images/coastal/commercial-1080.webp"
+      ]
+    },
+    "car": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "property",
+      "prompt": "MOBILE CAR WASH. A beautifully clean pearl white modern electric SUV exactly as in the reference, very close sunlit three-quarter view from the front driver's side catching palm reflections in windshield. A few jewel-like water droplets on the glossy paint at the end of an exterior wash. Rest one folded, plush bright golden yellow microfiber drying towel on the hood. One green and white bucket on wet paving to one side. A hint of lush villa landscaping behind. No washer, trucks, trailers, license plates, emblems, logos or branding.",
+      "outputs": [
+        "images/coastal/car-540.webp",
+        "images/coastal/car-960.webp"
+      ]
+    },
+    "owner": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp",
+        "images/jobs/owner-waving-illustration-3x4-540w.webp",
+        "images/brand/jpw-roundel-512.png"
+      ],
+      "prompt": "Use case: identity-preserve and style-transfer. Redraw image 2 (waving owner portrait) to fit naturally into the new illustration series using the painterly naturalistic finish of image 1 as art direction. Vertical 3:4 portrait. Image 2 is the identity and pose reference. Preserve his face, age, smile, glasses, salt and pepper hairstyle, beard, build and short-sleeved white tee, one hand giving a friendly natural wave, exactly five fingers, other arm relaxed. Image 3 is the small left chest patch, match the actual roundel with the white droplet on green, small gold border, no additional copy. Position him centrally with nice headroom and the entire hand in frame. Garden in background with creamy white stucco villa, soft palm fronds and a small cluster of pink bougainvillea like image 1, midday sun and soft natural shade on his face. Polished sunny editorial illustration with subtly brushed skin texture like the naturalistic materials and lighting of image 1, avoid heavy outlines, flat cartoon style, or caricature. No vehicles, other people, text, watermarks or borders.",
+      "outputs": [
+        "images/coastal/owner-492.webp",
+        "images/coastal/owner-900.webp"
+      ]
+    },
+    "pool": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "property",
+      "prompt": "POOL AREA. New viewpoint in the garden looking lengthwise across a beautiful, very inviting turquoise residential swimming pool outside the same home, clean pale travertine pool deck occupies the lower right diagonal, two ivory cushioned sun loungers with folded yellow towels under one deep green parasol, water caustics glimmer in the sun. Framing palms, lush manicured hedge with color and a glimpse of covered lanai. No fence, no foreground obstructions. A wide composition suitable for a full bleed banner or a tighter centered landscape card.",
+      "outputs": [
+        "images/coastal/pool-720.webp",
+        "images/coastal/pool-1350.webp"
+      ]
+    },
+    "sensor": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp",
+        "images/homes/ac-leak-sensor-800w.webp"
+      ],
+      "prompt": "Use case: style-transfer. Image 1 is the aesthetic reference and image 2 is the scene to redraw in the naturalistic sunlit commercial illustration style of image 1. Match the second image's composition, scale and subject: a single plain realistic grey air conditioner condenser unit with a black fan grille, on four rubber feet on a clean concrete pad outside an ivory stucco villa, with a small white wireless leak sensor puck resting on the pad in front. Neatly maintained stone walkway on right leading to a turquoise pool among palms. Render crisp warm Florida sunlight, rich emerald green foliage framing the corners, sharp realistic materials, deep green shutters, subtle fuchsia bougainvillea, inviting sunny editorial palette. No people or cars or equipment other than the AC, no brand names, lettering, graphics or text. 3:2 horizontal landscape. Keep the small sensor and entire AC unit visible in the middle 80% of the frame.",
+      "outputs": [
+        "images/coastal/sensor-540.webp",
+        "images/coastal/sensor-960.webp"
+      ]
+    },
+    "taps": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "property",
+      "prompt": "HOSE BIB DETAIL. Bright simple composition on the side of the villa. Medium closeup on a brass outdoor wall faucet with emerald green wheel handle protruding from a cream stucco wall, a single glassy droplet of water hanging from the threads. Close by on the wall a small neatly coiled forest green garden hose sits on a hose hanger, disconnected. Out of focus green tropical garden and pink flowers at right edge. High end editorial product illustration, realistic textures, strong subject hierarchy and beautiful natural bokeh. No text, no people.",
+      "outputs": [
+        "images/coastal/taps-540.webp",
+        "images/coastal/taps-960.webp"
+      ]
+    },
+    "inlet": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "coast",
+      "prompt": "Jupiter Inlet scene from water level in the inlet looking inland towards the historic slender tapering red brick Jupiter lighthouse with black lantern and white railing, rising above a green treeline in the middle distance. Bright blue foreground water, a single small white center-console fishing boat with a delicate curling wake at right. A few dark jetty rocks on the edge. No other towers or buildings.",
+      "outputs": [
+        "images/coastal/inlet-480.webp",
+        "images/coastal/inlet-960.webp"
+      ]
+    },
+    "beach": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "coast",
+      "prompt": "View along the center of a pale weathered timber beach boardwalk passing through low dunes of seagrape and sea oats to a pristine, light sand Atlantic beach and a gentle turquoise surf line beyond. Simple matching timber railings recede to center, crisp shadows, empty beach and open sky.",
+      "outputs": [
+        "images/coastal/beach-480.webp",
+        "images/coastal/beach-840.webp"
+      ]
+    },
+    "harbor": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "coast",
+      "prompt": "Elegant Jupiter Intracoastal Waterway scene with white center console boats docked along a canal, warm wooden docks, one brown pelican perched on a timber piling near the right third, soft silhouettes of Palm Beach County waterfront homes with light stucco, terracotta roofs and rows of gently swaying palms on the far bank, sun dancing on blue-green water.",
+      "outputs": [
+        "images/coastal/harbor-480.webp",
+        "images/coastal/harbor-840.webp"
+      ]
+    },
+    "river": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "coast",
+      "prompt": "The Loxahatchee river landscape. A single beautiful great blue heron with long legs and folded wings standing in the shallow sunlit water toward the left third with its reflection visible. Natural mangrove tree arches and roots on both sides of a calm river curving into pretty tropical trees. Open sky reflected in a silver-blue streak in jade green water. No buildings or boats.",
+      "outputs": [
+        "images/coastal/river-480.webp",
+        "images/coastal/river-840.webp"
+      ]
+    },
+    "crew": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp",
+        "images/brand/jpw-roundel-512.png"
+      ],
+      "prompt": "Use case: product-mockup. An elegant near-square editorial product illustration for the same series as the sunlit Jupiter villa reference image 1. Close overhead still life of a pristine bright white folded cotton crew tee on a honey teak slatted bench on the villa patio, realistic rib knit collar at the top, and the exact printed circular green and gold Jupiter Power Wash logo of image 2 at the center of the shirt. Keep the roundel perfectly faithful, perfectly round, flat on white cotton: J P W and JUPITER, FL in cream with white droplet and fine yellow rings. Logo centered, sharply legible, no other writing. A folded yellow microfiber cloth peeking out under the white T-shirt with a neatly rolled emerald green towel to the right. Tropical sunshine, soft palm frond shadows on warm wood around the edges and a few bright green palm leaves at one corner only. Calm simple premium resort quality. No people, no vehicles or watermarks. One full-bleed scene. No illustration border.",
+      "outputs": [
+        "images/coastal/crew-540.webp",
+        "images/coastal/crew-960.webp"
+      ]
+    },
+    "solar-before": {
+      "references": [
+        "solar-after"
+      ],
+      "prefix": "comparison",
+      "prompt": "Add a visible layer of dry cream-brown dust, light yellow pollen and a few uneven dried rain drip marks across the dark glass faces of the solar panels. Show realistic patchy dust buildup concentrated around the bottoms, leaving the underlying cell grid easy to see. Reduce reflections on the panels only. Every other pixel outside the eight panels stays visually the same.",
+      "outputs": [
+        "images/coastal/solar-before-540.webp",
+        "images/coastal/solar-before-1080.webp"
+      ]
+    },
+    "solar-care": {
+      "references": [
+        "solar-after"
+      ],
+      "prompt": "Use case: style-transfer. Match this image's naturalistic, subtly painted illustrated finish and Florida morning light. Create an intimate product detail of solar panel cleaning by hand. New extreme close-up, looking slightly down along the plane of a navy blue PV solar panel, thin lines of individual cells clearly visible, reflecting green palm fronds and bright sky. Tiny beads of water. A single realistically proportioned hand in a close fitting dark green cleaning glove enters frame from the right edge, gently wiping the glass with a neatly folded bright yellow microfiber cloth. The cloth is between hand and glass, resting flat near the center of frame. No other people or forms, roof edges, equipment, washing poles, hoses, text or brands. Crisp, minimal composition in one 3:2 landscape image, generous margin for a 16:9 horizontal crop.",
+      "outputs": [
+        "images/coastal/solar-care-540.webp",
+        "images/coastal/solar-care-960.webp"
+      ]
+    },
+    "walkway": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp"
+      ],
+      "prefix": "property",
+      "prompt": "FRONT WALKWAY. Low garden path view from just above knee height emphasizing a gracefully curving, spotless pale limestone walkway through lush emerald grass, leading the eye to the small dark green arched entrance of this villa in the upper distance. Simple uncluttered broad S curve, natural pale stone slabs, crisp edges, trimmed low border on one side, vibrant small beds of tropical foliage scattered with a few bright yellow flowers. Palm-leaf shadows centered across sunlit stone.",
+      "outputs": [
+        "images/coastal/walkway-840.webp"
+      ]
+    },
+    "walkway-before": {
+      "references": [
+        "walkway"
+      ],
+      "prefix": "comparison",
+      "prompt": "Add patchy grey-green mildew, scattered dark algae stains and weathered dirt to the curved pale stone walkway in the foreground, especially near joints, edges and shaded areas. The staining should read at thumbnail scale. No damage or leaves. Leave the garden, light, shadows and home unchanged.",
+      "outputs": [
+        "images/coastal/walkway-before-840.webp"
+      ]
+    },
+    "pool-before": {
+      "references": [
+        "pool"
+      ],
+      "prefix": "comparison",
+      "prompt": "On the pale stone poolside deck paving at right and along the far coping, add worn-in gray-green algae spotting, grimy grout, patchy greenish mildew dirt and some darker mottled shade stains around the loungers. The buildup should read clearly at thumbnail scale. Keep the water in the pool bright clear turquoise, leave the furniture and all else pristine.",
+      "outputs": [
+        "images/coastal/pool-before-720.webp"
+      ]
+    },
+    "garden-lanai": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp",
+        "images/homes/garden-lanai-800w.webp"
+      ],
+      "prefix": "neighborhood",
+      "prompt": "Focus on the welcoming garden facing seating and white orchids in Tequesta. Deep emerald green and cream striped accent pillow on the wicker chair.",
+      "outputs": [
+        "images/coastal/garden-lanai-480.webp",
+        "images/coastal/garden-lanai-960.webp"
+      ]
+    },
+    "modern-drive": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp",
+        "images/homes/modern-drive-800w.webp"
+      ],
+      "prefix": "neighborhood",
+      "prompt": "Open modern glass entrance of the white home with a silver standing-seam roof framed by royal palms, an elegant island estate on Jupiter Island. Keep the symmetry, clean sunlit driveway and a glimpse of turquoise behind the house.",
+      "outputs": [
+        "images/coastal/modern-drive-480.webp",
+        "images/coastal/modern-drive-960.webp"
+      ]
+    },
+    "covered-lanai": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp",
+        "images/homes/covered-lanai-800w.webp"
+      ],
+      "prefix": "neighborhood",
+      "prompt": "Coastal covered lanai in Juno Beach, view over a polished stone floor toward a dining table and palms on a sunlit dune garden. Use an ocher teak wood ceiling, touches of forest green and white orchids.",
+      "outputs": [
+        "images/coastal/covered-lanai-480.webp",
+        "images/coastal/covered-lanai-960.webp"
+      ]
+    },
+    "paver-drive": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp",
+        "images/homes/paver-drive-800w.webp"
+      ],
+      "prefix": "neighborhood",
+      "prompt": "The gracefully curved pale paver driveway flanked by tropical beds and hibiscus, leading to white garage, deep forest green shutters and a brown door. Palm Beach Gardens, clean paving stones are the main feature.",
+      "outputs": [
+        "images/coastal/paver-drive-480.webp",
+        "images/coastal/paver-drive-960.webp"
+      ]
+    },
+    "pool-deck": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp",
+        "images/homes/pool-deck-800w.webp"
+      ],
+      "prefix": "neighborhood",
+      "prompt": "Courtyard pool deck at an Abacoa home with teal water, two loungers and a white fabric sunshade framed by palms. Near the garden hedge and next to the chairs show simple clean pavers.",
+      "outputs": [
+        "images/coastal/pool-deck-480.webp",
+        "images/coastal/pool-deck-960.webp"
+      ]
+    },
+    "pool-terrace": {
+      "references": [
+        "images/brand/jpw-electric-fleet-720.webp",
+        "images/homes/pool-terrace-800w.webp"
+      ],
+      "prefix": "neighborhood",
+      "prompt": "Close view of the waterfront pool with crisp tile spillway and travertine terrace, tropical landscaping and covered seating area of the upscale golf community home. Include a glimpse of the waterway between palms in the distance.",
+      "outputs": [
+        "images/coastal/pool-terrace-480.webp",
+        "images/coastal/pool-terrace-960.webp"
+      ]
+    }
+  }
+}

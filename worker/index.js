@@ -61,9 +61,9 @@ NOT OFFERED:
 - Jup Wash does not sell soap dishes. If asked, say so kindly and offer power washing instead.
 
 IMAGES ON THE SITE:
-- The site does not show job photographs. Every image of homes, patios, pools and the owner is an illustration, not a photograph of one of our jobs. Never describe a photo of our work.
-- The work section shows illustrations of the owner waving in a white crew tee with the JPW roundel, and a clean Jupiter pool patio ready for entertaining. The Patios card shows a clean paver patio with a dining table. The Driveways and Pool Areas service cards show the owner running a surface cleaner on a driveway and pressure washing a screened pool cage.
-- The sample Clean Report page shows before/after illustrations (the before is the same illustration darkened for the sample). They are not photos of a job.
+- The About section has the owners’ beach portrait. The work gallery, service cards, community views and Smart Home Care scenes are illustrations. Never present them as customer jobs.
+- The owner waves in a white crew tee next to a separate pool patio illustration. The driveway card shows an electric washer. The pool card shows a screened enclosure.
+- The sample Clean Report uses separate illustrations to compare weathered and clean surfaces on a walkway and pool deck. No job photos are shown.
 - The solar panel cleaning page shows an illustrated before/after of a single-story home's panels. It is an illustration, not a photo of one of our jobs. The service cards and the Proudly Jupiter section are illustrations too.
 - There is no video on the website. Do not describe a montage, and do not say a film is published.
 - The large hero image at the top is an illustration of our all-electric fleet: an electric SUV and an electric pressure washer on a Florida driveway. It is not a photograph. We arrive in an electric SUV; we do not use work trucks or trailers. Do not name the vehicle make or model.

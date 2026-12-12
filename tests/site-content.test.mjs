@@ -80,11 +80,13 @@ test('hero is the all-electric fleet illustration (no truck, no trailer), with P
 
 test('service illustrations are labelled as illustrations, not job photos', () => {
   const services = section('services');
-  const alts = [...services.matchAll(/<img [^>]*src="images\/(?:services|jobs)\/[^"]+"[^>]*alt="([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(alts.length, 5);
+  const alts = [...services.matchAll(/<img [^>]*src="\/images\/coastal\/[^"]+"[^>]*alt="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(alts.length, 10);
+  assert.match(services, /Illustrations of the services we offer/);
   for (const alt of alts) assert.match(alt, /^Illustration of /);
   for (const m of section('work').matchAll(/<img [^>]*alt="([^"]+)"/g)) assert.match(m[1], /^Illustration/, m[1]);
-  assert.match(css, /url\('\.\.\/images\/services\/pool-deck-1920w\.jpg'\)/);
+  assert.match(section('booking'), /class="booking-scene"><img src="\/images\/coastal\/pool-\d+\.webp"[^>]+alt="" loading="lazy"/);
+  assert.doesNotMatch(services, /service-art-draw|service-icon/);
 });
 
 test('SEO: real 404 page, pages.dev noindex, fresh sitemap, pressure-washing title and FAQ', () => {
@@ -131,13 +133,18 @@ test('solar and commercial pages: canonical, H1, contacts, structured data, nav,
   assert.match(solar, /single-story homes only/i);
   assert.match(solar, /\$995/);
   assert.match(solar, /\$1,795/);
-  const alts = [...solar.matchAll(/images\/solar\/solar-(?:before|after)[^"]+"[^>]*alt="([^"]+)"/g)].map((m) => m[1]);
+  const alts = [...solar.matchAll(/src="\/images\/coastal\/solar-(?:before|after)[^"]+"[^>]*alt="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(alts.length, 2);
-  for (const alt of alts) assert.match(alt, /^Illustration: /);
+  for (const alt of alts) assert.match(alt, /^Illustration of /);
   for (const m of solar.matchAll(/<img [^>]*alt="([^"]+)"/g)) {
     if (!/JPW roundel|Jupiter Power Wash$/.test(m[1])) assert.match(m[1], /^Illustration/, m[1]);
   }
-  assert.match(solar, /<figcaption>Illustration: /);
+  assert.match(solar, /<figcaption>Illustrated comparison/);
+  assert.match(solar, /solar-care-.*?alt="Illustration of a gloved hand/);
+  const commercial = readFileSync(join(root, 'commercial.html'), 'utf8');
+  assert.match(commercial, /commercial-.*?alt="Illustration of clean paving/);
+  assert.match(commercial, /car-.*?alt="Illustration of a freshly washed white electric SUV/);
+  assert.doesNotMatch(commercial, /truck.trailer|pickup truck|wash trailer/i);
 });
 
 test('every page footer carries the operator and D-U-N-S; schema lists the parent org', () => {
@@ -181,12 +188,13 @@ test('mobile car wash is quote-only; soap dishes, $25 and $99 stay gone', () => 
 
 test('work section: owner + patio illustrations, all labelled; the paver photo is gone', () => {
   const work = section('work');
-  assert.match(work, /owner-waving-illustration-3x4-540w\.jpg/);
-  assert.match(work, /images\/services\/pool-deck-960w\.jpg/);
+  assert.match(work, /coastal\/owner-\d+\.webp/);
+  assert.match(work, /images\/coastal\/pool-\d+\.webp/);
   assert.equal((work.match(/<figure /g) || []).length, 2);
-  assert.match(work, /<figcaption>Illustration: a clean Jupiter pool patio/);
-  assert.match(section('services'), /owner-pool-cage-illustration-480w\.jpg/);
-  assert.match(section('services'), /owner-driveway-hd-illustration-960w\.jpg/);
+  assert.equal((work.match(/<figcaption>[^<]+· Illustration<\/figcaption>/g) || []).length, 2);
+  assert.match(section('about'), /jupwash-owners\.jpg/);
+  assert.match(section('services'), /coastal\/cage-\d+\.webp/);
+  assert.match(section('services'), /coastal\/driveway-\d+\.webp/);
   for (const m of work.matchAll(/<img [^>]*alt="([^"]+)"/g)) assert.match(m[1], /^Illustration/, m[1]);
   assert.doesNotMatch(html, /octagon-paver|octagon concrete pavers/i);
   assert.doesNotMatch(work, /thumbs-up|sunset-driveway|unsplash|pexels|shutterstock|hero-pavers|wikimedia/i);
@@ -231,7 +239,11 @@ test('worker and llms: car wash quote-only, commercial custom quote, no soap dis
   assert.doesNotMatch(worker, /\$99\/month for unlimited exterior washes/);
   assert.doesNotMatch(worker, /JUP WASH SOAP DISHES/);
   assert.match(worker, /There is no video on the website/);
-  assert.match(worker, /Driveways and Pool Areas service cards show the owner running a surface cleaner on a driveway and pressure washing a screened pool cage/);
+  for (const source of [worker, llms]) {
+    assert.match(source, /driveway card shows an electric washer/);
+    assert.match(source, /pool card shows a screened enclosure/);
+    assert.doesNotMatch(source, /same illustration darkened|owner running a surface cleaner/);
+  }
   assert.doesNotMatch(worker + llms, /technician giving a thumbs-up/);
   assert.doesNotMatch(llms, /soap dish/i);
   assert.doesNotMatch(llms, /\$25/);
@@ -263,7 +275,7 @@ test('full service end to end: fences and windows are services everywhere', () =
   assert.match(services, /<h3>Fences<\/h3>/);
   assert.match(services, /<h3>Windows<\/h3>/);
   assert.match(services, /Full service, end to end/);
-  for (const t of [/Illustration of a white vinyl fence/, /Illustration of a sparkling clean window/]) assert.match(services, t);
+  for (const t of [/Illustration of a clean white vinyl gate and fence/, /Illustration of palm trees reflected in clean glass/]) assert.match(services, t);
   for (const text of [llms, worker]) { assert.match(text, /fences/); assert.match(text, /window cleaning/); }
 });
 
@@ -293,6 +305,13 @@ test('Clean Report: sample page renders from one renderer, honest labels, no unv
   const sample = JSON.parse(page.match(/<script type="application\/json" id="sampleReport">([\s\S]*?)<\/script>/)[1].replace(/<\\\//g, '</'));
   assert.equal(sample.sample, true);
   assert.equal(sample.photos_are_illustrations, true);
+  assert.equal(sample.photos.length, 2);
+  for (const { before, after } of sample.photos) {
+    assert.notEqual(before.src, after.src);
+    assert.equal(before.src.replace('-before-', '-'), after.src);
+    assert.equal(before.cls, undefined);
+  }
+  assert.doesNotMatch(js, /cr-grime/);
   for (const p of sample.photos) for (const k of ['before', 'after']) {
     assert.match(p[k].alt, /^Illustration/);
     assert.equal(existsSync(join(root, p[k].src)), true, p[k].src);
@@ -300,7 +319,7 @@ test('Clean Report: sample page renders from one renderer, honest labels, no unv
   assert.doesNotMatch(js, /\.innerHTML|\.outerHTML|insertAdjacentHTML/);
   for (const text of [page, js, html]) assert.doesNotMatch(text, /\$1\.61|insurance discount|prevents? (?:water )?damage|1 in 9|No other crew/i);
   // v1 has no photo upload: never promise photos on real reports
-  // Report = property, before/after photos, time in/out, what we cleaned. No water or electricity yet.
+  // Before and after illustrations belong only to the sample.
   assert.match(page, /before and after photos/i);
   for (const label of ['Time in', 'Time out', 'What we cleaned', 'Before and after', 'Property']) assert.match(js, new RegExp(label), label);
   for (const text of [page, js, worker, llms, section('clean-report'), readFileSync(join(root, 'crew.html'), 'utf8'), readFileSync(join(root, 'worker/reports.js'), 'utf8')])
@@ -318,8 +337,8 @@ test('Clean Report: sample page renders from one renderer, honest labels, no unv
   assert.match(sh, /licensed plumber/);
   // Founder decision (Dec 9 2026): outdoor leak sensor is an optional add-on, outdoors only, no price.
   assert.match(sh, /Outdoor leak sensor[\s\S]*Add-on[\s\S]*Outdoors only/);
-  for (const m of sh.matchAll(/<img [^>]*alt="([^"]+)"/g)) assert.match(m[1], /^Photo of /, m[1]);
-  assert.match(sh, /Not job photos\./);
+  for (const m of sh.matchAll(/<img [^>]*alt="([^"]+)"/g)) assert.match(m[1], /^Illustration of /, m[1]);
+  assert.match(sh, /Illustrations of an outdoor leak sensor and a dripping hose bib/);
   assert.doesNotMatch(sh, /\$\d/);
   for (const text of [worker, llms]) { assert.match(text, /clean-report/); assert.match(text, /Smart Home/); }
   assert.match(worker, /never quote one/);
@@ -494,4 +513,48 @@ test('local CSS/JS references carry a current ?v= content hash (run scripts/vers
     }
   }
   assert.ok(refs >= 15, `expected versioned asset refs, found ${refs}`);
+});
+
+test('coastal illustrations have real responsive widths and predictable layout', () => {
+  const files = readdirSync(root).filter(f => f.endsWith('.html')).concat('neighborhoods/index.html');
+  const used = new Set();
+  const readWebP = src => {
+    const data = readFileSync(join(root, src));
+    assert.equal(data.toString('ascii', 8, 12), 'WEBP', src);
+    // This series uses static lossy WebP without additional metadata.
+    assert.equal(data.toString('ascii', 12, 16), 'VP8 ', src);
+    used.add(src);
+    return [data.readUInt16LE(26) & 0x3fff, data.readUInt16LE(28) & 0x3fff];
+  };
+  for (const f of files) {
+    const page = readFileSync(join(root, f), 'utf8');
+    assert.doesNotMatch(page, /images\/(?:services|jobs|solar|jupiter|homes)\/|jpw-tee-mockup/, f);
+    for (const [tag, src] of page.matchAll(/<img [^>]*src="(\/images\/coastal\/[^"]+)"[^>]*>/g)) {
+      const size = name => Number(tag.match(new RegExp(name + '="(\\d+)"'))?.[1]);
+      assert.deepEqual(readWebP(src), [size('width'), size('height')], src);
+      assert.match(tag, /sizes="[^"]+"/, src);
+      assert.match(tag, /loading="lazy"|fetchpriority="high"/, src);
+      const choices = tag.match(/srcset="([^"]+)"/)[1].split(', ');
+      assert.equal(choices.length, 2);
+      for (const choice of choices) {
+        const [url, descriptor] = choice.split(' ');
+        const [w, h] = readWebP(url);
+        assert.equal(descriptor, w + 'w', url);
+        assert.equal(w * size('height'), h * size('width'), url);
+      }
+    }
+    const json = page.match(/id="sampleReport">([\s\S]*?)<\/script>/);
+    if (json) for (const pair of JSON.parse(json[1]).photos) {
+      assert.deepEqual(readWebP(pair.before.src), readWebP(pair.after.src));
+    }
+  }
+  const all = readdirSync(join(root, 'images/coastal')).filter(f => f.endsWith('.webp'));
+  assert.deepEqual([...used].sort(), all.map(f => '/images/coastal/' + f).sort());
+});
+
+test('each service card presents its own illustration and action', () => {
+  const cards = [...section('services').matchAll(/<picture class="service-art[^"]*"><img src="([^"]+)"[^>]+>.*?<\/picture>([\s\S]*?)(?:class="service-quote"|class="more")/g)];
+  assert.equal(cards.length, 10);
+  assert.equal(new Set(cards.map(m => m[1])).size, 10);
+  for (const card of cards) assert.match(card[2], /<h3>[^<]+<\/h3>/);
 });
