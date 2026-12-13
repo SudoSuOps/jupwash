@@ -360,6 +360,11 @@ async function handleContact(request, env, cors, ctx) {
   ].join('\n');
 
   const db = env.TOKENS_DB;
+  // Only verified, validated inquiries reach this point. The owner alert
+  // is independent of the customer's SMS consent and of email delivery.
+  const notify = notifyOwner(env, refId, fromCoaster);
+  if (ctx?.waitUntil) ctx.waitUntil(notify);
+  else await notify;
   await capture(db,{ref:refId,received:Date.now(),name,email,phone,address,scope:message,
     source:fromCoaster?'Coaster':'Website',code:coasterCode,outlet,sms:smsConsent==='Yes',photos:photos.length});
   try {
@@ -568,4 +573,41 @@ function jsonResponse(data, status, cors) {
     status,
     headers: { 'Content-Type': 'application/json', ...cors },
   });
+}
+
+// Use a dedicated Twilio API key. Never accept recipient, body or sender from the form.
+export async function notifyOwner(env, ref, coaster) {
+  const account = env.TWILIO_ACCOUNT_SID;
+  const service = env.TWILIO_MESSAGING_SERVICE_SID;
+  const key = env.TWILIO_API_KEY_SID;
+  const secret = env.TWILIO_API_KEY_SECRET;
+  if (!account && !service && !key && !secret) return 'disabled';
+  if (!/^AC[a-f0-9]{32}$/i.test(account) || !/^MG[a-f0-9]{32}$/i.test(service) ||
+      !/^SK[a-f0-9]{32}$/i.test(key) || !secret || !/^[A-F0-9]{16}$/.test(ref)) {
+    console.error('Owner SMS configuration incomplete', ref);
+    return 'unconfigured';
+  }
+  try {
+    const body = new URLSearchParams({
+      To: PHONE_TEL,
+      MessagingServiceSid: service,
+      Body: `Jupiter Power Wash: New ${coaster ? 'coaster' : 'website'} inquiry. Ref ${ref}. Review in Website leads: https://office.jupiterpowerwash.com`
+    });
+    const response = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${account}/Messages.json`, {
+      method:'POST', redirect:'manual', signal:AbortSignal.timeout(8000),
+      headers:{Authorization:'Basic '+btoa(key+':'+secret),'Content-Type':'application/x-www-form-urlencoded'},
+      body:body.toString()
+    });
+    const result = await response.json().catch(()=>null);
+    if (!response.ok || !result?.sid || ['failed','undelivered','canceled'].includes(result.status)) {
+      console.error('Owner SMS rejected',ref,response.status,Number(result?.code)||0);
+      return 'rejected';
+    }
+    console.log('Owner SMS accepted',ref);
+    return 'accepted';
+  } catch {
+    // The provider may have accepted a timed-out request. Never blind-retry a paid SMS.
+    console.error('Owner SMS status unknown',ref);
+    return 'unknown';
+  }
 }
