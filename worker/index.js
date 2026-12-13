@@ -1,3 +1,4 @@
+import {capture,mark,inbox} from './inbox.js';
 /**
  * Jupiter Power Wash - Website API (Cloudflare Worker)
  *
@@ -141,6 +142,7 @@ export default {
 
     const url = new URL(request.url);
 
+    if (url.pathname === '/api/office-leads') return inbox(request,env);
     if (request.method === 'POST' && url.pathname === '/api/contact') {
       if (!(await underLimit(env.CONTACT_IP, request))) {
         return jsonResponse({ error: 'Too many requests. Please call or text us instead.' }, 429, cors);
@@ -327,7 +329,7 @@ async function handleContact(request, env, cors, ctx) {
   if (data.photos != null && (!Array.isArray(data.photos) || data.photos.length !== photos.length)) {
     return jsonResponse({ error: 'Please remove the unreadable or oversized photo and try again.' }, 400, cors);
   }
-  const refId = Date.now().toString(36).toUpperCase();
+  const refId = crypto.randomUUID().replaceAll('-','').slice(0,16).toUpperCase();
   const when = new Date().toLocaleString('en-US', { timeZone: 'America/New_York' });
 
   const text = [
@@ -357,6 +359,9 @@ async function handleContact(request, env, cors, ctx) {
     smsConsent === 'Yes' ? 'Service text opt-in recorded.' : 'Do not text. No service text opt-in recorded.',
   ].join('\n');
 
+  const db = env.TOKENS_DB;
+  await capture(db,{ref:refId,received:Date.now(),name,email,phone,address,scope:message,
+    source:fromCoaster?'Coaster':'Website',code:coasterCode,outlet,sms:smsConsent==='Yes',photos:photos.length});
   try {
     await sendEmail(env, {
       to: [env.NOTIFY_EMAIL, env.LEAD_ALERT_EMAIL].filter(Boolean),
@@ -366,14 +371,20 @@ async function handleContact(request, env, cors, ctx) {
       attachments: photos,
     });
   } catch (error) {
+    await mark(db,refId,'failed',email?'not sent':'no email');
     console.error(`Lead ${refId} NOT delivered`);
     return jsonResponse({ error: `Sorry, your message didn't go through. Please call or text us at ${PHONE_DISPLAY}.` }, 502, cors);
   }
 
+  await mark(db,refId,'accepted',email?'pending':'no email');
   // Branded confirmation to the customer (only if they gave an email). Never blocks or fails the lead.
   if (email) {
     const confirm = sendCustomerConfirmation(env, { name, email, street, town, photos: photos.length, refId })
-      .catch(err => console.error(`Confirmation for ${refId} failed:`, err.message));
+      .then(id => mark(db,refId,'accepted','accepted',id))
+      .catch(async err => {
+        await mark(db,refId,'accepted','failed');
+        console.error(`Confirmation for ${refId} failed:`, err.message);
+      });
     if (ctx && ctx.waitUntil) ctx.waitUntil(confirm); else await confirm;
   }
 
@@ -476,7 +487,7 @@ async function sendCustomerConfirmation(env, { name, email, street, town, photos
     "You're getting this because you requested an estimate on our website. Just reply if you have questions.",
   ].filter((l, i, a) => !(l === '' && a[i - 1] === '')).join('\n');
 
-  await sendEmail(env, {
+  return sendEmail(env, {
     fromName: 'Jupiter Power Wash',
     from: PUBLIC_EMAIL,
     to: email,
@@ -543,6 +554,7 @@ async function sendEmail(env, { to, replyTo, subject, text, html, attachments, f
   if (!res.ok) {
     throw new Error(`Email provider error ${res.status}`);
   }
+  return (await res.json().catch(() => null))?.id || null;
 }
 
 function jsonResponse(data, status, cors) {
