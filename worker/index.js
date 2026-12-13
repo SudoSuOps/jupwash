@@ -530,6 +530,12 @@ async function handleChat(request, env, cors) {
   }
 }
 
+/**
+ * @param {{RESEND_API_KEY:string, FROM_EMAIL:string}} env
+ * @param {{to: string|string[], replyTo?: string, subject: string, text: string,
+ * html?: string, attachments?: Array<{filename:string,content:string,content_type:string}>,
+ * from?: string, fromName?: string}} message
+ */
 async function sendEmail(env, { to, replyTo, subject, text, html, attachments, from, fromName }) {
   if (!env.RESEND_API_KEY) throw new Error('RESEND_API_KEY is not set');
   if (!to || (Array.isArray(to) && !to.length) || !env.FROM_EMAIL) throw new Error('NOTIFY_EMAIL / FROM_EMAIL not configured');
