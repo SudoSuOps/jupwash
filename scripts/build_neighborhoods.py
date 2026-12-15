@@ -40,8 +40,8 @@ IMG = {
 
 SV = {
     'house': ('Home exteriors', 'Stucco walls, hurricane shutters, windows and doors on single-story homes. Salt film and mildew off.'),
-    'drive': ('Driveways and pavers', 'Concrete and brick pavers: oil stains, tire marks and black mildew lifted.'),
-    'pool': ('Pool decks and cages', 'Decks, coping and screen enclosures cleared of algae and slip hazards.'),
+    'drive': ('Driveways and pavers', 'We wash concrete and brick pavers. Send a photo of deep oil stains so we can discuss what may remain.'),
+    'pool': ('Pool decks and cages', 'We wash algae and grime from decks, coping and screen enclosures.'),
     'patio': ('Patios and lanais', 'Outdoor living space back to guest-ready.'),
     'walk': ('Walkways and entries', 'Front walks and entries, so the first impression is the right one.'),
 }
@@ -224,7 +224,8 @@ def town_page(t, nav, foot):
         'offers': [{'@type': 'Offer', 'name': 'Half day, full service', 'description': 'Up to 5 hours on site.', 'price': '495', 'priceCurrency': 'USD'},
                    {'@type': 'Offer', 'name': 'Full day, full service', 'description': 'Up to 10 hours on site.', 'price': '995', 'priceCurrency': 'USD'}],
     }, faq_ld(qs), crumbs([('Home', '/'), ('Neighborhoods', '/neighborhoods/'), (t['name'], path)])]
-    cards = '\n'.join(f'                <div class="why-card"><h3>{e(SV[k][0])}</h3><p>{e(SV[k][1])}</p></div>' for k in t['services'])
+    guides = {'drive': 'driveway-cleaning', 'pool': 'pool-deck-cleaning', 'house': 'house-washing', 'patio': 'patio-cleaning', 'walk': 'sidewalk-cleaning'}
+    cards = '\n'.join(f'                <div class="why-card"><h3><a href="/{guides[k]}">{e(SV[k][0])}</a></h3><p>{e(SV[k][1])}</p></div>' for k in t['services'])
     notes = '\n'.join(f'                    <li>{CHECK}{e(n)}</li>' for n in t['notes'])
     story = ''
     if t.get('story'):
