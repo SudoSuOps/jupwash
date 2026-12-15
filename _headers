@@ -24,3 +24,13 @@ https://:version.:project.pages.dev/*
 /crew.html
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
+
+# Digital card. text/vcard plus a filename so phones offer the contact.
+/card/jupiter-power-wash.vcf
+  Content-Type: text/vcard
+  Content-Disposition: attachment; filename="jupiter-power-wash.vcf"
+  X-Content-Type-Options: nosniff
+
+/images/brand/jpw-card-og-1200x630.png
+  Content-Type: image/png
+  X-Content-Type-Options: nosniff
