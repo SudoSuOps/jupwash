@@ -1,0 +1,26 @@
+<!doctype html><meta name=robots content=noindex><title>Mobile release checks</title><style>iframe{border:0;vertical-align:top}body{font:15px system-ui;background:#ddd}pre{white-space:pre-wrap}</style><pre id="results">Testing</pre><div id="screens"></div>
+<script type=module>
+const screens=document.querySelector('#screens'), results=document.querySelector('#results');
+const widths=[320,375,430],paths=["/driveway-cleaning","/pool-deck-cleaning","/house-washing","/patio-cleaning","/sidewalk-cleaning","/fence-cleaning","/exterior-window-cleaning"];
+const report=[];
+async function run(w){
+ const f=document.createElement('iframe'); f.width=w; f.height=860;screens.append(f);
+ const load=async p=>{await new Promise(resolve=>{f.onload=resolve;f.src=p});let d=f.contentDocument;await d.fonts.ready;return d};
+ for (let p of paths){
+ const d=await load(p),m=d.querySelector('.mobile-menu-btn'),a=d.querySelector('.page-hero a[href*="?service="]'),q=d.querySelector('summary');
+ const check=(condition,msg)=>{if(!condition)report.push(w+' '+p+' '+msg)};
+ check(d.documentElement.scrollWidth<=w,'overflow '+d.documentElement.scrollWidth);
+ check(d.querySelector('.hood-art img').naturalWidth>0,'image');
+ check(m.offsetWidth>0,'menu');m.click();check(m.getAttribute('aria-expanded')==='true','menu open');m.click();
+ q.click();check(d.querySelector('details[open]'),'FAQ');
+ check(a.offsetHeight>=44,'quote size');
+ for(let el of d.querySelectorAll('.hero-ctas a,.hood-near a,h1,summary'))check(el.getBoundingClientRect().right<=w && el.scrollWidth<=el.clientWidth+1,'width '+el.textContent);
+ const key=new URL(a.href).searchParams.get('service');
+ const form=await load(a.href);check(form.querySelector('[data-wash]:checked')?.value===key,'selection');
+ check(form.documentElement.scrollWidth<=w,'form overflow '+form.documentElement.scrollWidth);
+ results.textContent=w+' '+p+' '+report.join(' ');
+ }
+ await load(paths[widths.indexOf(w)]);
+}
+Promise.all(widths.map(run)).then(()=>results.textContent='Complete. 21 service and quote pairs. Failures '+report.length+' '+report.join(' | ')).catch(e=>results.textContent='Error '+e.message)
+</script>
