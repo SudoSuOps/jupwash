@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jupiter Power Wash • Save our card</title><meta name="theme-color" content="#004537">
+<meta property="og:title" content="Jupiter Power Wash"><meta property="og:description" content="All-electric pressure washing in Jupiter, FL. Text a photo for a free quote.">
+<meta property="og:image" content="https://jupiterpowerwash.com/images/coastal/pool-720.webp">
+<link rel="canonical" href="https://jupiterpowerwash.com/card">
+<meta property="og:url" content="https://jupiterpowerwash.com/card">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e1eee6;color:#004537;font:16px system-ui;display:grid;min-height:100svh;place-items:center}main{max-width:430px;background:#fffdf3;width:100%;text-align:center;overflow:hidden}header{background:#004537;color:white;display:flex;align-items:center;justify-content:center;gap:14px;padding:20px}h1{font:bold 32px/.96 system-ui;letter-spacing:-1px;text-align:left;margin:0}span{color:#ffdc45}section{padding:18px 20px}figure{margin:0;background:url(/images/coastal/pool-720.webp) center 44%/cover;height:clamp(130px,23svh,215px);border-bottom:4px solid #ffdc45}small{font:bold 11px system-ui;letter-spacing:2px}h2{font-size:clamp(18px,5.5vw,23px);letter-spacing:-.7px;margin:7px 0}p{margin:0 0 16px;font-size:14px}a,button{color:inherit;font:bold 16px system-ui;display:block;cursor:pointer;border:none;text-decoration:none;padding:14px 0;border-radius:14px;background:none}button{width:100%}.cta{background:#ffdc45}.call{font-size:23px;letter-spacing:1px}div{display:grid;grid-template-columns:1fr 1fr;gap:9px}div a,div button{background:#004537;color:white}div button{background:#dceee3;color:#004537}footer{border-top:1px solid #dae4df;display:flex;align-items:center;justify-content:space-around;margin-top:14px}footer *{font-size:14px}dialog{color:inherit;border:none;border-radius:18px}dialog::backdrop{background:#002f28bb}dialog img{width:min(65vw,280px)}[hidden]{display:none}a:hover,button:hover{filter:brightness(.92);text-decoration:underline}@media(min-width:480px){main{border-radius:26px;box-shadow:0 20px 60px #00372720;margin:24px}}
+#send{background:#004537;color:white;margin-bottom:9px}
+div a{background:#dceee3;font-size:15px}
+output{display:block;margin:8px 0}
+dialog a{padding:12px}
+</style>
+<main><header><img width="80" height="80" src="/digital-card/icon@3x.png" alt=""><h1>JUPITER<br><span>POWER WASH</span></h1></header>
+<figure role="img" aria-label="Illustration of a sunny Florida pool deck"></figure>
+<section><small>FAMILY-OWNED • JUPITER, FL</small><h2>All-electric pressure washing</h2><p>Driveways, patios, pool decks and home exteriors</p>
+<a class="cta" href="sms:+15615327120">Text a photo for a free quote</a>
+<a class="call" href="tel:+15615327120">561-532-7120</a>
+<button id="send">Send to a friend</button>
+<div><a href="/digital-card/Jupiter-Power-Wash.pdf" download="Jupiter-Power-Wash.pdf">Download card ↓</a>
+<a href="/digital-card/Jupiter-Power-Wash.vcf">Save contact</a></div>
+<footer><button style="width:auto" onclick="document.querySelector('#qr').showModal()">Show QR code</button><a href="https://jupiterpowerwash.com/">Visit website ↗</a></footer></section></main>
+<dialog id="qr"><h2>Scan to save our contact</h2><img src="/digital-card/qr.png" alt="Contact QR code"><form method="dialog"><button class="cta">Close</button></form></dialog>
+<dialog id="share">
+<h2>Send to a friend</h2>
+<a href="mailto:?subject=Jupiter%20Power%20Wash&amp;body=https%3A%2F%2Fjupiterpowerwash.com%2Fcard">Share by email</a>
+<button id="copy">Copy link</button>
+<input aria-label="Card link" readonly value="https://jupiterpowerwash.com/card" style="width:100%;font-size:16px;padding:8px">
+<output aria-live="polite"></output>
+<form method="dialog"><button class="cta">Close</button></form>
+</dialog>
+<script>
+const link = document.querySelector('#share input');
+const statusText = document.querySelector('output');
+document.querySelector('#send').onclick = async () => {
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'Jupiter Power Wash', url: link.value });
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  statusText.textContent = '';
+  document.querySelector('#share').showModal();
+};
+document.querySelector('#copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(link.value);
+    statusText.textContent = 'Card link copied';
+  } catch {
+    link.select();
+    statusText.textContent = 'Copy the selected link to share it.';
+  }
+};
+</script></html>

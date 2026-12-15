@@ -24,3 +24,11 @@ https://:version.:project.pages.dev/*
 /crew.html
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
+
+/digital-card/Jupiter-Power-Wash.pdf
+  Content-Type: application/pdf
+  Content-Disposition: attachment; filename="Jupiter-Power-Wash.pdf"
+
+/digital-card/Jupiter-Power-Wash.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: attachment; filename="Jupiter-Power-Wash.vcf"
