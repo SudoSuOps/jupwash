@@ -141,7 +141,7 @@ def head(title, desc, path, ld):
     <meta property="og:url" content="{SITE}{path}">
     <meta property="og:title" content="{e(title)}">
     <meta property="og:description" content="{e(desc)}">
-    <meta property="og:image" content="{SITE}/images/brand/jpw-og-1200x630.jpg">
+    <meta property="og:image" content="{SITE}/images/brand/jpw-og-powerwash-1200x630.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="en_US">
